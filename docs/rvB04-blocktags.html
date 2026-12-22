@@ -418,30 +418,26 @@
 <td><p><a class="reference internal" href="#script-block"><span class="std std-ref">B.4-2 Script</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>rv.R</p></td>
-<td><p><strong>_[[ARGS]]</strong> arg-dict-name</p></td>
-<td><p><a class="reference internal" href="#arg-block"><span class="std std-ref">B.4-3 Args</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>rv.R</p></td>
 <td><p><strong>_[[WRITE]]</strong> var name</p></td>
 <td><p><a class="reference internal" href="#write-block"><span class="std std-ref">B.4-5 Write</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>rv.I,V</p></td>
+<tr class="row-even"><td><p>rv.I,V</p></td>
 <td><p><strong>_[[TABLE]]</strong> label</p></td>
 <td><p><a class="reference internal" href="#table-block"><span class="std std-ref">B.4-4 Table Block</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>rv.I,V</p></td>
+<tr class="row-odd"><td><p>rv.I,V</p></td>
 <td><p><strong>_[[ENDNOTES]]</strong></p></td>
 <td><p><a class="reference internal" href="#endnotes-block"><span class="std std-ref">B.4-7 Endnotes Block</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>rv.T</p></td>
+<tr class="row-even"><td><p>rv.T</p></td>
 <td><p><strong>_[[SHELL]]</strong> os, <em>wait;nowait</em></p></td>
 <td><p><a class="reference internal" href="#shell-script"><span class="std std-ref">B.4-6 Shell script</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>rv.D</p></td>
+<tr class="row-odd"><td><p>rv.D</p></td>
 <td><p><strong>_[[METADATA]]</strong> label</p></td>
 <td><p><a class="reference internal" href="#meta-block"><span class="std std-ref">B.4-8 Metadata</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>all</p></td>
+<tr class="row-even"><td><p>all</p></td>
 <td><p><strong>_[[END]]</strong></p></td>
 <td><p><a class="reference internal" href="#end-block"><span class="std std-ref">B.4-9 End block</span></a></p></td>
 </tr>
@@ -502,40 +498,6 @@ Example:
 <td><p>see above</p></td>
 </tr>
 <tr class="row-odd"><td><p>Doc Types</p></td>
-<td><p>text, PDF, HTML</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="b-4-3-args">
-<span id="arg-block"></span><h2><strong>B.4-3</strong> Args<a class="headerlink" href="#b-4-3-args" title="Link to this heading">#</a></h2>
-<hr><aside class="topic">
-<p class="topic-title">_[[ARG]] arg_name</p>
-<p>Organizes function arguments into a dictionary that may be passed
-to the FUNCTION command.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
-    _[[ARGS]] arg_dictionary_name | list of units
-    arg1 = A # label
-    arg2 = B # label
-    ...
-    _[[END]]
-
-Example:
-    _[[ARGS]] beam1 | units: inch, pounds
-    ln_1 = 10*12 # beam length
-    P_1 = 1.1*1000 # beam load
-    ...
-    _[[END]]
-</pre></div>
-</div>
-</aside>
-<div class="pst-scrollable-table-container"><table class="table">
-<tbody>
-<tr class="row-odd"><td><p>API Scope</p></td>
-<td><p>Values</p></td>
-</tr>
-<tr class="row-even"><td><p>Doc Types</p></td>
 <td><p>text, PDF, HTML</p></td>
 </tr>
 </tbody>
@@ -868,7 +830,6 @@ Example:
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-1-block-tag-summary"><strong>B.4-1</strong> Block Tag Summary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-2-script"><strong>B.4-2</strong> Script</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-3-args"><strong>B.4-3</strong> Args</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-4-table-block"><strong>B.4-4</strong> Table Block</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-5-write"><strong>B.4-5</strong> Write</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-6-shell-script"><strong>B.4-6</strong> Shell script</a></li>

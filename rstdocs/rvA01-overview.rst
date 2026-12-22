@@ -20,32 +20,35 @@ calculation documents. It runs on the Windows, Linux and macOS platforms.
 
 The basic componnent of rivt is a rivt file - a Python file (.py) that
 incorporates **rivt markup**. A rivt file (.py) uses rivt markup to organize
-text, calculations, images, code and external programs and output a **rivt doc**. 
-A **doc** is a formatted text, HTML or PDF document output from the same
-rivt file.
+text, calculations, images, code and other software output into a **rivt doc**.
+A **doc** is a formatted text, HTML or PDF document, published from the same rivt
+file.
 
-rivt markup is embedded in a triple quoted string argument to each rivt API.
-The API is a small collection of Python methods. By embedding **rivt markup** in
-Python code, all of the tools for processing Python become avaliable as part of
-the rivt workflow.
+rivt markup is embedded in a triple quoted string as the argument to each rivt
+API. The API is a small collection of Python methods that format and process
+static and dynamic content. By treating **rivt markup** essentially as an
+elaborate Python docstring language, all of the tools for writing and processing
+Python become avaliable to the rivt workflow without having to leave or learn
+Python.
 
-rivt files are organized in a **project folder** structure that may include one
-or more rivt files. The rivt folder structure provides a replicable format
-for organizing a wide variety of file types into reports or handbooks. The file
-and folder structure is designed to facilitate sharing [1]_.
+**rivt projects** are organized in a **project folder** that provides a
+replicable format for organizing and editing a wide variety of file types for
+reports, handbooks and tools. The file and folder structure is designed to
+facilitate sharing [1]_.
 
-rivt projects, reports and handbooks may be shared and distributed as zip 
-files through any cloud storage service. Examples are available at 
-`openmodels.info <https://www.openmodels.info>` and on 
+The entire rivt project or its subfolders of reports, handbooks and tools may be
+shared and distributed as zip files through any cloud storage service. Examples
+are searchable at `openmodels.info <https://www.openmodels.info>` and on
 :ref:`GitHub <search-interface>`.
 
-A :ref:`tutorial <rivt-tutor>` provides an example :ref:`rivt file <example-file>` 
-with associated :ref:`text <text-doc>`, :ref:`PDF <pdf-doc>`, 
-and :ref:`HTML <html-doc>` docs. 
+The :ref:`tutorial <rivt-tutor>` provides an example :ref:`rivt file
+<example-file>` with its associated :ref:`text <text-doc>`, :ref:`PDF
+<pdf-doc>`, and :ref:`HTML <html-doc>` docs. 
 
 .. note::
 
-   rivt is consistent with Python and uses spaces, not tabs, for indentation.
+   rivt is consistent with standdard Python practise and uses spaces (not tabs)
+   for indentation. rivt indentation is 4 spaces for readability.
 
 .. [1] *rivt* includes provisions for selectively exporting *rivt file*
     sections to a *public rivt folder* intended for open-source distribution.
@@ -63,28 +66,24 @@ and :ref:`HTML <html-doc>` docs.
 
     <hr>
 
-Freely sharing engineering document sources has been a challenge because
-commercial software does not support editing without the original software and
-because engioneering documents are complex. They may include text, images,
-tables, calculations, active models and computer code. 
+Most engineering calculation documents are not fundamentally unique. The basic
+equations and methods are shared across many projects but with different
+parameters and organization.  However freely sharing and resuing engineering
+documents has been a challenge because they are complex and commercial software
+does not support modification without the original program. 
 
-The need for reuse of engineering documents arises from the need to reduce
-repetitive writing and checking of similar analysis and design calculations.
-Most engineering calculations are not fundamentally unique. The basic equations
-and methods are shared across many projects. However they are organized in
-unique ways for specific project requirements. The commercial market has
-developed a number of powerful but siloed programs with barriers to sharing and
-reuse, including:
+The commercial market has developed a number of capable programs but with
+barriers to sharing and reuse that include:
 
-- incompatible documents across different programs
-- costly software updates that are backward incompatible
-- software limited to specific platforms
+- incompatible documents between different programs
+- costly software updates and forward incompatiblity 
+- limited platform availability
 - limited version control
 - limited report generation
 - limited collaboration
 
-The table below summarizes and compares limitations between specific
-programs that *rivt* is designed to complement or replace.
+The table below summarizes and compares limitations of common programs that
+*rivt* is designed to complement or replace.
 
 .. rst-class:: center
 
@@ -117,16 +116,16 @@ Quarto           yes          yes        no     no        no           no       
 The primary use cases for *rivt* include:
 
 A. producing reusable engineering documents that are easier to write, edit and 
-   maintain compared to other widely used programs like LaTeX, Excel, or Word
+   maintain compared to other widely used programs like LaTeX, Excel, or Word.
 
 B. producing documents that need to be separated into public
-   and private parts prior to sharing
+   and private parts prior to sharing source.
 
-C. using Python and AI tools to write and check engineering documents
+D. functioning as a front and back end for other software.
 
-D. functioning as a front and back end for other software
+C. using Python and AI tools to write and check engineering documents.
 
-The engineering document types that rivt can generateinclude:
+Document types that rivt can publish include:
 
 #. internal communications
 #. research documentation

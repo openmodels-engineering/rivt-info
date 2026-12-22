@@ -88,7 +88,6 @@ text or script. The header substring has the form:
       Tags - Commands                                               Description 
 =============================================================== ============================
 **_[[SCRIPT]]** type, arg dict, output file                      :ref:`Script block`
-**_[[ARGS]]** arg-dict-name                                      :ref:`Arg block`
 **_[[WRITE]]** var name                                          :ref:`Write block`
 **_[[END]]**                                                     :ref:`End block`
 **| SCRIPT |** file name | type, arg name, output file           :ref:`Script file`

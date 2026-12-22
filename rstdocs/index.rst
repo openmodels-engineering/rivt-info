@@ -29,6 +29,11 @@ Home
    :align: middle
    :target: https://github.com/rivt-info/rivtStudio/releases/latest
 
+.. |rivttool_logo| image:: _static/img/rivt-tool1.png
+   :width: 60px
+   :align: middle
+   :target: https://rivt.tools
+
 .. |conda_logo| image:: _static/img/conda.png
    :width: 60px
    :align: middle
@@ -53,12 +58,13 @@ Home
 
 .. _rivtlib: https://pypi.org/project/rivtlib
 .. _rivtlibsrc: https://github.com/rivtlib-dev/rivtlib/
-.. _Miniconda: https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda#miniconda
-.. _VSCodium: https://vscodium.com/
+.. _rivttools: https://github.com/openmodels-engineering/rivttools
 .. _openModels: https://openmodels.engineering
 .. _Matlab: https://www.mathworks.com/products/matlab.html
 .. _Matlab runtime: https://www.mathworks.com/products/compiler/matlab-runtime.html
 .. _MathCad: https://www.mathcad.com/
+.. _Miniconda: https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda#miniconda
+.. _VSCodium: https://vscodium.com/
 
 ----------------------------------
 
@@ -94,23 +100,31 @@ docs**. This user manual is an example of an **HTML report**. Examples of
 
 ------------------------------------
 
-It incorporates three open source components. See the :ref:`FAQ <Licenses>` for
-details on open source licenses.
+rivt merges three open source components, with their extensions and libraries,
+to produce an integrated flexible interface for publishing engineering documents
+in a variety of formats.  Important libraries and extensions include Numpy,
+Ipython, tabulate, docutils, rst2pdf, Sphinx and PyData, ToDo Highlight and Open
+file.  A complete list is here.
 
 .. table:: 
    :class: v-align-middle
 
-   +----------------------------------------+----------------------------------------------------+
-   |    distribution                        |               description                          |
-   +----------------------------------------+----------------------------------------------------+
-   | |rivtdev_logo| |spaces| `rivtlib`_     |    Python package, similar to `Matlab runtime`_    |
-   +----------------------------------------+----------------------------------------------------+
-   | |rivtdev_logo| |spaces| `rivtlibsrc`_  |    GitHub source code repository                   |
-   +----------------------------------------+----------------------------------------------------+
-   | |conda_logo| |spaces| `Miniconda`_     |    Python distribution with engineering libraries  |
-   +----------------------------------------+----------------------------------------------------+
-   | |codium_logo| |spaces| `VSCodium`_     |    IDE with rivt profile and extensions            |
-   +----------------------------------------+----------------------------------------------------+
+   +----------------------------------------+---------------------------------------------------------+
+   |    distribution                        |               description                               |
+   +----------------------------------------+---------------------------------------------------------+
+   | |rivtdev_logo| |spaces| `rivtlib`_     |    rivtlib PyPi package, similar to `Matlab runtime`_   |
+   +----------------------------------------+---------------------------------------------------------+
+   | |rivtdev_logo| |spaces| `rivtlibsrc`_  |    rivtlib source code                                  |
+   +----------------------------------------+---------------------------------------------------------+
+   | |rivttool_logo| |spaces| `rivtlibsrc`_ |    rivt repository                                      |
+   +----------------------------------------+---------------------------------------------------------+
+   | |conda_logo| |spaces| `Miniconda`_     |    Python distribution with engineering libraries       |
+   +----------------------------------------+---------------------------------------------------------+
+   | |codium_logo| |spaces| `VSCodium`_     |    IDE with rivt profile and extensions                 |
+   +----------------------------------------+---------------------------------------------------------+
+
+See the :ref:`FAQ <Licenses>` for details on open source licenses.
+
 
 ------------------------------------------------
 
@@ -119,12 +133,11 @@ details on open source licenses.
 -----------------------------------------------
 
 A **rivt project** is a group of **rivt source files** organized in a **project
-folder**. Source files are limited to text, image and PDF
-files which provides for secure distribution. **rivt markup** can designate
-specific sections of a **rivt project** for export and sharing. Projects and
-files are distributed through cloud databases like **Google Drive**, or through
-registered repositories like **GitHub** when version and distribution
-control is needed. 
+folder**. Source files are limited to text, image and PDF files which provides
+for more secure distribution. **rivt markup** can designate selected sections of
+a **rivt project** for export and sharing. Projects and files are distributed
+through cloud databases like **Google Drive** or registered repositories like
+**GitHub** if version and distribution control is needed. 
 
 .. table:: 
    :class: v-align-middle
@@ -137,16 +150,19 @@ control is needed.
 
 -----------------------------------------------
 
-**Project Folder** 
+**rivt Project** 
 
 ----------------------------------------------- 
 
-A **rivt project** may contain **report** and **handbook folders**. A report
-folder produces a text, PDF or HTML report from one or more **rivt files**. A
-**hanbook folder** topically organizes rivt files for straightforward addition
-to **report folders**.
+A **rivt project** is contained in a folder with **report** and **handbook** and
+**tool** folders. A project may contain one or more of each type of folder. A
+report folder produces a text, PDF or HTML report from one or more **rivt
+files**. A **handbook folder** topically organizes rivt files for
+straightforward inclusion in a **report folder**. A **tool folder** contains
+standalone Python tools, typically with a tkinter interface, that connect with
+rivt through interchangable files. 
 
-Required prefixes and names are in brackets. Underscore folders and their
+Required prefixes and names are in brackets. Underscored folders and their
 content are generated by **rivt**. Multiple reports and handbooks may be
 included in a single project. See :ref:`here <complete-folders>` for the
 expanded folder structure.
@@ -168,17 +184,22 @@ expanded folder structure.
             ├── [rv101-]filename1.py          rivt file
             ├── [rv102-]filename2.py          rivt file       
             └── [rv201-]filename3.py          rivt file     
-         └── [rvhandbk-]Book-Label/        handbook folder              
+         ├── [rvhandbk-]Book-Label/        handbook folder              
                ├── [_pdfdocs]/               rivt-generated docs and report
                ├── [_rstdocs]/               rivt-generated rst files
                ├── [_rvstor]/                rivt-generated source files
                ├── [bk1-]chapter name/       chapter folder                 
                ├── [bk2-]chapter name/       chapter folder 
                └── [bk3-]chapter name/       chapter folder
+         └── [rvtool-]Tool-Label/         tool set folder              
+               ├── tool_launcher.py           interactive launcher
+               ├── cat1-tool1/                     tool 1
+               ├── cat2-tool2/                     tool 2
+               └── cat1-tool1/                     tool 3
 
 
 **rivt** was developed to :ref:`improve <rvmotivation>` the process of writing
-and sharing engineering documents. For questions and comments please email to
+and sharing engineering documents. For questions and comments please email at
 questions.comments@openmodels.engineering
 
 .. raw:: html

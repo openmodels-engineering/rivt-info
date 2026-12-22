@@ -126,7 +126,6 @@ API Scope         Block Tag                                Description
 rv.R        **_[[WRITE]]** var name                   :ref:`Write block`
 rv.R        **_[[SHELL]]** os, *wait;nowait*          :ref:`Shell script`
 rv.I,V      **_[[TABLE]]** label                      :ref:`Table block`
-rv.V        **_[[ARGS]]** arg dict name               :ref:`Arg block`
 rv.D        **_[[METADATA]]** label                   :ref:`Meta block` 
 all         **_[[END]]**                              :ref:`End block`
 ========== ========================================= ===============================

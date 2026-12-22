@@ -16,7 +16,6 @@
 API Scope         Block Tag                                   Description 
 ========== =============================================== ===============================
 rv.R        **_[[SCRIPT]]** type, arg name, output file     :ref:`Script block`
-rv.R        **_[[ARGS]]** arg-dict-name                     :ref:`Arg block`
 rv.R        **_[[WRITE]]** var name                         :ref:`Write block`
 rv.I,V      **_[[TABLE]]** label                            :ref:`Table block`
 rv.I,V      **_[[ENDNOTES]]**                               :ref:`Endnotes block`
@@ -35,8 +34,7 @@ all         **_[[END]]**                                    :ref:`End block`
     <hr>
 
 The SCRIPT block executes code and returns a file object (text, list, image
-etc.) that is written to **rvreport-.../_rvstor/data** or **_rvstor/image**.
-
+etc.) that is written to **rvreport-.../_rvstor/data** or **_rvstor/image**.        
 
 **type** - The type parameter specifies the processing and requires a compatible
 compiler installation.
@@ -84,42 +82,6 @@ API Scope     rv.R
 File Types    see above 
 Doc Types     text, PDF, HTML
 =========== =====================================
-
-
-.. _Arg block:
-
-**B.4-3** Args
--------------------------------------------------------------------------------- 
-
-.. raw:: html
-
-    <hr>
-        
-.. topic:: _[[ARG]] arg_name
-        
-    Organizes function arguments into a dictionary that may be passed
-    to the FUNCTION command.
-
-    .. code-block:: text
-            
-        Syntax:    
-            _[[ARGS]] arg_dictionary_name | list of units
-            arg1 = A # label
-            arg2 = B # label
-            ...
-            _[[END]]
-
-        Example:    
-            _[[ARGS]] beam1 | units: inch, pounds
-            ln_1 = 10*12 # beam length
-            P_1 = 1.1*1000 # beam load
-            ...
-            _[[END]]
-
-=========== ==========================
-API Scope     Values
-Doc Types     text, PDF, HTML
-=========== ==========================
 
 
 

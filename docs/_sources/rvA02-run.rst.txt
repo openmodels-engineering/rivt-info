@@ -114,7 +114,7 @@ creating a rivt file and compiling it to a doc.
 
 .. _download-rivt:
 
-**A.2-3** Download
+**A.2-3** Install
 --------------------------------------------------------------------------------
 
 .. raw:: html
@@ -142,7 +142,7 @@ Click on the triangle in the upper right of the editor to run the
 file and output text, pdf or html docs, depending on the | PUBLISH | setting.
 See the :ref:`publish settings <rivt-publish>` for details.
 
-*rivtStudio* includes preinstalled extensions designed to simplify editing 
+*rivt* includes preinstalled extensions designed to simplify editing 
 navigation and running *rivt files*. They are listed in 
 :ref:`rivtStudio settings <rivtStudio-settings>` and may be explored and 
 modified in the interface. 

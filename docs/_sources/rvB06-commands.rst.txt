@@ -199,12 +199,12 @@ Doc Types     text, PDF, HTML
 
 .. _Image file:
 
-**B.6-5** Image
+**B.6-5** IMAGE 
 -------------------------------------------
 
 The IMAGE and ABSIMAGE commands read a PNG or JPEG file and centers it in the
 *doc*. The scale parameter is a decimal fraction of the page width. The caption
-may be ommited by using a single hyphen. The *num;nonum* parameter specifies
+may be ommited by using a double hyphen. The *num;non* parameter specifies
 whether to assign a figure number. The image path is inserted in the text *doc*
 instead of the image.
 
