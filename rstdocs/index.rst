@@ -68,15 +68,15 @@ Home
 
 ----------------------------------
 
-**rivt Program**
+**rivt**
 
 ---------------------------------
 
 
-**rivt** is a a portable, standalone desktop program for writing and sharing
+**rivt** is a a portable, standalone desktop distribution for writing and sharing
 engineering documents and their sources. Similar to `Matlab`_ or `MathCad`_ it
 processes text, images, tables, equations, functions and scripts into formatted
-documents. It is distributed as an open source, cross-platform and portable
+documents. It is distributed as an open source, cross-platform, portable
 self-extractiing zip file. 
 
 **rivt** processes a **rivt file** (.py) and outputs a text, PDF or HTML
@@ -86,13 +86,13 @@ This user manual is an example of an **HTML report**. Examples of
 
 ------------------------------------
 
-**rivt Distribution**
+**Distribution**
 
 ------------------------------------
 
 
-rivt is distributed as a self-extracting zip file for Windows, macOS and Linux.
-The download size is about 1 GB and it expands to about 2 GB after unzipping.
+**rivt** is distributed as a self-extracting zip file for Windows, macOS and Linux.
+The download size is about 1 GB that expands to about 2 GB after unzipping.
 
 .. table:: 
    :class: v-align-middle
@@ -107,16 +107,15 @@ The download size is about 1 GB and it expands to about 2 GB after unzipping.
 
 ------------------------------------
 
-**rivt Components**
+**Components**
 
 ------------------------------------
 
-rivt integrates three open source components, with their extensions and
-libraries, to produce a flexible interface for publishing engineering documents
-in several formats.  Important libraries and extensions used in the rivt
-distributioninclude Numpy, Ipython, tabulate, docutils, rst2pdf, Sphinx-PyData,
-ToDo-Highlight and Open-file.  A complete list of libraries and extensions is
-here.
+**rivt** integrates the three open source components shown below to provide a
+flexible interface and capable runtime environment.  Key libraries and
+extensions used in the rivt distribution include Numpy, Matplotlib, Ipython,
+tabulate, docutils, rst2pdf, Sphinx-PyData, ToDo-Highlight and Open-file.  A
+complete list of libraries and extensions is here.
 
 .. table:: 
    :class: v-align-middle
@@ -145,10 +144,10 @@ See the :ref:`FAQ <Licenses>` for details on open source licenses.
 -----------------------------------------------
 
 A **rivt project** is a cross-platform folder containing rivt, source and
-setting files. It includes sub-folders for **reports**, **handbooks** and
-**tools**. A project may contain one or more of each type of folder.  Projects
-and files are distributed through cloud databases like **Google Drive** or
-repositories like **GitHub** if version and distribution control is needed. 
+setting files in sub-folders for **reports**, **handbooks** and **tools**. A
+project may contain one or more of each type of folder.  Projects and files are
+distributed through cloud databases like **Google Drive** or repositories like
+**GitHub** if version and distribution control is needed. 
 
 .. table:: 
    :class: v-align-middle
@@ -220,7 +219,7 @@ questions.comments@openmodels.engineering
 
    <hr>
 
-   <p style="color:rgb(63,177,197);">ver: 1.0.0a20 
+   <p style="color:rgb(63,177,197);">ver: 2026.50.0a20 
     - rivt is currently <i>alpha sofware</i>. Some features are 
    incomplete and the program structure and markup may change.</p>
 
