@@ -65,6 +65,7 @@ Home
 .. _MathCad: https://www.mathcad.com/
 .. _Miniconda: https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda#miniconda
 .. _VSCodium: https://vscodium.com/
+.. _Enercalc: https://www.enercalc.com/
 
 ----------------------------------
 
@@ -73,16 +74,17 @@ Home
 ---------------------------------
 
 
-**rivt** is a a portable, standalone desktop distribution for writing and sharing
-engineering documents and their sources. Similar to `Matlab`_ or `MathCad`_ it
-processes text, images, tables, equations, functions and scripts into formatted
-documents. It is distributed as an open source, cross-platform, portable
-self-extractiing zip file. 
+**rivt** is a a portable, standalone desktop distribution for writing and
+sharing engineering documents and their sources. Similar to `Matlab`_ ,
+`MathCad`_ and `Enercalc_`, it processes text, images, tables, equations,
+functions, scripts and forms into formatted documents. It is distributed as an
+open source, cross-platform, portable self-extractiing zip file. 
 
-**rivt** processes a **rivt file** (.py) and outputs a text, PDF or HTML
-document (**doc**). **rivt reports** are organized collections of **rivt docs**.
-This user manual is an example of an **HTML report**. Examples of 
-**rivt files**, **docs** and **reports** are :ref:`here <rivt-tutor>`.
+**rivt** processes Python **rivt files** (.py) and outputs text, PDF or HTML
+documents (**docs**) organized into a **rivt report**.  This user manual is an
+example of an **HTML report**. Examples of **rivt files** and their associated
+**docs** and **reports** are provided :ref:`here <rivt-tutor>`. Python knowledge
+is not necessary to use **rivt** but it can extend its  capabilites.
 
 ------------------------------------
 
@@ -90,9 +92,9 @@ This user manual is an example of an **HTML report**. Examples of
 
 ------------------------------------
 
-
-**rivt** is distributed as a self-extracting zip file for Windows, macOS and Linux.
-The download size is about 1 GB that expands to about 2 GB after unzipping.
+**rivt** is distributed as a self-extracting zip file for Windows, macOS and
+Linux. The download is a 1 GB file that expands to a 2 GB single folder
+distribution.
 
 .. table:: 
    :class: v-align-middle
@@ -111,9 +113,9 @@ The download size is about 1 GB that expands to about 2 GB after unzipping.
 
 ------------------------------------
 
-**rivt** integrates three open source components - rivtlib, Python and VSCodium
-- to provide a flexible interface and capable runtime environment. Key libraries
-and extensions used in the rivt distribution include Numpy, Matplotlib, Ipython,
+**rivt** integrates three open source components - **rivtlib, Python** and
+**VSCodium** - into a capable runtime and flexible interface. Key libraries and
+extensions used in the distribution include Numpy, Matplotlib, Ipython,
 tabulate, docutils, rst2pdf, Sphinx-PyData, ToDo-Highlight and Open-file.  A
 complete list of libraries and extensions is here.
 
@@ -127,7 +129,7 @@ complete list of libraries and extensions is here.
    +----------------------------------------+---------------------------------------------------------+
    | |rivtdev_logo| |spaces| `rivtlibsrc`_  |    rivtlib source code                                  |
    +----------------------------------------+---------------------------------------------------------+
-   | |rivttool_logo| |spaces| `rivttools`_  |     rivt tools                                          |
+   | |rivttool_logo| |spaces| `rivttools`_  |    rivt tools                                           |
    +----------------------------------------+---------------------------------------------------------+
    | |conda_logo| |spaces| `Miniconda`_     |    Python distribution with engineering libraries       |
    +----------------------------------------+---------------------------------------------------------+
@@ -143,10 +145,11 @@ See the :ref:`FAQ <Licenses>` for details on open source licenses.
 
 -----------------------------------------------
 
-A **rivt project** is a cross-platform folder containing rivt, source and
-setting files in various sub-folders (see below). Projects and sub-folders are
-distributed through cloud databases like **Google Drive**, or repositories like
-**GitHub** if version and distribution control is needed. 
+A **rivt project** is a cross-platform folder containing **rivt**, **source**
+and **settings** files. They are ortganized into **report**, **handbook** and
+**tool** sub-folders (see below). Projects or sub-folders are distributed
+through cloud databases e.g. **Google Drive**, or repositories, e.g. **GitHub**,
+if version and distribution control is needed. 
 
 .. table:: 
    :class: v-align-middle
@@ -157,19 +160,20 @@ distributed through cloud databases like **Google Drive**, or repositories like
    | |git_logo| |spaces| :ref:`GitHub search <search-interface>` - interface for finding public **rivt projects** on GitHub  |
    +-------------------------------------------------------------------------------------------------------------------------+
 
-Within the **project folder**, the **report folder** produces a text, PDF or HTML
-report from one or more **rivt files**. Report files are limited to text, image
-and PDF files which provides for more secure and reliable distribution. **rivt
-markup** can designate selected sections of a **rivt project** for export and
-sharing, preserving privacy for selected report data.
+The **report folder** produces a text, PDF or HTML report from one or more **rivt
+files**. Source files are limited to text, image and PDF files which provides a
+more secure and reliable distribution. **rivt markup** can designate specific
+sections of a **rivt project** for export and open source sharing, thereby
+protecting private report data while facilitating sharing of technical content.
 
-The **handbook folder** organizes rivt files and source topically for direct
-inclusion in a **report folder**. The **tool folder** contains standalone Python
-tools, typically with a tkinter interface, that connect with rivt through
-interchangable files. 
+The **handbook folder** organizes rivt files into topical chapters for direct
+insertion into a **report folder**. 
 
-Required folder and file prefixes are in brackets. Underscored folders and their
-content are generated by **rivt**.  A project may contain one or more of each
+The **tool folder** contains standalone Python tools, typically with a tkinter
+GUI interface, that connect with rivt via file exchange. 
+
+Required folder and file prefixes are in brackets. Content in underscored
+folders is generated by **rivt**.  A project may contain one or more of each
 type of each folder.  See :ref:`here <complete-folders>` for the expanded folder
 structure.
 

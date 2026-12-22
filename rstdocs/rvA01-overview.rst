@@ -67,20 +67,21 @@ The :ref:`tutorial <rivt-tutor>` provides an example :ref:`rivt file
     <hr>
 
 Most engineering calculation documents are not fundamentally unique. The basic
-equations and methods are shared across many projects but with different
-parameters and organization.  However freely sharing and resuing engineering
-documents has been a challenge because they are complex and commercial software
-does not support modification without the original program. 
+equations and methods are shared across many projects, differing only in the
+parameters and organization.  Up to this point, freely sharing and resuing
+engineering documents has been a challenge because they are complex, and
+commercial software does not support document modification without buying the
+original or latest program. 
 
-The commercial market has developed a number of capable programs but with
-barriers to sharing and reuse that include:
+The commercial market has developed a number of capable programs but they come
+with barriers to sharing and reuse that include:
 
 - incompatible documents between different programs
 - costly software updates and forward incompatiblity 
 - limited platform availability
-- limited version control
-- limited report generation
-- limited collaboration
+- limited or no version control
+- limited or no report generation
+- limited or no collaboration
 
 The table below summarizes and compares limitations of common programs that
 *rivt* is designed to complement or replace.
@@ -103,42 +104,41 @@ Quarto           yes          yes        no     no        no           no       
 ============= ============ ========= ======== ========== =========== ========== ========= ============= ===========
 
 .. [2] Report generation.
-.. [3] Native Git version control.
-.. [4] Plain text input and output files.
-.. [5] Integrated syntax control of private/public files.
-.. [6] Calculation with dual units.
+.. [3] Native version control.
+.. [4] Plain text input and output.
+.. [5] Integrated control of private/public content.
+.. [6] Integrated dual unit calculation.
 .. [7] Forward and backward compatibility.
-.. [8] Cross-platform support.
-.. [9] Collaboration support.
-.. [10] Text, PDF, and HTML documents from the same input file.
+.. [8] Cross-platform distribution.
+.. [9] Integrated collaboration.
+.. [10] Text, PDF, and HTML documents from the same input files.
 
+Use cases for *rivt* include:
 
-The primary use cases for *rivt* include:
-
-A. producing reusable engineering documents that are easier to write, edit and 
+A. publishing reusable engineering documents that are easier to write, edit and 
    maintain compared to other widely used programs like LaTeX, Excel, or Word.
 
-B. producing documents that need to be separated into public
-   and private parts prior to sharing source.
+B. publishing documents that need to isolate private information 
+   prior to source sharing.
 
-D. functioning as a front and back end for other software.
+D. functioning as a software interface and post processor.
 
-C. using Python and AI tools to write and check engineering documents.
+C. implementing AI tools to write and check engineering documents.
 
-Document types that rivt can publish include:
+Document types that rivt might publish include:
 
 #. internal communications
 #. research documentation
 #. government permits
 #. technical reports
 #. funding applications
-#. teaching and presentation materials
+#. presentation materials
 #. homework
 
-*rivt* may not be the best fit for all use cases. `Quarto <https://quarto.org/>`_ 
+*rivt* may not be the best fit for everyuse case. `Quarto <https://quarto.org/>`_ 
 is likely a better fit for static documents with highly specific format requirements 
 including journal articles and books. For interactive calculation documents 
-that do not need organized report output, or separation of private and public 
+that do not need organized report output or separation of private and public 
 sections, `Jupyter Notebooks <https://jupyter.org/>`_ may be a better tool.
 
 .. toctree::

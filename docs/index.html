@@ -364,20 +364,22 @@
 <hr class="docutils" />
 <p><strong>rivt</strong></p>
 <hr class="docutils" />
-<p><strong>rivt</strong> is a a portable, standalone desktop distribution for writing and sharing
-engineering documents and their sources. Similar to <a class="reference external" href="https://www.mathworks.com/products/matlab.html" rel="noreferrer" target="_blank">Matlab</a> or <a class="reference external" href="https://www.mathcad.com/" rel="noreferrer" target="_blank">MathCad</a> it
-processes text, images, tables, equations, functions and scripts into formatted
-documents. It is distributed as an open source, cross-platform, portable
-self-extractiing zip file.</p>
-<p><strong>rivt</strong> processes a <strong>rivt file</strong> (.py) and outputs a text, PDF or HTML
-document (<strong>doc</strong>). <strong>rivt reports</strong> are organized collections of <strong>rivt docs</strong>.
-This user manual is an example of an <strong>HTML report</strong>. Examples of
-<strong>rivt files</strong>, <strong>docs</strong> and <strong>reports</strong> are <a class="reference internal" href="rvA03-tutor.html#rivt-tutor"><span class="std std-ref">here</span></a>.</p>
+<p><strong>rivt</strong> is a a portable, standalone desktop distribution for writing and
+sharing engineering documents and their sources. Similar to <a class="reference external" href="https://www.mathworks.com/products/matlab.html" rel="noreferrer" target="_blank">Matlab</a> ,
+<a class="reference external" href="https://www.mathcad.com/" rel="noreferrer" target="_blank">MathCad</a> and <cite>Enercalc_</cite>, it processes text, images, tables, equations,
+functions, scripts and forms into formatted documents. It is distributed as an
+open source, cross-platform, portable self-extractiing zip file.</p>
+<p><strong>rivt</strong> processes Python <strong>rivt files</strong> (.py) and outputs text, PDF or HTML
+documents (<strong>docs</strong>) organized into a <strong>rivt report</strong>.  This user manual is an
+example of an <strong>HTML report</strong>. Examples of <strong>rivt files</strong> and their associated
+<strong>docs</strong> and <strong>reports</strong> are provided <a class="reference internal" href="rvA03-tutor.html#rivt-tutor"><span class="std std-ref">here</span></a>. Python knowledge
+is not necessary to use <strong>rivt</strong> but it can extend its  capabilites.</p>
 <hr class="docutils" />
 <p><strong>Distribution</strong></p>
 <hr class="docutils" />
-<p><strong>rivt</strong> is distributed as a self-extracting zip file for Windows, macOS and Linux.
-The download size is about 1 GB that expands to about 2 GB after unzipping.</p>
+<p><strong>rivt</strong> is distributed as a self-extracting zip file for Windows, macOS and
+Linux. The download is a 1 GB file that expands to a 2 GB single folder
+distribution.</p>
 <div class="pst-scrollable-table-container"><table class="v-align-middle table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference external" href="https://rivt.download" rel="noreferrer" target="_blank">rivt-win64-2026-50-0a20.exe</a></p></td>
@@ -395,9 +397,9 @@ The download size is about 1 GB that expands to about 2 GB after unzipping.</p>
 <hr class="docutils" />
 <p><strong>Components</strong></p>
 <hr class="docutils" />
-<p><strong>rivt</strong> integrates three open source components - rivtlib, Python and VSCodium
-- to provide a flexible interface and capable runtime environment. Key libraries
-and extensions used in the rivt distribution include Numpy, Matplotlib, Ipython,
+<p><strong>rivt</strong> integrates three open source components - <strong>rivtlib, Python</strong> and
+<strong>VSCodium</strong> - into a capable runtime and flexible interface. Key libraries and
+extensions used in the distribution include Numpy, Matplotlib, Ipython,
 tabulate, docutils, rst2pdf, Sphinx-PyData, ToDo-Highlight and Open-file.  A
 complete list of libraries and extensions is here.</p>
 <div class="pst-scrollable-table-container"><table class="v-align-middle table">
@@ -427,10 +429,11 @@ complete list of libraries and extensions is here.</p>
 <hr class="docutils" />
 <p><strong>Sharing and Reuse</strong></p>
 <hr class="docutils" />
-<p>A <strong>rivt project</strong> is a cross-platform folder containing rivt, source and
-setting files in various sub-folders (see below). Projects and sub-folders are
-distributed through cloud databases like <strong>Google Drive</strong>, or repositories like
-<strong>GitHub</strong> if version and distribution control is needed.</p>
+<p>A <strong>rivt project</strong> is a cross-platform folder containing <strong>rivt</strong>, <strong>source</strong>
+and <strong>settings</strong> files. They are ortganized into <strong>report</strong>, <strong>handbook</strong> and
+<strong>tool</strong> sub-folders (see below). Projects or sub-folders are distributed
+through cloud databases e.g. <strong>Google Drive</strong>, or repositories, e.g. <strong>GitHub</strong>,
+if version and distribution control is needed.</p>
 <div class="pst-scrollable-table-container"><table class="v-align-middle table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference external" href="https://openmodels.engineering" rel="noreferrer" target="_blank"><img alt="open_logo" class="align-middle" src="_images/openmod2.png" style="width: 60px;" /></a>     <a class="reference external" href="https://openmodels.engineering" rel="noreferrer" target="_blank">openModels</a> - online Google Drive database of shared models and files ( including <strong>rivt</strong> )</p></td>
@@ -440,17 +443,17 @@ distributed through cloud databases like <strong>Google Drive</strong>, or repos
 </tbody>
 </table>
 </div>
-<p>Within the <strong>project folder</strong>, the <strong>report folder</strong> produces a text, PDF or HTML
-report from one or more <strong>rivt files</strong>. Report files are limited to text, image
-and PDF files which provides for more secure and reliable distribution. <strong>rivt
-markup</strong> can designate selected sections of a <strong>rivt project</strong> for export and
-sharing, preserving privacy for selected report data.</p>
-<p>The <strong>handbook folder</strong> organizes rivt files and source topically for direct
-inclusion in a <strong>report folder</strong>. The <strong>tool folder</strong> contains standalone Python
-tools, typically with a tkinter interface, that connect with rivt through
-interchangable files.</p>
-<p>Required folder and file prefixes are in brackets. Underscored folders and their
-content are generated by <strong>rivt</strong>.  A project may contain one or more of each
+<p>The <strong>report folder</strong> produces a text, PDF or HTML report from one or more <strong>rivt
+files</strong>. Source files are limited to text, image and PDF files which provides a
+more secure and reliable distribution. <strong>rivt markup</strong> can designate specific
+sections of a <strong>rivt project</strong> for export and open source sharing, thereby
+protecting private report data while facilitating sharing of technical content.</p>
+<p>The <strong>handbook folder</strong> organizes rivt files into topical chapters for direct
+insertion into a <strong>report folder</strong>.</p>
+<p>The <strong>tool folder</strong> contains standalone Python tools, typically with a tkinter
+GUI interface, that connect with rivt via file exchange.</p>
+<p>Required folder and file prefixes are in brackets. Content in underscored
+folders is generated by <strong>rivt</strong>.  A project may contain one or more of each
 type of each folder.  See <a class="reference internal" href="rvC03-folders.html#complete-folders"><span class="std std-ref">here</span></a> for the expanded folder
 structure.</p>
 <p><strong>rivt Folders</strong></p>
