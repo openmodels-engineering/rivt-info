@@ -74,11 +74,11 @@ Home
 ---------------------------------
 
 
-**rivt** is a a portable, standalone desktop distribution for writing and
-sharing engineering documents and their sources. Similar to `Matlab`_ ,
-`MathCad`_ and `Enercalc_`, it processes text, images, tables, equations,
-functions, scripts and forms into formatted documents. It is distributed as an
-open source, cross-platform, portable self-extractiing zip file. 
+**rivt** is a portable, standalone desktop distribution for writing and
+sharing engineering documents and their sources. It processes text, images,
+tables, equations, functions, scripts and forms into formatted documents,
+similar to `Matlab`_ , `MathCad`_ and `Enercalc_` . It is distributed as an open
+source, cross-platform, portable and self-extractiing zip file. 
 
 **rivt** processes Python **rivt files** (.py) and outputs text, PDF or HTML
 documents (**docs**) organized into a **rivt report**.  This user manual is an
