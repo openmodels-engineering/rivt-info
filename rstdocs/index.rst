@@ -180,10 +180,10 @@ expanded folder structure.
 
     [rivt-]Project-Label/             project folder       
          ├── .help/                        rivt help files
-         ├── .vscode/                      VSCodium settings (optional)
-         ├── .git                          git repository (optional)
+         ├── .vscode/                      VSCodium settings - optional
+         ├── .git                          git repository - optional
          ├── README.txt                    rivt-generated text report            
-         ├── [_rvpublic-Report-Label]/     rivt generated public project       
+         ├── [_rvpublic-Report-Label]/     rivt-generated public project       
          ├── [rvreport-]Report-Label/      report folder                    
             ├── [_published]/                 rivt-generated docs and reports
             ├── [_rstdocs]/                   rivt-generated rst files
@@ -202,9 +202,16 @@ expanded folder structure.
                └── [bk3-]chapter name/       chapter folder
          └── [rvtool-]Tool-Label/         tool set folder              
                ├── tool_launcher.py          interactive launcher
-               ├── cat1-tool1/               tool 1
-               ├── cat2-tool2/               tool 2
-               └── cat1-tool1/               tool 3
+               ├── cat1-tool1/               tool one
+               ├── cat2-tool2/               tool two
+               └── cat1-tool1/               tool three
+               
+
+-----------------------------------------------
+
+**Contact** 
+
+----------------------------------------------- 
 
 
 **rivt** was developed to :ref:`improve <rvmotivation>` the process of writing
@@ -216,7 +223,7 @@ questions.comments@openmodels.engineering
    <hr>
 
    <p style="color:rgb(63,177,197);">ver: 1.0.0a20 
-    - Note: rivt is currently <i>alpha sofware</i>. Some features are 
+    - rivt is currently <i>alpha sofware</i>. Some features are 
    incomplete and the program structure and markup may change.</p>
 
 .. toctree::
