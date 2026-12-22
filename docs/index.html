@@ -366,9 +366,9 @@
 <hr class="docutils" />
 <p><strong>rivt</strong> is a a standalone desktop program for writing and sharing engineering
 documents and their sources. Similar to <a class="reference external" href="https://www.mathworks.com/products/matlab.html" rel="noreferrer" target="_blank">Matlab</a> or <a class="reference external" href="https://www.mathcad.com/" rel="noreferrer" target="_blank">MathCad</a> it processes
-text, images, tables, equations and functions into formatted documents. It is
-distributed as an open source, cross-platform and portable self-extractiing zip
-file.</p>
+text, images, tables, equations, functions and scripts into formatted documents.
+It is distributed as an open source, cross-platform and portable
+self-extractiing zip file.</p>
 <p><strong>rivt</strong> processes a <strong>rivt file</strong> (.py) and outputs a text, PDF or HTML
 document (<strong>doc</strong>). <strong>rivt reports</strong> are organized collections of <strong>rivt docs</strong>.
 This user manual is an example of an <strong>HTML report</strong>. Examples of
@@ -393,11 +393,12 @@ This user manual is an example of an <strong>HTML report</strong>. Examples of
 <hr class="docutils" />
 <p><strong>rivt Components</strong></p>
 <hr class="docutils" />
-<p>rivt merges three open source components, with their extensions and libraries,
-to produce an integrated flexible interface for publishing engineering documents
-in a variety of formats.  Important libraries and extensions include Numpy,
-Ipython, tabulate, docutils, rst2pdf, Sphinx and PyData, ToDo Highlight and Open
-file.  A complete list is here.</p>
+<p>rivt integrates three open source components, with their extensions and
+libraries, to produce a flexible interface for publishing engineering documents
+in several formats.  Important libraries and extensions used in the rivt
+distributioninclude Numpy, Ipython, tabulate, docutils, rst2pdf, Sphinx-PyData,
+ToDo-Highlight and Open-file.  A complete list of libraries and extensions is
+here.</p>
 <div class="pst-scrollable-table-container"><table class="v-align-middle table">
 <tbody>
 <tr class="row-odd"><td><p>distribution</p></td>
@@ -423,14 +424,13 @@ file.  A complete list is here.</p>
 </div>
 <p>See the <a class="reference internal" href="rvE03-faq.html#licenses"><span class="std std-ref">FAQ</span></a> for details on open source licenses.</p>
 <hr class="docutils" />
-<p><strong>Project Sharing</strong></p>
+<p><strong>Sharing and Reuse</strong></p>
 <hr class="docutils" />
-<p>A <strong>rivt project</strong> is a group of <strong>rivt source files</strong> organized in a <strong>project
-folder</strong>. Source files are limited to text, image and PDF files which provides
-for more secure distribution. <strong>rivt markup</strong> can designate selected sections of
-a <strong>rivt project</strong> for export and sharing. Projects and files are distributed
-through cloud databases like <strong>Google Drive</strong> or registered repositories like
-<strong>GitHub</strong> if version and distribution control is needed.</p>
+<p>A <strong>rivt project</strong> is a folder containing rivt, source and setting files. It
+includes sub-folders for <strong>reports</strong>, <strong>handbooks</strong> and <strong>tools</strong>. A project may
+contain one or more of each type of folder.  Projects and files are distributed
+through cloud databases like <strong>Google Drive</strong> or repositories like <strong>GitHub</strong> if
+version and distribution control is needed.</p>
 <div class="pst-scrollable-table-container"><table class="v-align-middle table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference external" href="https://openmodels.engineering" rel="noreferrer" target="_blank"><img alt="open_logo" class="align-middle" src="_images/openmod2.png" style="width: 60px;" /></a>     <a class="reference external" href="https://openmodels.engineering" rel="noreferrer" target="_blank">openModels</a> - online Google Drive database of shared models and files ( including <strong>rivt</strong> )</p></td>
@@ -440,17 +440,15 @@ through cloud databases like <strong>Google Drive</strong> or registered reposit
 </tbody>
 </table>
 </div>
-<hr class="docutils" />
-<p><strong>rivt Project</strong></p>
-<hr class="docutils" />
-<p>A <strong>rivt project</strong> is a folder containing rivt, source and setting files. It
-includes sub-folders for <strong>reports</strong>, <strong>handbooks</strong> and <strong>tools</strong>. A project may
-contain one or more of each type of folder.</p>
-<p>A report folder produces a text, PDF or HTML report from one or more <strong>rivt
-files</strong>. A <strong>handbook folder</strong> topically organizes rivt files for
-straightforward inclusion in a <strong>report folder</strong>. A <strong>tool folder</strong> contains
-standalone Python tools, typically with a tkinter interface, that connect with
-rivt through interchangable files.</p>
+<p>Within the <strong>project folder*, the **report folder</strong> produces a text, PDF or HTML
+report from one or more <strong>rivt files</strong>. Report files are limited to text, image
+and PDF files which provides for more secure distribution. <strong>rivt markup</strong> can
+designate selected sections of a <strong>rivt project</strong> for export and sharing,
+preserving privacy for selected report data.</p>
+<p>The <strong>handbook folder</strong> organizes rivt files and source topically for direct
+inclusion in a <strong>report folder</strong>. The <strong>tool folder</strong> contains standalone Python
+tools, typically with a tkinter interface, that connect with rivt through
+interchangable files.</p>
 <p>Required folder and file prefixes are in brackets. Underscored folders and their
 content are generated by <strong>rivt</strong>. See <a class="reference internal" href="rvC03-folders.html#complete-folders"><span class="std std-ref">here</span></a> for the
 expanded folder structure.</p>
