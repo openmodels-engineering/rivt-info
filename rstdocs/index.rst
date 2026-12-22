@@ -192,22 +192,22 @@ structure.
             ├── [_rstdocs]/                   rivt-generated rst files
             ├── [_rvstor]/                    rivt-generated source files
             ├── [rvsrc]/                      author provided source files
-            ├── [reportscript-]Label.py       report generating script
+            ├── [report_gen-]Label.py      report generating script
             ├── [rv101-]filename1.py          rivt file
             ├── [rv102-]filename2.py          rivt file       
             └── [rv201-]filename3.py          rivt file     
          ├── [rvhandbk-]Book-Label/        handbook folder              
-               ├── [_pdfdocs]/               rivt-generated docs and report
-               ├── [_rstdocs]/               rivt-generated rst files
-               ├── [_rvstor]/                rivt-generated source files
-               ├── [bk1-]chapter name/       chapter folder                 
-               ├── [bk2-]chapter name/       chapter folder 
-               └── [bk3-]chapter name/       chapter folder
-         └── [rvtool-]Tool-Label/         tool set folder              
-               ├── tool_launcher.py          interactive launcher
-               ├── cat1-tool1/               tool one
-               ├── cat2-tool2/               tool two
-               └── cat1-tool1/               tool three
+               ├── [_pdfdocs]/                rivt-generated docs and report
+               ├── [_rstdocs]/                rivt-generated rst files
+               ├── [_rvstor]/                 rivt-generated source files
+               ├── [bk1-]chapter name/        chapter folder                 
+               ├── [bk2-]chapter name/        chapter folder 
+               └── [bk3-]chapter name/        chapter folder
+         └── [rvtool-]Tool-Label/          tool set folder              
+               ├── tool_launcher.py           interactive launcher
+               ├── cat1-tool1/                tool one
+               ├── cat2-tool2/                tool two
+               └── cat1-tool1/                tool three
                
 
 -----------------------------------------------
