@@ -127,7 +127,7 @@ complete list of libraries and extensions is here.
    +----------------------------------------+---------------------------------------------------------+
    | |rivtdev_logo| |spaces| `rivtlibsrc`_  |    rivtlib source code                                  |
    +----------------------------------------+---------------------------------------------------------+
-   | |rivttool_logo| |spaces| `rivttools`_ |     rivt tools                                           |
+   | |rivttool_logo| |spaces| `rivttools`_  |     rivt tools                                          |
    +----------------------------------------+---------------------------------------------------------+
    | |conda_logo| |spaces| `Miniconda`_     |    Python distribution with engineering libraries       |
    +----------------------------------------+---------------------------------------------------------+
