@@ -58,7 +58,7 @@ Home
 
 .. _rivtlib: https://pypi.org/project/rivtlib
 .. _rivtlibsrc: https://rivtlib.dev
-.. _rivttools: https://github.com/openmodels-engineering/rivttools
+.. _rivttools: https://rivt.tools
 .. _openModels: https://openmodels.engineering
 .. _Matlab: https://www.mathworks.com/products/matlab.html
 .. _Matlab runtime: https://www.mathworks.com/products/compiler/matlab-runtime.html
@@ -111,9 +111,9 @@ The download size is about 1 GB that expands to about 2 GB after unzipping.
 
 ------------------------------------
 
-**rivt** integrates the three open source components shown below to provide a
-flexible interface and capable runtime environment.  Key libraries and
-extensions used in the rivt distribution include Numpy, Matplotlib, Ipython,
+**rivt** integrates three open source components - rivtlib, Python and VSCodium
+- to provide a flexible interface and capable runtime environment. Key libraries
+and extensions used in the rivt distribution include Numpy, Matplotlib, Ipython,
 tabulate, docutils, rst2pdf, Sphinx-PyData, ToDo-Highlight and Open-file.  A
 complete list of libraries and extensions is here.
 
@@ -127,7 +127,7 @@ complete list of libraries and extensions is here.
    +----------------------------------------+---------------------------------------------------------+
    | |rivtdev_logo| |spaces| `rivtlibsrc`_  |    rivtlib source code                                  |
    +----------------------------------------+---------------------------------------------------------+
-   | |rivttool_logo| |spaces| `rivtlibsrc`_ |    rivt repository                                      |
+   | |rivttool_logo| |spaces| `rivttools`_ |     rivt tools                                           |
    +----------------------------------------+---------------------------------------------------------+
    | |conda_logo| |spaces| `Miniconda`_     |    Python distribution with engineering libraries       |
    +----------------------------------------+---------------------------------------------------------+
