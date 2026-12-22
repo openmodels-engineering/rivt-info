@@ -81,10 +81,11 @@ similar to `Matlab`_ , `MathCad`_ and `Enercalc`_. It is distributed as an open
 source, cross-platform, portable and self-extractiing zip file. 
 
 **rivt** processes Python **rivt files** (.py) and outputs text, PDF or HTML
-documents (**docs**) organized into a **rivt report**.  This user manual is an
-example of an **HTML report**. Examples of **rivt files** and their associated
-**docs** and **reports** are provided :ref:`here <rivt-tutor>`. Python knowledge
-is not necessary to use **rivt** but it can extend its  capabilites.
+documents (**docs**) organized into a **rivt report**.  The user manual you are
+reading is an example of an **HTML report**. Other examples of **rivt files**
+and their associated **docs** and **reports** are provided :ref:`here
+<rivt-tutor>`. Python knowledge is not necessary for **rivt** but it can
+extend its capabilites.
 
 ------------------------------------
 
