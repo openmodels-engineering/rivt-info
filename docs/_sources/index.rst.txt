@@ -73,10 +73,10 @@ Home
 ---------------------------------
 
 
-**rivt** is a a standalone desktop program for writing and sharing engineering
-documents and their sources. Similar to `Matlab`_ or `MathCad`_ it processes
-text, images, tables, equations, functions and scripts into formatted documents.
-It is distributed as an open source, cross-platform and portable
+**rivt** is a a portable, standalone desktop program for writing and sharing
+engineering documents and their sources. Similar to `Matlab`_ or `MathCad`_ it
+processes text, images, tables, equations, functions and scripts into formatted
+documents. It is distributed as an open source, cross-platform and portable
 self-extractiing zip file. 
 
 **rivt** processes a **rivt file** (.py) and outputs a text, PDF or HTML
@@ -90,6 +90,9 @@ This user manual is an example of an **HTML report**. Examples of
 
 ------------------------------------
 
+
+rivt is distributed as a self-extracting zip file for Windows, macOS and Linux.
+The download size is about 1 GB and it expands to about 2 GB after unzipping.
 
 .. table:: 
    :class: v-align-middle
@@ -141,11 +144,11 @@ See the :ref:`FAQ <Licenses>` for details on open source licenses.
 
 -----------------------------------------------
 
-A **rivt project** is a folder containing rivt, source and setting files. It
-includes sub-folders for **reports**, **handbooks** and **tools**. A project may
-contain one or more of each type of folder.  Projects and files are distributed
-through cloud databases like **Google Drive** or repositories like **GitHub** if
-version and distribution control is needed. 
+A **rivt project** is a cross-platform folder containing rivt, source and
+setting files. It includes sub-folders for **reports**, **handbooks** and
+**tools**. A project may contain one or more of each type of folder.  Projects
+and files are distributed through cloud databases like **Google Drive** or
+repositories like **GitHub** if version and distribution control is needed. 
 
 .. table:: 
    :class: v-align-middle
@@ -158,9 +161,9 @@ version and distribution control is needed.
 
 Within the **project folder*, the **report folder** produces a text, PDF or HTML
 report from one or more **rivt files**. Report files are limited to text, image
-and PDF files which provides for more secure distribution. **rivt markup** can
-designate selected sections of a **rivt project** for export and sharing,
-preserving privacy for selected report data.
+and PDF files which provides for more secure and reliable distribution. **rivt
+markup** can designate selected sections of a **rivt project** for export and
+sharing, preserving privacy for selected report data.
 
 The **handbook folder** organizes rivt files and source topically for direct
 inclusion in a **report folder**. The **tool folder** contains standalone Python
