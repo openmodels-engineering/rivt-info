@@ -57,7 +57,7 @@ Home
 
 
 .. _rivtlib: https://pypi.org/project/rivtlib
-.. _rivtlibsrc: https://github.com/rivtlib-dev/rivtlib/
+.. _rivtlibsrc: https://rivtlib.dev
 .. _rivttools: https://github.com/openmodels-engineering/rivttools
 .. _openModels: https://openmodels.engineering
 .. _Matlab: https://www.mathworks.com/products/matlab.html
