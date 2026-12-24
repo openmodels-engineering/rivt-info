@@ -123,7 +123,6 @@ all                     **##** text                               nonprinting co
 ========== ========================================= ===============================
 API Scope         Block Tag                                Description 
 ========== ========================================= ===============================
-rv.R        **_[[WRITE]]** var name                   :ref:`Write block`
 rv.R        **_[[SHELL]]** os, *wait;nowait*          :ref:`Shell script`
 rv.I,V      **_[[TABLE]]** label                      :ref:`Table block`
 rv.D        **_[[METADATA]]** label                   :ref:`Meta block` 
@@ -176,14 +175,10 @@ rv.V         a **>** c | unit, decimal, text1, text2 | label                :ref
 API Scope           Command                                                        Description
 ========== =============================================================== ========================
 rv.R        **| SCRIPT |** file name | args, output file                     :ref:`Script file`
-rv.R        **| ARGS |** file name | namespace                               :ref:`Args file`
-rv.R        **| TEXT |** file name | type                                    :ref:`Text file` 
 rv.I, V     **| IMAGE |** file name | caption, scale, num;non, time;not      :ref:`Image file`
 rv.I, V     **| IMAGE2 |** file1, file2 | c1,c2,s1,s2,n1,n2                  :ref:`Adjacent images`
 rv.I, V     **| TABLE |** file name | title,width,head;nohead,num;non        :ref:`Table file`    
 rv.V        **| VALTABLE |** file name | title, width, num;non               :ref:`Valtable file`
-rv.V        **| VALSTOR |** file name | title, width, num;non                :ref:`Valstor file`
-rv.V        **| PYTHON |** file name | args, var, type, label                :ref:`Function value`  
 rv.V        **| FUNCTION |** function name | args, var, type, label          :ref:`Function value`  
 rv.T        **| COPY |** abs src path | abs dest path | file pattern         :ref:`Copy file`
 rv.T        **| SHELL |** abs file path | os, wait                           :ref:`Shell file`

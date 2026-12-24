@@ -401,45 +401,44 @@
 <h1><strong>C.2 | Files</strong><a class="headerlink" href="#c-2-files" title="Link to this heading">#</a></h1>
 <hr><section id="c-2-1-file-types">
 <span id="file-types"></span><h2><strong>C.2-1</strong> File Types<a class="headerlink" href="#c-2-1-file-types" title="Link to this heading">#</a></h2>
-<hr><p>rivt formatting <em>tags</em> and file <em>commands</em> have an <a class="reference internal" href="rvB02-markup.html#markup-r"><span class="std std-ref">API scope</span></a>.
-The <em>Insert and Values APIs</em> have a fixed set fo tags and commands. The Run and
-Tools tags and command are extensible and function as a plugin-architecture.</p>
-<p><a class="reference external" href="https://pypi.org/project/rivtlib/" rel="noreferrer" target="_blank">rivtlib</a> is the Python library that
-compiles a <em>rivt file</em> to a text, PDF or HTML doc. A <em>rivt file</em> is a
-Python file (.py) that imports the <em>rivtlib</em> Python package and includes
+<hr><p>rivt formatting <em>tags</em> and <em>commands</em> have an <a class="reference internal" href="rvB02-markup.html#markup-r"><span class="std std-ref">API scope</span></a>.
+The <em>Insert and Values APIs</em> have an internal, intergrated set of tags and
+commands that. The Run and Tasks tags and commands interact with external
+programs, scripts and tools.</p>
+<p><a class="reference external" href="https://pypi.org/project/rivtlib/" rel="noreferrer" target="_blank">rivtlib</a> is the Python package that
+compiles a <em>rivt file</em> to a text, PDF or HTML doc. A <em>rivt file</em> is a Python
+file (.py) that imports the <em>rivtlib</em> Python package and includes
 <em>rivt markup</em>. <em>rivt</em> dependencies are listed <cite>:ref:here &lt;rivtstudio-settings&gt;</cite>.</p>
+<p>The <a class="reference external" href="rivt.download" rel="noreferrer" target="_blank">rivt distribution</a> installation includes the
+<a class="reference external" href="https://vscodium.com/" rel="noreferrer" target="_blank">VSCodium IDE</a>, a full featured IDE with
+<a class="reference internal" href="rvD01-components.html#rivtstudio-settings"><span class="std std-ref">rivt profiles and extensions</span></a>.  The lightweight
+<a class="reference external" href="https://pyzo.org/" rel="noreferrer" target="_blank">Pyzo</a> IDE is also installed with the <em>rivtlib package</em>.</p>
 <p>A <em>public rivt file</em> is a subset of a <em>rivt file</em>, made up of sections the
 author chooses to share under an <a class="reference external" href="https://opensource.org/licenses" rel="noreferrer" target="_blank">Open Source license</a>. <em>rivt</em> is designed to seamlessly extract
-public files, allowing the author discretion in choosing which file
-sections to make public.</p>
-<p>Groups of <em>rivt files</em> may be compiled and linked into a single
+public files, allowing the author discretion in choosing which file sections to
+make public.</p>
+<p>A single or groups of <em>rivt files</em> may be compiled and linked into a single
 <a class="reference internal" href="rvC01-publish.html#rivt-report"><span class="std std-ref">rivt report</span></a>. Collections of <em>rivt files</em> with related
 subject matter may be grouped together as a <a class="reference internal" href="rvC03-folders.html#book-folder"><span class="std std-ref">rivtbook</span></a>.</p>
-<p><em>rivt files</em> are generally edited and run in an IDE. The lightweight
-<a class="reference external" href="https://pyzo.org/" rel="noreferrer" target="_blank">Pyzo</a> IDE is installed by rivtlib. The
-<a class="reference external" href="https://code.visualstudio.com/" rel="noreferrer" target="_blank">VSCode IDE</a> is a full featured IDE
-with rivt profiles and extensions documented <a class="reference internal" href="rvD01-components.html#rivtstudio-settings"><span class="std std-ref">here</span></a>.
-<em>VSCode</em> is installed with the portable <a class="reference internal" href="rvD01-components.html#rivtstudio"><span class="std std-ref">rivtstudio</span></a> installation.</p>
 <p><em>rivt file</em> examples are illustrated <a class="reference internal" href="rvA03-tutor.html#rivt-tutor"><span class="std std-ref">here</span></a>. Additional
 <em>rivt files</em> may be downloaded from <em>Google Drive</em> at
 <a class="reference external" href="https://www.openmodels.info/" rel="noreferrer" target="_blank">OpenModels.info</a>.  An interface for searching
 <em>public rivt files</em> on <em>GitHub</em> is <a class="reference internal" href="rvD04-collab.html#search-interface"><span class="std std-ref">here</span></a>.</p>
 <p><strong>rivt file</strong></p>
 <p>A <em>rivt file</em> provides the formatting instructions and content that generate
-<em>rivt docs</em>. Each <em>rivt file</em> has a <em>doc number</em> prefix that specifies the
-<em>doc</em> division. The <em>doc number</em> prefix includes a single digit capital
-alphanumeric division label <em>D</em>, followed by a two digit subdivision
-number <em>ss</em>. For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>rvDss-<span class="o">]</span>file-name.py
+<em>rivt docs</em>. Each <em>rivt file</em> has a <em>report number</em> prefix that specifies the
+<em>division</em> and <em>doc number</em>. The <em>division</em> number is a single digit
+alphanumeric division label <em>D</em>, followed by a two digit doc number <em>nn</em>. For
+example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>rvDnn-<span class="o">]</span>file-name.py
 
 rvB02-Beam-Loads.py
 </pre></div>
 </div>
-<p>project folders  or <a class="reference internal" href="rvC03-folders.html#book-folder"><span class="std std-ref">rivtbook</span></a>
-which work well as <em>GitHub</em> repositories. <em>rivt</em> also generates a <em>GitHub</em>
+<p><em>rivt</em> algenerates a <em>GitHub</em>
 README file from a <em>rivt report</em>.</p>
-<p><strong>Author provided source file inputs</strong></p>
-<p><em>rivt</em> reads and writes file types including:</p>
+<p><strong>Source filess</strong></p>
+<p><em>rivt</em> reads and writes several file types including:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>description</p></th>
@@ -462,57 +461,28 @@ README file from a <em>rivt report</em>.</p>
 <tr class="row-even"><td><p>Shell and terminal commands</p></td>
 <td><p>.sh, .bat, .cmd</p></td>
 </tr>
-</tbody>
-</table>
-</div>
-<p>Files for use in a <em>rivt doc</em> are read and written to default folders that may
-be changed by specifiying file paths relative to the <em>rivt file</em>. The</p>
-<div class="line-block">
-<div class="line">IMAGE | filename.png | parameters</div>
-</div>
-<p><strong>Report files written by rivtlib</strong></p>
-<p><em>rivt</em> also generates and saves files that can be read by subsequent <em>rivt
-files</em>.  When generating reports these are written to <em>rv_stor</em> folder and
-subfolders and include:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>description</p></th>
-<th class="head"><p>written file types</p></th>
+<tr class="row-odd"><td><p>Scripts</p></td>
+<td><p>.py</p></td>
 </tr>
-</thead>
-<tbody>
 <tr class="row-even"><td><p>Value files</p></td>
 <td><p>.csv</p></td>
 </tr>
-<tr class="row-odd"><td><p>Stored sections</p></td>
-<td><p>.txt</p></td>
-</tr>
-<tr class="row-even"><td><p>Log files</p></td>
-<td><p>.txt</p></td>
-</tr>
-<tr class="row-odd"><td><p>Python output</p></td>
-<td><p>.png, .jpg, .csv, .dat, xlsx</p></td>
-</tr>
-<tr class="row-even"><td><p>Formatted text files</p></td>
-<td><p>.txt, .tex, html, .md, .rst</p></td>
-</tr>
-<tr class="row-odd"><td><p>Public rivt files</p></td>
-<td><p>.py</p></td>
-</tr>
 </tbody>
 </table>
 </div>
+<p>Files for use in a <em>rivt doc</em> are read and written to relative file paths that may
+be changed relative to the <em>rivt file</em>.</p>
 <p class="center"><strong>Value files</strong></p>
-<p>A <em>value file</em> is a <em>csv</em> file that defines variable values. A values file
-is exported to rv_stor for each Values API call. The filename has the form:</p>
+<p>A <em>value file</em> is a <em>csv</em> file that defines rivt variable values. A values file
+is exported to <em>_rvstor</em> for each rv.V() API call. The filename has the form:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vDss-S-rivtfile.csv
 </pre></div>
 </div>
-<p>where Dss is the doc number, S is the section number, and rivtfile.csv is the
-original <em>rivt file</em> name. The file may be read using the VALUE command.</p>
+<p>where Dss is the report number, S is the section number, and rivtfile.csv is the
+original <em>rivt file</em> name. The file may be read using the VALTABLE command.</p>
 <p class="center"><strong>Log files</strong></p>
 <p>Log files include a backup of each rivt file and a record of most steps of
-<em>rivt</em> file processing and are written to the <em>/logs</em> subfolder of <em>rv_stor</em>.
+<em>rivt</em> file processing and are written to the <em>/logs</em> subfolder of <em>_rvstor</em>.
 They are written when the PUBLISH command is executed. Each log file has the
 form:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>log-Dss-rivtfile.txt
@@ -547,39 +517,20 @@ default (see <cite>:doc: &lt;rvF01-quickref&gt;</cite>).</p>
 <span class="s2">    """</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Sections are written to a rivt file in the <em>/public</em> folder with a file name
-composed as:</p>
+<p>Sections are written to a rivt file in the <em>_rvpublic-reportname</em> folder with a
+file name composed as:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rivt file name
 
     rvAnn-filename.py
 
-modified with an additional hyphen
+public rivt file modified with an additional hyphen
 
     rv-Ann-filename.py
 </pre></div>
 </div>
-<p>The public folder may be uploaded to a GitHub repo for public sharing. When
-files are downloaded for reuse the extra hyphens may be removed with a batch
-remove command (e.g. in VSCode).</p>
-<hr></section>
-<section class="center" id="c-2-4-contribute-to-rivt-and-rivtlib">
-<h2><strong>C.2-4</strong> Contribute to rivt and rivtlib<a class="headerlink" href="#c-2-4-contribute-to-rivt-and-rivtlib" title="Link to this heading">#</a></h2>
-<hr><p><em>rivtlib</em> can be improved by:</p>
-<blockquote>
-<div><blockquote>
-<div><ul class="simple">
-<li><p>providing pull requests.</p></li>
-<li><p>submitting issues and bugs.</p></li>
-<li><p>contributing to documentation and examples.</p></li>
-</ul>
-</div></blockquote>
-<p><em>rivt</em> can be improved by:</p>
-<blockquote>
-<div><ul class="simple">
-<li><p>contributing to packages and extensions used by <em>rivt</em>.</p></li>
-</ul>
-</div></blockquote>
-</div></blockquote>
+<p>The public folder, stripped of private information, may be shared as open
+source. When files are downloaded for reuse the extra hyphens may be removed
+with a batch remove command in VSCodium.</p>
 </section>
 </section>
 
@@ -632,7 +583,6 @@ remove command (e.g. in VSCode).</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-1-file-types"><strong>C.2-1</strong> File Types</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-3-public-files"><strong>C.2-3</strong> Public files</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-4-contribute-to-rivt-and-rivtlib"><strong>C.2-4</strong> Contribute to rivt and rivtlib</a></li>
 </ul>
   </nav></div>
 

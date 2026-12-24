@@ -338,7 +338,7 @@
 <li class="toctree-l1"><a class="reference internal" href="rvB02-markup.html"><strong>B.2 | Markup</strong></a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#"><strong>B.3 | Line Tags</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="rvB04-blocktags.html"><strong>B.4 | Block Tags</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rvB05-assigntags.html"><strong>B.5 | Assignment Tags</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="rvB05-assign.html"><strong>B.5 | Value Assignments</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="rvB06-commands.html"><strong>B.6 | Command Tags</strong></a></li>
 </ul>
 </div>
@@ -438,7 +438,7 @@
 <td><p><a class="reference internal" href="#url-link"><span class="std std-ref">B.3-11 URL link</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>rv.I,V</p></td>
-<td><p>text <strong>_[#]</strong> text</p></td>
+<td><p>text <strong>_[N]</strong> text</p></td>
 <td><p><a class="reference internal" href="#endnote-number"><span class="std std-ref">B.3-8  Endnote number</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>rv.I,V</p></td>
@@ -458,11 +458,11 @@
 <td><p><a class="reference internal" href="#number-table"><span class="std std-ref">B.3-13 Table number</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>rv.I,V</p></td>
-<td><p><strong>ASCII math _[M]</strong> description</p></td>
+<td><p><strong>ASCII math _[M]</strong> description, <em>num</em></p></td>
 <td><p><a class="reference internal" href="#ascii-math"><span class="std std-ref">B.3-6 ASCII math</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>rv.I,V</p></td>
-<td><p><strong>LaTeX math _[L]</strong> description</p></td>
+<td><p><strong>LaTeX math _[L]</strong> description, <em>num</em></p></td>
 <td><p><a class="reference internal" href="#latex-math"><span class="std std-ref">B.3-7 LaTeX math</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>rv.I,V</p></td>
@@ -633,12 +633,12 @@ Example:
 are defined with the block tag _[[ENDNOTE]] and are listed at the end of the
 <em>doc</em>.</p>
 <aside class="topic">
-<p class="topic-title">_[#]</p>
+<p class="topic-title">_[N]</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
-    text _[#] more text
+    text _[N] more text
 
 Example:
-    This is a sentence with an endnote _[#] tag.
+    This is a sentence with an endnote _[N] tag.
 </pre></div>
 </div>
 </aside>

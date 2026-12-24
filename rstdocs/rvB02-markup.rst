@@ -175,8 +175,7 @@ Title **_[T]**                                                           :ref:`N
 | **TABLE** | file | title,width,rows,align,head, *num;non*              :ref:`Table file`     
 | **IMAGE** | file |  scale, caption, *num;non*                          :ref:`Image file`
 | **IMAGE2** | file1, file2 | c1, c2, s1, s2, *num;non*, *num;non*       :ref:`Adjacent images`
-| **VALTABLE** | file | title, width, rows, *num;non*                    :ref:`Valtable file`
-| **VALSTOR** | file name | title, width, *num;non*                      :ref:`Valstor file`     
+| **VALTABLE** | file | title, width, rows, *num;non*                    :ref:`Valtable file`   
 a **==:** 1*IN  | unit1, unit2, decimal| label, *num;non*                :ref:`Define value`
 c **<=:** expression | unit1, unit2, decimal, num | label, *num;non*     :ref:`Assign value`
 c **:=:** function | unit1, unit2, decimal | label; *docstr*, *num;non*  :ref:`Function value`

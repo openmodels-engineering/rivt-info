@@ -61,7 +61,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="C.1 | Publish" href="rvC01-publish.html" />
-    <link rel="prev" title="B.5 | Assignment Tags" href="rvB05-assigntags.html" />
+    <link rel="prev" title="B.5 | Value Assignments" href="rvB05-assign.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -338,7 +338,7 @@
 <li class="toctree-l1"><a class="reference internal" href="rvB02-markup.html"><strong>B.2 | Markup</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="rvB03-linetags.html"><strong>B.3 | Line Tags</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="rvB04-blocktags.html"><strong>B.4 | Block Tags</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rvB05-assigntags.html"><strong>B.5 | Assignment Tags</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="rvB05-assign.html"><strong>B.5 | Value Assignments</strong></a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#"><strong>B.6 | Command Tags</strong></a></li>
 </ul>
 </div>
@@ -414,64 +414,44 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>rv.R</p></td>
-<td><p><strong>| SCRIPT |</strong> file name | type, arg name, output file</p></td>
+<td><p><strong>| SCRIPT |</strong> rel file path | type, arg name, output file</p></td>
 <td><p><a class="reference internal" href="#script-file"><span class="std std-ref">B.6-2 Script</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>rv.R</p></td>
-<td><p><strong>| ARGS |</strong> file name | dict name</p></td>
-<td><p><a class="reference internal" href="#args-file"><span class="std std-ref">B.6-3 Args</span></a></p></td>
+<tr class="row-odd"><td><p>rv.I, V</p></td>
+<td><p><strong>| IMAGE |</strong> file name | caption, scale, <em>num</em>, date</p></td>
+<td><p><a class="reference internal" href="#image-file"><span class="std std-ref">B.6-3 IMAGE</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>rv.I, V</p></td>
-<td><p><strong>| IMAGE |</strong> file name | caption, scale, <em>num;non</em>, date</p></td>
-<td><p><a class="reference internal" href="#image-file"><span class="std std-ref">B.6-5 IMAGE</span></a></p></td>
+<td><p><strong>| IMAGE2 |</strong> file1, file2 | c1,c2,s1,s2, <em>num</em>, date</p></td>
+<td><p><a class="reference internal" href="#adjacent-images"><span class="std std-ref">B.6-4 Adjacent images</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>rv.I, V</p></td>
-<td><p><strong>| IMAGE2 |</strong> file1, file2 | c1,c2,s1,s2, <em>num;non</em>, date</p></td>
-<td><p><a class="reference internal" href="#adjacent-images"><span class="std std-ref">B.6-6 Adjacent images</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>rv.I, V</p></td>
-<td><p><strong>| TABLE |</strong> file name | title,width, <em>head;noh</em>, <em>num;non</em></p></td>
-<td><p><a class="reference internal" href="#table-file"><span class="std std-ref">B.6-7 Table</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>rv.V</p></td>
-<td><p><strong>| VALTABLE |</strong> file name | title, width, <em>num;non</em></p></td>
-<td><p><a class="reference internal" href="#valtable-file"><span class="std std-ref">B.6-8  Valtable</span></a></p></td>
+<td><p><strong>| TABLE |</strong> file name | title,width, header, <em>num</em></p></td>
+<td><p><a class="reference internal" href="#table-file"><span class="std std-ref">B.6-5 Table</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>rv.V</p></td>
-<td><p><strong>| VALSTOR |</strong> file name | title, width, <em>num;non</em></p></td>
-<td><p><a class="reference internal" href="#valstor-file"><span class="std std-ref">B.6-9  Valstor</span></a></p></td>
+<td><p><strong>| VALTABLE |</strong> file name | title, width, <em>num</em></p></td>
+<td><p><a class="reference internal" href="#valtable-file"><span class="std std-ref">B.6-6  Valtable</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>rv.V</p></td>
-<td><p><strong>| PYTHON |</strong> file name | args, var, type, label</p></td>
-<td><p><a class="reference internal" href="#function-value"><span class="std std-ref">B.6-11 Function</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>rv.V</p></td>
 <td><p><strong>| FUNCTION |</strong> function name | args, var, type, label</p></td>
-<td><p><a class="reference internal" href="#function-value"><span class="std std-ref">B.6-11 Function</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>rv.T</p></td>
-<td><p><strong>| COPY |</strong> abs src path | abs dest path | file pattern</p></td>
-<td><p><a class="reference internal" href="#copy-file"><span class="std std-ref">B.6-12 Copy Files</span></a></p></td>
+<td><p><a class="reference internal" href="#function-value"><span class="std std-ref">B.6-7 Function</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>rv.T</p></td>
-<td><p><strong>| SHELL |</strong> abs file path | os, wait</p></td>
-<td><p><a class="reference internal" href="#shell-file"><span class="std std-ref">B.6-13 Shell file</span></a></p></td>
+<td><p><strong>| COPY |</strong> abs src path | rel dest path | file pattern</p></td>
+<td><p><a class="reference internal" href="#copy-file"><span class="std std-ref">B.6-8 Copy Files</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>rv.T</p></td>
-<td><p><strong>| ABSTEXT |</strong> file name | type</p></td>
-<td><p><a class="reference internal" href="#text-file"><span class="std std-ref">B.6-4 Text</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>rv.T</p></td>
-<td><p><strong>| ABSIMAGE |</strong> file name | caption, scale, num;non, time;not</p></td>
-<td><p><a class="reference internal" href="#image-file"><span class="std std-ref">B.6-5 IMAGE</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>rv.D</p></td>
-<td><p><strong>| PUBLISH |</strong> doc title | type</p></td>
-<td><p><a class="reference internal" href="#publish-doc"><span class="std std-ref">B.6-14 Publish doc</span></a></p></td>
+<td><p><strong>| SHELL |</strong> rel file path | os, <em>wait</em></p></td>
+<td><p><a class="reference internal" href="#shell-file"><span class="std std-ref">B.6-9 Shell file</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>rv.D</p></td>
-<td><p><strong>| ATTACHPDF |</strong> file name | front;back, title</p></td>
-<td><p><a class="reference internal" href="#attach-pdf"><span class="std std-ref">B.6-15 Attach PDF</span></a></p></td>
+<td><p><strong>| PUBLISH |</strong> doc title | <em>txt;pdf;html</em></p></td>
+<td><p><a class="reference internal" href="#publish-doc"><span class="std std-ref">B.6-10 Publish doc</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>rv.D</p></td>
+<td><p><strong>| ATTACHPDF |</strong> file name | <em>front;back</em> , title</p></td>
+<td><p><a class="reference internal" href="#attach-pdf"><span class="std std-ref">B.6-11 Attach PDF</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -480,58 +460,46 @@
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Command</p></th>
-<th class="head"><p>Default Path <a class="footnote-reference brackets" href="#id4" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></th>
+<th class="head"><p>Typical Relative Paths <a class="footnote-reference brackets" href="#id4" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></th>
 <th class="head"><p>R/W</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>| SCRIPT |</p></td>
-<td><p><strong>rv_stor-…/</strong>  <a class="footnote-reference brackets" href="#id5" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
-<td><p>R/W</p></td>
-</tr>
-<tr class="row-odd"><td><p>| ARGS |</p></td>
-<td><p><strong>rvreport-…/data</strong></p></td>
+<tr class="row-even"><td><p>| IMAGE |</p></td>
+<td><p><strong>image/file</strong> or <strong>img/file</strong></p></td>
 <td><p>R</p></td>
 </tr>
-<tr class="row-even"><td><p>| TEXT |</p></td>
-<td><p><strong>rvreport-…/data</strong></p></td>
+<tr class="row-odd"><td><p>| IMAGE2 |</p></td>
+<td><p><strong>image/file</strong> or <strong>img/file</strong></p></td>
 <td><p>R</p></td>
 </tr>
-<tr class="row-odd"><td><p>| IMAGE |</p></td>
-<td><p><strong>rvreport-…/image</strong></p></td>
+<tr class="row-even"><td><p>| TABLE |</p></td>
+<td><p><strong>data/file</strong> or <strong>dat/file</strong></p></td>
 <td><p>R</p></td>
 </tr>
-<tr class="row-even"><td><p>| IMAGE2 |</p></td>
-<td><p><strong>rvreport-…/image</strong></p></td>
-<td><p>R</p></td>
-</tr>
-<tr class="row-odd"><td><p>| TABLE |</p></td>
-<td><p><strong>rvreport-…/data</strong></p></td>
-<td><p>R</p></td>
-</tr>
-<tr class="row-even"><td><p>| VALTABLE |</p></td>
-<td><p><strong>rvreport-…/vals</strong></p></td>
-<td><p>R</p></td>
-</tr>
-<tr class="row-odd"><td><p>| VALSTOR |</p></td>
-<td><p><strong>rv_stor/vals</strong></p></td>
+<tr class="row-odd"><td><p>| VALTABLE |</p></td>
+<td><p><strong>data/file</strong> or <strong>dat/file</strong></p></td>
 <td><p>R</p></td>
 </tr>
 <tr class="row-even"><td><p>| ATTACHPDF |</p></td>
-<td><p><strong>rvreport-…/data</strong></p></td>
-<td><p>R</p></td>
-</tr>
-<tr class="row-odd"><td><p>| PUBLISH |</p></td>
-<td><p><strong>rvreport-…/_published/</strong> <a class="footnote-reference brackets" href="#id6" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
-<td><p>W</p></td>
-</tr>
-<tr class="row-even"><td><p>| COPY |</p></td>
-<td><p>os root</p></td>
+<td><p><strong>attach/file</strong></p></td>
 <td><p>R</p></td>
 </tr>
 <tr class="row-odd"><td><p>| SHELL |</p></td>
-<td><p>os root</p></td>
+<td><p><strong>script/file</strong></p></td>
 <td><p>R</p></td>
+</tr>
+<tr class="row-even"><td><p>| SCRIPT |</p></td>
+<td><p><strong>script/file</strong> <a class="footnote-reference brackets" href="#id5" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+<td><p>R/W</p></td>
+</tr>
+<tr class="row-odd"><td><p>| COPY |</p></td>
+<td><p>os root</p></td>
+<td><p>R/W</p></td>
+</tr>
+<tr class="row-even"><td><p>| PUBLISH |</p></td>
+<td><p><strong>_published/</strong> <a class="footnote-reference brackets" href="#id6" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+<td><p>W</p></td>
 </tr>
 </tbody>
 </table>
@@ -539,11 +507,11 @@
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="id4" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
-<p>Path overrides are relative to the <strong>rvreport-…</strong> folder and include an initial slash</p>
+<p>Paths are relative to the <strong>rvreport-…/</strong> folder</p>
 </aside>
 <aside class="footnote brackets" id="id5" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
-<p>Output is written to <strong>/data or /image</strong></p>
+<p>Output is typically written to <strong>_rvstor/dat</strong> or <strong>_rvstor/img</strong></p>
 </aside>
 <aside class="footnote brackets" id="id6" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
@@ -562,7 +530,6 @@ the processing and requires a compatible compiler installation.</p>
 <div><ol class="arabic simple">
 <li><p><strong>python</strong></p></li>
 <li><p><strong>ruby</strong></p></li>
-<li><p><strong>mermaid</strong></p></li>
 <li><p><strong>latex</strong></p></li>
 </ol>
 </div></blockquote>
@@ -590,88 +557,8 @@ Example:
 </table>
 </div>
 <hr></section>
-<section id="b-6-3-args">
-<span id="args-file"></span><h2><strong>B.6-3</strong> Args<a class="headerlink" href="#b-6-3-args" title="Link to this heading">#</a></h2>
-<hr><p>The ARGS command reads a Python file with arguments defined as dictionaries. The
-dictionary names are used as inputs to functions and scripts.</p>
-<p>The namespace name <em>rivt</em> imports the values into the main <em>rivt file</em> namespace.</p>
-<aside class="topic">
-<p class="topic-title">| ARGS |</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
-    | ARGS | relative path | namespace
-Example:
-    | ARGS | bm1args.py | rivt
-</pre></div>
-</div>
-</aside>
-<div class="pst-scrollable-table-container"><table class="table">
-<tbody>
-<tr class="row-odd"><td><p>API Scope</p></td>
-<td><p>rv.R</p></td>
-</tr>
-<tr class="row-even"><td><p>File Types</p></td>
-<td><p>see above</p></td>
-</tr>
-<tr class="row-odd"><td><p>Doc Types</p></td>
-<td><p>text, PDF, HTML</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<hr></section>
-<section id="b-6-4-text">
-<span id="text-file"></span><h2><strong>B.6-4</strong> Text<a class="headerlink" href="#b-6-4-text" title="Link to this heading">#</a></h2>
-<p>The TEXT and ABSTEXT commands read and format text and code files. They insert
-text after framing and formatting, without actually running.</p>
-<p>Language types include:</p>
-<blockquote>
-<div><ol class="arabic simple">
-<li><p><strong>text</strong> - literal text</p></li>
-<li><p><strong>bold</strong></p></li>
-<li><p><strong>italic</strong></p></li>
-<li><p><strong>indent4</strong></p></li>
-<li><p><strong>python</strong> - Python code</p></li>
-<li><p><strong>ruby</strong> - Ruby code</p></li>
-<li><p><strong>sphinx</strong> - Sphinx reStructuredText</p></li>
-<li><p><strong>rst</strong> - reStructuredText</p></li>
-<li><p><strong>html</strong> - HTML markup</p></li>
-</ol>
-</div></blockquote>
-<aside class="topic">
-<p class="topic-title">| TEXT |</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
-    | TEXT | relative path | type
-Example:
-    | TEXT | quote.txt | literal
-</pre></div>
-</div>
-</aside>
-<aside class="topic">
-<p class="topic-title">| ABSTEXT |</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
-    | TEXT | absolute path | type
-Example:
-    | TEXT | c:/mydir/quote.txt | literal
-</pre></div>
-</div>
-</aside>
-<div class="pst-scrollable-table-container"><table class="table">
-<tbody>
-<tr class="row-odd"><td><p>API Scope</p></td>
-<td><p>rv.R</p></td>
-</tr>
-<tr class="row-even"><td><p>File Types</p></td>
-<td><p>see above</p></td>
-</tr>
-<tr class="row-odd"><td><p>Doc Types</p></td>
-<td><p>text, PDF, HTML</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<hr></section>
-<section id="b-6-5-image">
-<span id="image-file"></span><h2><strong>B.6-5</strong> IMAGE<a class="headerlink" href="#b-6-5-image" title="Link to this heading">#</a></h2>
+<section id="b-6-3-image">
+<span id="image-file"></span><h2><strong>B.6-3</strong> IMAGE<a class="headerlink" href="#b-6-3-image" title="Link to this heading">#</a></h2>
 <p>The IMAGE and ABSIMAGE commands read a PNG or JPEG file and centers it in the
 <em>doc</em>. The scale parameter is a decimal fraction of the page width. The caption
 may be ommited by using a double hyphen. The <em>num;non</em> parameter specifies
@@ -706,8 +593,8 @@ Example:
 </table>
 </div>
 <hr></section>
-<section id="b-6-6-adjacent-images">
-<span id="adjacent-images"></span><h2><strong>B.6-6</strong> Adjacent images<a class="headerlink" href="#b-6-6-adjacent-images" title="Link to this heading">#</a></h2>
+<section id="b-6-4-adjacent-images">
+<span id="adjacent-images"></span><h2><strong>B.6-4</strong> Adjacent images<a class="headerlink" href="#b-6-4-adjacent-images" title="Link to this heading">#</a></h2>
 <p>The IMAGE2 command reads two PNG or JPEG file and places them side by side in
 the <em>doc</em>. The scale parameters are a decimal fraction of the page width. The
 captions may be ommited by using a single hyphen for either or both images. The
@@ -736,8 +623,8 @@ Example:
 </table>
 </div>
 <hr></section>
-<section id="b-6-7-table">
-<span id="table-file"></span><h2><strong>B.6-7</strong> Table<a class="headerlink" href="#b-6-7-table" title="Link to this heading">#</a></h2>
+<section id="b-6-5-table">
+<span id="table-file"></span><h2><strong>B.6-5</strong> Table<a class="headerlink" href="#b-6-5-table" title="Link to this heading">#</a></h2>
 <p>The TABLE command reads csv, xls, and rst files and outputs formatted tables.
 The title may be ommited by inserting a hyphen “-”. The width parameter
 specifies the maximum character width of a column. The align parameter
@@ -769,8 +656,8 @@ Example:
 </table>
 </div>
 <hr></section>
-<section id="b-6-8-valtable">
-<span id="valtable-file"></span><h2><strong>B.6-8</strong>  Valtable<a class="headerlink" href="#b-6-8-valtable" title="Link to this heading">#</a></h2>
+<section id="b-6-6-valtable">
+<span id="valtable-file"></span><h2><strong>B.6-6</strong>  Valtable<a class="headerlink" href="#b-6-6-valtable" title="Link to this heading">#</a></h2>
 <p>The VALTABLE command imports and defines values from a <em>csv</em> or <em>xls</em> file.
 The file format is:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">var</span> <span class="o">=</span> <span class="n">value</span><span class="p">,</span> <span class="n">unit1</span><span class="p">,</span> <span class="n">unit2</span><span class="p">,</span> <span class="n">decimal</span><span class="p">,</span> <span class="n">label</span>
@@ -806,71 +693,8 @@ Example:
 </table>
 </div>
 <hr></section>
-<section id="b-6-9-valstor">
-<span id="valstor-file"></span><h2><strong>B.6-9</strong>  Valstor<a class="headerlink" href="#b-6-9-valstor" title="Link to this heading">#</a></h2>
-<p>The VALSTOR command imports and defines values from a <em>csv</em> or <em>xls</em> file.
-The file format is:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">var</span> <span class="o">=</span> <span class="n">value</span><span class="p">,</span> <span class="n">unit1</span><span class="p">,</span> <span class="n">unit2</span><span class="p">,</span> <span class="n">decimal</span><span class="p">,</span> <span class="n">label</span>
-</pre></div>
-</div>
-<p>The path variable is either from <em>src</em> or <em>stored</em> depending on if the values
-were generated by rivtlib or provided by the author. The title parameter is the
-table title. A hyphen omits the title. The <em>rows</em> parameter specifies the rows
-to import. The <em>num; nonum</em> parameter specifies whether to assign a table
-number to the values table.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
-    | VALTABLE | relative path | title, rows, *num;nonum*
-
-Example:
-    If read from the default folder:
-    | VALTABLE | newvals.csv | Beam Properties, 1:10, num
-    If read from the stored folder:
-    | VALTABLE | /stored/vals/vA01-2.csv | Beam Properties, 1-10, num
-</pre></div>
-</div>
-<div class="pst-scrollable-table-container"><table class="table">
-<tbody>
-<tr class="row-odd"><td><p>API Scope</p></td>
-<td><p>rv.V</p></td>
-</tr>
-<tr class="row-even"><td><p>File Types</p></td>
-<td><p>.csv, .xls,</p></td>
-</tr>
-<tr class="row-odd"><td><p>Doc Types</p></td>
-<td><p>text, PDF, HTML</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<hr></section>
-<section id="b-6-10-python-file">
-<span id="python-file"></span><h2><strong>B.6-10</strong> Python file<a class="headerlink" href="#b-6-10-python-file" title="Link to this heading">#</a></h2>
-<p>Executes Python code in the <em>rivt namespace</em> or user specified namespace. File
-paths used in the script are relative to the root <em>rivt</em> folder.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
-    | PYTHON | relative path | *rvspace*; user space
-
-Example:
-    | PYTHON | script1.py | rv-space
-</pre></div>
-</div>
-<div class="pst-scrollable-table-container"><table class="table">
-<tbody>
-<tr class="row-odd"><td><p>API Scope</p></td>
-<td><p>rv.V, rv.T</p></td>
-</tr>
-<tr class="row-even"><td><p>File Types</p></td>
-<td><p>.csv</p></td>
-</tr>
-<tr class="row-odd"><td><p>Doc Types</p></td>
-<td><p>text, PDF, HTML</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<hr></section>
-<section id="b-6-11-function">
-<span id="function-value"></span><h2><strong>B.6-11</strong> Function<a class="headerlink" href="#b-6-11-function" title="Link to this heading">#</a></h2>
+<section id="b-6-7-function">
+<span id="function-value"></span><h2><strong>B.6-7</strong> Function<a class="headerlink" href="#b-6-7-function" title="Link to this heading">#</a></h2>
 <p>Executes Python functions imported by the PYTHON command.
 Function args are defined and named by the [[ARG]] block.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
@@ -895,8 +719,8 @@ Example:
 </table>
 </div>
 <hr></section>
-<section id="b-6-12-copy-files">
-<span id="copy-file"></span><h2><strong>B.6-12</strong> Copy Files<a class="headerlink" href="#b-6-12-copy-files" title="Link to this heading">#</a></h2>
+<section id="b-6-8-copy-files">
+<span id="copy-file"></span><h2><strong>B.6-8</strong> Copy Files<a class="headerlink" href="#b-6-8-copy-files" title="Link to this heading">#</a></h2>
 <p>Copy files using absolute paths. -rvsrc- is an alias for the rvsrc folder.
 OS alias may also be used e.g. %USERPROFILE% on Windows.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
@@ -920,8 +744,8 @@ Example:
 </table>
 </div>
 <hr></section>
-<section id="b-6-13-shell-file">
-<span id="shell-file"></span><h2><strong>B.6-13</strong> Shell file<a class="headerlink" href="#b-6-13-shell-file" title="Link to this heading">#</a></h2>
+<section id="b-6-9-shell-file">
+<span id="shell-file"></span><h2><strong>B.6-9</strong> Shell file<a class="headerlink" href="#b-6-9-shell-file" title="Link to this heading">#</a></h2>
 <p>The SHELL command runs shell scripts including .cmd, .bat and .sh files. The
 <em>os</em> parameter specifies the operating system: <em>win</em>, <em>mac</em> or <em>linux</em>. The
 <em>wait; nowait</em> specifies whether rivt file processing waits for the script to
@@ -952,8 +776,8 @@ Example:
 </table>
 </div>
 <hr></section>
-<section id="b-6-14-publish-doc">
-<span id="publish-doc"></span><h2><strong>B.6-14</strong> Publish doc<a class="headerlink" href="#b-6-14-publish-doc" title="Link to this heading">#</a></h2>
+<section id="b-6-10-publish-doc">
+<span id="publish-doc"></span><h2><strong>B.6-10</strong> Publish doc<a class="headerlink" href="#b-6-10-publish-doc" title="Link to this heading">#</a></h2>
 <p>Publishes a <em>doc</em>.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
     | PUBLISH | ini relative path | rst2pdf, texpdf, tex, hmtl
@@ -977,8 +801,8 @@ Example:
 </table>
 </div>
 <hr></section>
-<section id="b-6-15-attach-pdf">
-<span id="attach-pdf"></span><h2><strong>B.6-15</strong> Attach PDF<a class="headerlink" href="#b-6-15-attach-pdf" title="Link to this heading">#</a></h2>
+<section id="b-6-11-attach-pdf">
+<span id="attach-pdf"></span><h2><strong>B.6-11</strong> Attach PDF<a class="headerlink" href="#b-6-11-attach-pdf" title="Link to this heading">#</a></h2>
 <p>Appends or prepends a PDF file to the <em>doc</em>. The title parameter generates an
 Appendix cover page with the specified title. A “-” omits the over page. For
 HTML <em>docs</em> the file is inserted as a donwload link.</p>
@@ -1020,12 +844,12 @@ Example:
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="rvB05-assigntags.html"
+       href="rvB05-assign.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><strong>B.5 | Assignment Tags</strong></p>
+        <p class="prev-next-title"><strong>B.5 | Value Assignments</strong></p>
       </div>
     </a>
     <a class="right-next"
@@ -1058,19 +882,15 @@ Example:
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-1-command-summary"><strong>B.6-1</strong> Command Summary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-2-script"><strong>B.6-2</strong> Script</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-3-args"><strong>B.6-3</strong> Args</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-4-text"><strong>B.6-4</strong> Text</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-5-image"><strong>B.6-5</strong> IMAGE</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-6-adjacent-images"><strong>B.6-6</strong> Adjacent images</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-7-table"><strong>B.6-7</strong> Table</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-8-valtable"><strong>B.6-8</strong>  Valtable</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-9-valstor"><strong>B.6-9</strong>  Valstor</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-10-python-file"><strong>B.6-10</strong> Python file</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-11-function"><strong>B.6-11</strong> Function</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-12-copy-files"><strong>B.6-12</strong> Copy Files</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-13-shell-file"><strong>B.6-13</strong> Shell file</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-14-publish-doc"><strong>B.6-14</strong> Publish doc</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-15-attach-pdf"><strong>B.6-15</strong> Attach PDF</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-3-image"><strong>B.6-3</strong> IMAGE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-4-adjacent-images"><strong>B.6-4</strong> Adjacent images</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-5-table"><strong>B.6-5</strong> Table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-6-valtable"><strong>B.6-6</strong>  Valtable</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-7-function"><strong>B.6-7</strong> Function</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-8-copy-files"><strong>B.6-8</strong> Copy Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-9-shell-file"><strong>B.6-9</strong> Shell file</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-10-publish-doc"><strong>B.6-10</strong> Publish doc</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-11-attach-pdf"><strong>B.6-11</strong> Attach PDF</a></li>
 </ul>
   </nav></div>
 

@@ -60,7 +60,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="B.5 | Assignment Tags" href="rvB05-assigntags.html" />
+    <link rel="next" title="B.5 | Value Assignments" href="rvB05-assign.html" />
     <link rel="prev" title="B.3 | Line Tags" href="rvB03-linetags.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -338,7 +338,7 @@
 <li class="toctree-l1"><a class="reference internal" href="rvB02-markup.html"><strong>B.2 | Markup</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="rvB03-linetags.html"><strong>B.3 | Line Tags</strong></a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#"><strong>B.4 | Block Tags</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rvB05-assigntags.html"><strong>B.5 | Assignment Tags</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="rvB05-assign.html"><strong>B.5 | Value Assignments</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="rvB06-commands.html"><strong>B.6 | Command Tags</strong></a></li>
 </ul>
 </div>
@@ -414,32 +414,28 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>rv.R</p></td>
-<td><p><strong>_[[SCRIPT]]</strong> type, arg name, output file</p></td>
+<td><p><strong>_[[SCRIPT]]</strong> type</p></td>
 <td><p><a class="reference internal" href="#script-block"><span class="std std-ref">B.4-2 Script</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>rv.R</p></td>
-<td><p><strong>_[[WRITE]]</strong> var name</p></td>
-<td><p><a class="reference internal" href="#write-block"><span class="std std-ref">B.4-5 Write</span></a></p></td>
+<tr class="row-odd"><td><p>rv.I,V</p></td>
+<td><p><strong>_[[TABLE]]</strong> label</p></td>
+<td><p><a class="reference internal" href="#table-block"><span class="std std-ref">B.4-3 Table Block</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>rv.I,V</p></td>
-<td><p><strong>_[[TABLE]]</strong> label</p></td>
-<td><p><a class="reference internal" href="#table-block"><span class="std std-ref">B.4-4 Table Block</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>rv.I,V</p></td>
 <td><p><strong>_[[ENDNOTES]]</strong></p></td>
-<td><p><a class="reference internal" href="#endnotes-block"><span class="std std-ref">B.4-7 Endnotes Block</span></a></p></td>
+<td><p><a class="reference internal" href="#endnotes-block"><span class="std std-ref">B.4-5 Endnotes Block</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>rv.T</p></td>
+<tr class="row-odd"><td><p>rv.T</p></td>
 <td><p><strong>_[[SHELL]]</strong> os, <em>wait;nowait</em></p></td>
-<td><p><a class="reference internal" href="#shell-script"><span class="std std-ref">B.4-6 Shell script</span></a></p></td>
+<td><p><a class="reference internal" href="#shell-script"><span class="std std-ref">B.4-4 Shell script</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>rv.D</p></td>
+<tr class="row-even"><td><p>rv.D</p></td>
 <td><p><strong>_[[METADATA]]</strong> label</p></td>
-<td><p><a class="reference internal" href="#meta-block"><span class="std std-ref">B.4-8 Metadata</span></a></p></td>
+<td><p><a class="reference internal" href="#meta-block"><span class="std std-ref">B.4-6 Metadata</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>all</p></td>
+<tr class="row-odd"><td><p>all</p></td>
 <td><p><strong>_[[END]]</strong></p></td>
-<td><p><a class="reference internal" href="#end-block"><span class="std std-ref">B.4-9 End block</span></a></p></td>
+<td><p><a class="reference internal" href="#end-block"><span class="std std-ref">B.4-7 End block</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -459,19 +455,16 @@ arguments to the script.  It may be “-“.</p>
 <p>Language types include:</p>
 <blockquote>
 <div><ol class="arabic simple">
-<li><p><strong>PYTHON</strong> - Python script</p></li>
-<li><p><strong>RUBY</strong> - Ruby script</p></li>
-<li><p><strong>MERMAID</strong> - Mermaid diagram (requires mermaid installation)</p></li>
-<li><p><strong>LATEX</strong> - LaTeX (requires LaTeX installation)</p></li>
-<li><p><strong>SPHINX</strong> - Sphinx reStructuredText</p></li>
-<li><p><strong>RST</strong> - reStructuredText</p></li>
-<li><p><strong>HTML</strong> - HTML markup</p></li>
-<li><p><strong>TEXT</strong> - literal text</p></li>
-<li><p><strong>BOLD</strong> - bold text</p></li>
-<li><p><strong>ITALIC</strong> - italic text</p></li>
-<li><p><strong>INDENT4</strong> - indent text by 4 spaces</p></li>
-<li><p><strong>python</strong> - format Python code</p></li>
-<li><p><strong>ruby</strong> - format Ruby code</p></li>
+<li><p><strong>PYTHON</strong> - evaluate Python</p></li>
+<li><p><strong>LATEX</strong> - evaluate LaTeX (requires LaTeX installation)</p></li>
+<li><p><strong>SPHINX</strong> - insert Sphinx reStructuredText</p></li>
+<li><p><strong>RST</strong> - insert reStructuredText</p></li>
+<li><p><strong>HTML</strong> - insert HTML markup</p></li>
+<li><p><strong>text</strong> - insert literal text</p></li>
+<li><p><strong>boldn</strong> - insert bold text indented n</p></li>
+<li><p><strong>italicn</strong> - insert italic text indented n</p></li>
+<li><p><strong>python</strong> - insert formatted Python code</p></li>
+<li><p><strong>ruby</strong> - insert formatted Ruby code</p></li>
 </ol>
 </div></blockquote>
 <aside class="topic">
@@ -504,8 +497,8 @@ Example:
 </table>
 </div>
 </section>
-<section id="b-4-4-table-block">
-<span id="table-block"></span><h2><strong>B.4-4</strong> Table Block<a class="headerlink" href="#b-4-4-table-block" title="Link to this heading">#</a></h2>
+<section id="b-4-3-table-block">
+<span id="table-block"></span><h2><strong>B.4-3</strong> Table Block<a class="headerlink" href="#b-4-3-table-block" title="Link to this heading">#</a></h2>
 <hr><aside class="topic">
 <p class="topic-title">_[[TABLE]]</p>
 <p>Reads and formats restructured text table and writes contents
@@ -542,39 +535,8 @@ _[[END]]</p>
 </table>
 </div>
 </section>
-<section id="b-4-5-write">
-<span id="write-block"></span><h2><strong>B.4-5</strong> Write<a class="headerlink" href="#b-4-5-write" title="Link to this heading">#</a></h2>
-<hr><hr><aside class="topic">
-<p class="topic-title">_[[WRITE]] rel file path</p>
-<p>Updates variables in templates and writes file to report folder.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Syntax:
-    _[[WRITE]] relative file path
-    text or script
-    ...
-    _[[END]]
-
-Example:
-    _[[WRITE]] rvsrc/script.py
-    for i in range(2):
-        print(f"{vars}",i)
-    _[[END]]
-</pre></div>
-</div>
-</aside>
-<div class="pst-scrollable-table-container"><table class="table">
-<tbody>
-<tr class="row-odd"><td><p>API Scope</p></td>
-<td><p>Run</p></td>
-</tr>
-<tr class="row-even"><td><p>Doc Types</p></td>
-<td><p>text, PDF, HTML</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="b-4-6-shell-script">
-<span id="shell-script"></span><h2><strong>B.4-6</strong> Shell script<a class="headerlink" href="#b-4-6-shell-script" title="Link to this heading">#</a></h2>
+<section id="b-4-4-shell-script">
+<span id="shell-script"></span><h2><strong>B.4-4</strong> Shell script<a class="headerlink" href="#b-4-4-shell-script" title="Link to this heading">#</a></h2>
 <hr><p>Runs shell scripts that run external programs. The shell parameters include
 specifying the operating system, process control and terminal window control.
 The os parameter specifies the terminal type. The wait parameter specifies
@@ -610,8 +572,8 @@ Example:
 </table>
 </div>
 </section>
-<section id="b-4-7-endnotes-block">
-<span id="endnotes-block"></span><h2><strong>B.4-7</strong> Endnotes Block<a class="headerlink" href="#b-4-7-endnotes-block" title="Link to this heading">#</a></h2>
+<section id="b-4-5-endnotes-block">
+<span id="endnotes-block"></span><h2><strong>B.4-5</strong> Endnotes Block<a class="headerlink" href="#b-4-5-endnotes-block" title="Link to this heading">#</a></h2>
 <hr><aside class="topic">
 <p class="topic-title">_[[ENDNOTES]]</p>
 <p>Inserts endnotes at end of document. One block is used per document.</p>
@@ -651,8 +613,8 @@ Example:
 </table>
 </div>
 </section>
-<section id="b-4-8-metadata">
-<span id="meta-block"></span><h2><strong>B.4-8</strong> Metadata<a class="headerlink" href="#b-4-8-metadata" title="Link to this heading">#</a></h2>
+<section id="b-4-6-metadata">
+<span id="meta-block"></span><h2><strong>B.4-6</strong> Metadata<a class="headerlink" href="#b-4-6-metadata" title="Link to this heading">#</a></h2>
 <hr><aside class="topic">
 <p class="topic-title">_[[METADATA]]</p>
 <p>Each keyword is required and is followed by an equal sign and a value. The
@@ -754,8 +716,8 @@ Example:
 </table>
 </div>
 </section>
-<section id="b-4-9-end-block">
-<span id="end-block"></span><h2><strong>B.4-9</strong> End block<a class="headerlink" href="#b-4-9-end-block" title="Link to this heading">#</a></h2>
+<section id="b-4-7-end-block">
+<span id="end-block"></span><h2><strong>B.4-7</strong> End block<a class="headerlink" href="#b-4-7-end-block" title="Link to this heading">#</a></h2>
 <hr><aside class="topic">
 <p class="topic-title">_[[END]]</p>
 <p>Terminates a block tag.</p>
@@ -801,11 +763,11 @@ Example:
       </div>
     </a>
     <a class="right-next"
-       href="rvB05-assigntags.html"
+       href="rvB05-assign.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><strong>B.5 | Assignment Tags</strong></p>
+        <p class="prev-next-title"><strong>B.5 | Value Assignments</strong></p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -830,12 +792,11 @@ Example:
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-1-block-tag-summary"><strong>B.4-1</strong> Block Tag Summary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-2-script"><strong>B.4-2</strong> Script</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-4-table-block"><strong>B.4-4</strong> Table Block</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-5-write"><strong>B.4-5</strong> Write</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-6-shell-script"><strong>B.4-6</strong> Shell script</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-7-endnotes-block"><strong>B.4-7</strong> Endnotes Block</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-8-metadata"><strong>B.4-8</strong> Metadata</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-9-end-block"><strong>B.4-9</strong> End block</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-3-table-block"><strong>B.4-3</strong> Table Block</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-4-shell-script"><strong>B.4-4</strong> Shell script</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-5-endnotes-block"><strong>B.4-5</strong> Endnotes Block</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-6-metadata"><strong>B.4-6</strong> Metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-7-end-block"><strong>B.4-7</strong> End block</a></li>
 </ul>
   </nav></div>
 

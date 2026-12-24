@@ -272,7 +272,7 @@ processing HTML, LaTeX and reStructuredText scripts.
     rvB02-markup.rst
     rvB03-linetags.rst
     rvB04-blocktags.rst
-    rvB05-assigntags.rst    
+    rvB05-assign.rst    
     rvB06-commands.rst    
 
 

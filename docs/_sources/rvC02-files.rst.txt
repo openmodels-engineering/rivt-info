@@ -16,31 +16,30 @@
     <hr>
 
 
+rivt formatting *tags* and *commands* have an :ref:`API scope <markup-R>`.
+The *Insert and Values APIs* have an internal, intergrated set of tags and
+commands that. The Run and Tasks tags and commands interact with external
+programs, scripts and tools.
 
-rivt formatting *tags* and file *commands* have an :ref:`API scope <markup-R>`.
-The *Insert and Values APIs* have a fixed set fo tags and commands. The Run and
-Tools tags and command are extensible and function as a plugin-architecture.
-
-`rivtlib <https://pypi.org/project/rivtlib/>`__ is the Python library that 
-compiles a *rivt file* to a text, PDF or HTML doc. A *rivt file* is a 
-Python file (.py) that imports the *rivtlib* Python package and includes 
+`rivtlib <https://pypi.org/project/rivtlib/>`__ is the Python package that
+compiles a *rivt file* to a text, PDF or HTML doc. A *rivt file* is a Python
+file (.py) that imports the *rivtlib* Python package and includes 
 *rivt markup*. *rivt* dependencies are listed `:ref:here <rivtstudio-settings>`. 
+
+The `rivt distribution <rivt.download>`_ installation includes the  
+`VSCodium IDE <https://vscodium.com/>`__, a full featured IDE with 
+:ref:`rivt profiles and extensions <rivtstudio-settings>`.  The lightweight 
+`Pyzo <https://pyzo.org/>`__ IDE is also installed with the *rivtlib package*. 
 
 A *public rivt file* is a subset of a *rivt file*, made up of sections the
 author chooses to share under an `Open Source license
 <https://opensource.org/licenses>`__. *rivt* is designed to seamlessly extract
-public files, allowing the author discretion in choosing which file 
-sections to make public.
+public files, allowing the author discretion in choosing which file sections to
+make public.
 
-Groups of *rivt files* may be compiled and linked into a single 
-:ref:`rivt report <rivt-report>`. Collections of *rivt files* with related 
+A single or groups of *rivt files* may be compiled and linked into a single
+:ref:`rivt report <rivt-report>`. Collections of *rivt files* with related
 subject matter may be grouped together as a :ref:`rivtbook <book-folder>`.
-
-*rivt files* are generally edited and run in an IDE. The lightweight 
-`Pyzo <https://pyzo.org/>`__ IDE is installed by rivtlib. The 
-`VSCode IDE <https://code.visualstudio.com/>`__ is a full featured IDE 
-with rivt profiles and extensions documented :ref:`here <rivtstudio-settings>`. 
-*VSCode* is installed with the portable :ref:`rivtstudio <rivtstudio>` installation.
 
 *rivt file* examples are illustrated :ref:`here <rivt-tutor>`. Additional  
 *rivt files* may be downloaded from *Google Drive* at 
@@ -50,25 +49,24 @@ with rivt profiles and extensions documented :ref:`here <rivtstudio-settings>`.
 **rivt file**
 
 A *rivt file* provides the formatting instructions and content that generate
-*rivt docs*. Each *rivt file* has a *doc number* prefix that specifies the
-*doc* division. The *doc number* prefix includes a single digit capital 
-alphanumeric division label *D*, followed by a two digit subdivision 
-number *ss*. For example:
+*rivt docs*. Each *rivt file* has a *report number* prefix that specifies the
+*division* and *doc number*. The *division* number is a single digit
+alphanumeric division label *D*, followed by a two digit doc number *nn*. For
+example:
 
 .. code-block:: bash
     
-    [rvDss-]file-name.py
+    [rvDnn-]file-name.py
     
     rvB02-Beam-Loads.py
 
 
-project folders  or :ref:`rivtbook <book-folder>`
-which work well as *GitHub* repositories. *rivt* also generates a *GitHub* 
+*rivt* algenerates a *GitHub* 
 README file from a *rivt report*. 
 
-**Author provided source file inputs**
+**Source filess**
 
-*rivt* reads and writes file types including:
+*rivt* reads and writes several file types including:
 
 ================================  =================================================
 description                         read file types   
@@ -78,46 +76,26 @@ Data files                          .csv, xlsx,
 Pandas dataframes                   .dat, html, hdf5, .json, xml, feather, parquet 
 Formatted text files                .txt, .tex, html, .md, .rst
 Shell and terminal commands         .sh, .bat, .cmd
-================================  =================================================
-
-Files for use in a *rivt doc* are read and written to default folders that may
-be changed by specifiying file paths relative to the *rivt file*. The
-
-| IMAGE | filename.png | parameters
-
-
-
-**Report files written by rivtlib**
-
-*rivt* also generates and saves files that can be read by subsequent *rivt
-files*.  When generating reports these are written to *rv_stor* folder and
-subfolders and include:
-
-
-================================  =================================================
-description                         written file types   
-================================  =================================================
+Scripts                             .py
 Value files                         .csv
-Stored sections                     .txt 
-Log files                           .txt
-Python output                       .png, .jpg, .csv, .dat, xlsx
-Formatted text files                .txt, .tex, html, .md, .rst
-Public rivt files                   .py
 ================================  =================================================
+
+Files for use in a *rivt doc* are read and written to relative file paths that may
+be changed relative to the *rivt file*. 
 
 .. rst-class:: center
 
     **Value files**
 
-A *value file* is a *csv* file that defines variable values. A values file 
-is exported to rv_stor for each Values API call. The filename has the form:
+A *value file* is a *csv* file that defines rivt variable values. A values file 
+is exported to *_rvstor* for each rv.V() API call. The filename has the form:
 
 .. code-block:: bash
 
     vDss-S-rivtfile.csv
 
-where Dss is the doc number, S is the section number, and rivtfile.csv is the
-original *rivt file* name. The file may be read using the VALUE command.
+where Dss is the report number, S is the section number, and rivtfile.csv is the
+original *rivt file* name. The file may be read using the VALTABLE command.
 
 .. rst-class:: center``
 
@@ -125,7 +103,7 @@ original *rivt file* name. The file may be read using the VALUE command.
 
 
 Log files include a backup of each rivt file and a record of most steps of
-*rivt* file processing and are written to the */logs* subfolder of *rv_stor*.
+*rivt* file processing and are written to the */logs* subfolder of *_rvstor*.
 They are written when the PUBLISH command is executed. Each log file has the
 form:
 
@@ -186,8 +164,8 @@ default (see `:doc: <rvF01-quickref>`).
         
         """)
 
-Sections are written to a rivt file in the */public* folder with a file name
-composed as:
+Sections are written to a rivt file in the *_rvpublic-reportname* folder with a
+file name composed as:
 
 .. code-block:: text
 
@@ -195,34 +173,12 @@ composed as:
 
         rvAnn-filename.py
 
-    modified with an additional hyphen
+    public rivt file modified with an additional hyphen
 
         rv-Ann-filename.py
 
-The public folder may be uploaded to a GitHub repo for public sharing. When
-files are downloaded for reuse the extra hyphens may be removed with a batch
-remove command (e.g. in VSCode).
-
-.. raw:: html
-
-    <hr>
-
-.. rst-class:: center
-
-**C.2-4** Contribute to rivt and rivtlib
-----------------------------------------------------
+The public folder, stripped of private information, may be shared as open
+source. When files are downloaded for reuse the extra hyphens may be removed
+with a batch remove command in VSCodium.
 
 
-.. raw:: html
-
-    <hr>
-
-*rivtlib* can be improved by: 
-
-  - providing pull requests.
-  - submitting issues and bugs.
-  - contributing to documentation and examples.
-  
- *rivt* can be improved by:
-
-  - contributing to packages and extensions used by *rivt*.

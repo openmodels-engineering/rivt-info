@@ -17,47 +17,39 @@
 
 **Command Syntax**
 
-========== =============================================================== ========================
+========== =============================================================== =========================
 API Scope           Command                                                        Description
-========== =============================================================== ========================
-rv.R        **| SCRIPT |** file name | type, arg name, output file           :ref:`Script file`
-rv.R        **| ARGS |** file name | dict name                               :ref:`Args file`
-rv.I, V     **| IMAGE |** file name | caption, scale, *num;non*, date        :ref:`Image file`
-rv.I, V     **| IMAGE2 |** file1, file2 | c1,c2,s1,s2, *num;non*, date       :ref:`Adjacent images`
-rv.I, V     **| TABLE |** file name | title,width, *head;noh*, *num;non*     :ref:`Table file`    
-rv.V        **| VALTABLE |** file name | title, width, *num;non*             :ref:`Valtable file`
-rv.V        **| VALSTOR |** file name | title, width, *num;non*              :ref:`Valstor file`
-rv.V        **| PYTHON |** file name | args, var, type, label                :ref:`Function value`  
+========== =============================================================== =========================
+rv.R        **| SCRIPT |** rel file path | type, arg name, output file       :ref:`Script file`
+rv.I, V     **| IMAGE |** file name | caption, scale, *num*, date            :ref:`Image file`
+rv.I, V     **| IMAGE2 |** file1, file2 | c1,c2,s1,s2, *num*, date           :ref:`Adjacent images`
+rv.I, V     **| TABLE |** file name | title,width, header, *num*             :ref:`Table file`    
+rv.V        **| VALTABLE |** file name | title, width, *num*                 :ref:`Valtable file`
 rv.V        **| FUNCTION |** function name | args, var, type, label          :ref:`Function value`  
-rv.T        **| COPY |** abs src path | abs dest path | file pattern         :ref:`Copy file`
-rv.T        **| SHELL |** abs file path | os, wait                           :ref:`Shell file`
-rv.T        **| ABSTEXT |** file name | type                                 :ref:`Text file`
-rv.T        **| ABSIMAGE |** file name | caption, scale, num;non, time;not   :ref:`Image file`
-rv.D        **| PUBLISH |** doc title | type                                 :ref:`Publish doc` 
-rv.D        **| ATTACHPDF |** file name | front;back, title                  :ref:`Attach PDF`   
-========== =============================================================== ========================
+rv.T        **| COPY |** abs src path | rel dest path | file pattern         :ref:`Copy file`
+rv.T        **| SHELL |** rel file path | os, *wait*                         :ref:`Shell file`
+rv.D        **| PUBLISH |** doc title | *txt;pdf;html*                       :ref:`Publish doc` 
+rv.D        **| ATTACHPDF |** file name | *front;back* , title               :ref:`Attach PDF`   
+========== =============================================================== =========================
 
 **Command File Paths - Defaults**
 
 ================ ===================================== ======
-   Command           Default Path [1]_                  R/W
+   Command           Typical Relative Paths [1]_        R/W
 ================ ===================================== ======
-\| SCRIPT |         **rv_stor-.../**  [2]_              R/W
-\| ARGS |           **rvreport-.../data**                R
-\| TEXT |           **rvreport-.../data**                R 
-\| IMAGE |          **rvreport-.../image**               R
-\| IMAGE2 |         **rvreport-.../image**               R
-\| TABLE |          **rvreport-.../data**                R
-\| VALTABLE |       **rvreport-.../vals**                R
-\| VALSTOR |        **rv_stor/vals**                     R
-\| ATTACHPDF |      **rvreport-.../data**                R
-\| PUBLISH |        **rvreport-.../_published/** [3]_    W
-\| COPY |               os root                          R
-\| SHELL |              os root                          R
+\| IMAGE |          **image/file** or **img/file**       R
+\| IMAGE2 |         **image/file** or **img/file**       R
+\| TABLE |          **data/file** or **dat/file**        R
+\| VALTABLE |       **data/file** or **dat/file**        R
+\| ATTACHPDF |      **attach/file**                      R
+\| SHELL |          **script/file**                      R
+\| SCRIPT |         **script/file** [2]_                R/W
+\| COPY |               os root                         R/W
+\| PUBLISH |        **_published/** [3]_                 W
 ================ ===================================== ======
 
-.. [1] Path overrides are relative to the **rvreport-...** folder and include an initial slash
-.. [2] Output is written to **/data or /image**   
+.. [1] Paths are relative to the **rvreport-.../** folder
+.. [2] Output is typically written to **_rvstor/dat** or **_rvstor/img**   
 .. [3] *docs* are written to subdirectories of **rvreport-../_published** for each type
 
 See :ref:`here <report-folders>` for the folder layout. 
@@ -85,7 +77,6 @@ Language types include:
 
     #. **python**
     #. **ruby**
-    #. **mermaid** 
     #. **latex** 
 
 
@@ -105,92 +96,6 @@ File Types    see above
 Doc Types     text, PDF, HTML
 =========== =====================================
 
-.. raw:: html
-
-    <hr>
-
-
-.. _Args file:
-
-**B.6-3** Args
--------------------------------------------------------------------------------- 
-
-.. raw:: html
-
-    <hr>
-
-
-The ARGS command reads a Python file with arguments defined as dictionaries. The
-dictionary names are used as inputs to functions and scripts.
-
-The namespace name *rivt* imports the values into the main *rivt file* namespace.
-
-.. topic:: | ARGS |
-
-    .. code-block:: text
-
-        Syntax:
-            | ARGS | relative path | namespace
-        Example:
-            | ARGS | bm1args.py | rivt
-
-=========== =====================================
-API Scope     rv.R
-File Types    see above 
-Doc Types     text, PDF, HTML
-=========== =====================================
-
-.. raw:: html
-
-    <hr>
-
-
-.. _Text file:
-
-**B.6-4** Text
-------------------------------------------
-
-The TEXT and ABSTEXT commands read and format text and code files. They insert
-text after framing and formatting, without actually running. 
-
-Language types include:
-
-    #. **text** - literal text
-    #. **bold**
-    #. **italic**
-    #. **indent4**
-    #. **python** - Python code
-    #. **ruby** - Ruby code
-    #. **sphinx** - Sphinx reStructuredText 
-    #. **rst** - reStructuredText
-    #. **html** - HTML markup
-
-
-.. topic:: | TEXT |
-
-    .. code-block:: text
-
-        Syntax:
-            | TEXT | relative path | type
-        Example:
-            | TEXT | quote.txt | literal
-
-
-.. topic:: | ABSTEXT |
-
-    .. code-block:: text
-
-        Syntax:
-            | TEXT | absolute path | type
-        Example:
-            | TEXT | c:/mydir/quote.txt | literal
-
-
-=========== =====================================
-API Scope     rv.R
-File Types    see above 
-Doc Types     text, PDF, HTML
-=========== =====================================
 
 .. raw:: html
 
@@ -199,7 +104,7 @@ Doc Types     text, PDF, HTML
 
 .. _Image file:
 
-**B.6-5** IMAGE 
+**B.6-3** IMAGE 
 -------------------------------------------
 
 The IMAGE and ABSIMAGE commands read a PNG or JPEG file and centers it in the
@@ -238,7 +143,7 @@ Doc Types     PDF, HTML
 
 .. _Adjacent images:
 
-**B.6-6** Adjacent images
+**B.6-4** Adjacent images
 --------------------------------------------------
 
  
@@ -270,7 +175,7 @@ Doc Types     PDF, HTML
 
 .. _Table file:
 
-**B.6-7** Table
+**B.6-5** Table
 ------------------------------------------
 
 The TABLE command reads csv, xls, and rst files and outputs formatted tables.
@@ -304,7 +209,7 @@ Doc Types     text, PDF, HTML
 
 .. _Valtable file:
 
-**B.6-8**  Valtable
+**B.6-6**  Valtable
 ------------------------------------------------
 
 The VALTABLE command imports and defines values from a *csv* or *xls* file. 
@@ -340,73 +245,9 @@ Doc Types     text, PDF, HTML
 
     <hr>
 
-.. _Valstor file:
-
-**B.6-9**  Valstor
-------------------------------------------------
-
-The VALSTOR command imports and defines values from a *csv* or *xls* file. 
-The file format is:: 
-
-    var = value, unit1, unit2, decimal, label
-
-The path variable is either from *src* or *stored* depending on if the values
-were generated by rivtlib or provided by the author. The title parameter is the
-table title. A hyphen omits the title. The *rows* parameter specifies the rows
-to import. The *num; nonum* parameter specifies whether to assign a table
-number to the values table.
-
-.. code-block:: text
-
-    Syntax:
-        | VALTABLE | relative path | title, rows, *num;nonum*
-
-    Example:
-        If read from the default folder:
-        | VALTABLE | newvals.csv | Beam Properties, 1:10, num
-        If read from the stored folder:
-        | VALTABLE | /stored/vals/vA01-2.csv | Beam Properties, 1-10, num
-
-=========== ==========================
-API Scope     rv.V
-File Types    .csv, .xls, 
-Doc Types     text, PDF, HTML
-=========== ==========================
-
-.. raw:: html
-
-    <hr>
-
-
-.. _Python file:
-
-**B.6-10** Python file
--------------------------------------------
-
-Executes Python code in the *rivt namespace* or user specified namespace. File
-paths used in the script are relative to the root *rivt* folder.
-
-.. code-block:: text
-
-    Syntax:
-        | PYTHON | relative path | *rvspace*; user space
-
-    Example:
-        | PYTHON | script1.py | rv-space
-
-=========== ==========================
-API Scope     rv.V, rv.T
-File Types    .csv
-Doc Types     text, PDF, HTML
-=========== ==========================
-
-.. raw:: html
-
-    <hr>
-
 .. _Function value:
 
-**B.6-11** Function
+**B.6-7** Function
 -------------------------------------------
 
 Executes Python functions imported by the PYTHON command. 
@@ -433,7 +274,7 @@ Doc Types     text, PDF, HTML
 
 .. _Copy file:
 
-**B.6-12** Copy Files
+**B.6-8** Copy Files
 -------------------------------------------
 
 Copy files using absolute paths. -rvsrc- is an alias for the rvsrc folder.
@@ -458,7 +299,7 @@ Doc Types     text, PDF, HTML
  
 .. _Shell file:
 
-**B.6-13** Shell file
+**B.6-9** Shell file
 -------------------------------------------
 
 The SHELL command runs shell scripts including .cmd, .bat and .sh files. The
@@ -492,7 +333,7 @@ Doc Types     text, PDF, HTML
 
 .. _Publish doc:
 
-**B.6-14** Publish doc
+**B.6-10** Publish doc
 -------------------------------------------
 
 Publishes a *doc*. 
@@ -517,7 +358,7 @@ Doc Types     text, PDF, HTML
 
 .. _Attach PDF:
 
-**B.6-15** Attach PDF
+**B.6-11** Attach PDF
 -------------------------------------------
 
 Appends or prepends a PDF file to the *doc*. The title parameter generates an

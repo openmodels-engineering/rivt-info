@@ -25,13 +25,13 @@ rv.I                   text **_[D] label, filename |** text       :ref:`Download
 rv.I                   text **_[G] glossary term |** text         :ref:`Term link`
 rv.I                   text **_[S] label, section |** text        :ref:`Section link`
 rv.I                   text **_[U] label, url |** text            :ref:`URL link`
-rv.I,V                 text **_[#]** text                         :ref:`Endnote number`    
+rv.I,V                 text **_[N]** text                         :ref:`Endnote number`    
 rv.I,V                 text **_[R]**                              :ref:`Right justify` 
 rv.I,V                 text **_[B]**                              :ref:`Bold text` 
 rv.I,V                 text **_[C]**                              :ref:`Bold center text` 
 rv.I,V                **title _[T]**                              :ref:`Number table`
-rv.I,V            **ASCII math _[M]** description                 :ref:`ASCII math` 
-rv.I,V           **LaTeX math _[L]** description                  :ref:`LaTeX math` 
+rv.I,V            **ASCII math _[M]** description, *num*          :ref:`ASCII math` 
+rv.I,V           **LaTeX math _[L]** description, *num*           :ref:`LaTeX math` 
 rv.I,V                 text **_[V] var_name |** text              :ref:`Substitute value`
 all                     **##** text                               nonprinting comment
 ========== ==================================================== ================================
@@ -246,15 +246,15 @@ Assign endnote number to the text in order of processing. Endnotes
 are defined with the block tag _[[ENDNOTE]] and are listed at the end of the
 *doc*. 
     
-.. topic:: _[#] 
+.. topic:: _[N] 
 
     .. code-block:: text
 
         Syntax:
-            text _[#] more text
+            text _[N] more text
 
         Example:
-            This is a sentence with an endnote _[#] tag.
+            This is a sentence with an endnote _[N] tag.
 
 =========== ==========================
 API Scope     Insert, Values

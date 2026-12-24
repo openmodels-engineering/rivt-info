@@ -181,9 +181,4 @@ The public folder, stripped of private information, may be shared as open
 source. When files are downloaded for reuse the extra hyphens may be removed
 with a batch remove command in VSCodium.
 
-.. raw:: html
-
-    <hr>
-
-.. rst-class:: center
 
