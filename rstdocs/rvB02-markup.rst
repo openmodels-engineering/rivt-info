@@ -34,7 +34,7 @@ the tag name and terminates with an end tag.
 
 .. code-block:: text  
 
-    _[[TAGNAME]] 
+    _[[TAGNAME]] parameters
     
     block text
     
@@ -46,9 +46,9 @@ Assignments are limited to the **Values API** and include:
 
 .. code-block:: text 
 
-    define | ==: 
-    assign | <=: 
-    function | :=:
+    define | [IS]
+    calculate | [CALC] 
+    function | [EVAL]
     compare | <, <>, >, <=, >=, ==, !=
 
 :ref:`Commands <command-summary>`
@@ -61,9 +61,8 @@ separated parameters
     
     | COMMAND | relative path | parameters
 
-File paths are specified relative to the *rivt root folder*. Path aliases
-simplify the file path specification. The *rivt report* folder structure 
-is described :ref:`here <rivt-folders>`.
+File paths are specified relative to the *rivt report* or *handbook chapter* 
+folder. The *rivt report* folder structure is described :ref:`here <rivt-folders>`.
 
 
 .. raw:: html
@@ -80,31 +79,29 @@ is described :ref:`here <rivt-folders>`.
 
     <hr>
 
-The *Run API* processes text and scripts. It does not use markup. The
-header substring takes an additional parameter that specifies the type of
-text or script. The header substring has the form:
+The *Run API* processes text and scripts. 
 
 =============================================================== ============================
       Tags - Commands                                               Description 
 =============================================================== ============================
-**_[[SCRIPT]]** type, arg dict, output file                      :ref:`Script block`
-**_[[WRITE]]** var name                                          :ref:`Write block`
+**_[[SCRIPT]]** type                                             :ref:`Script block`
 **_[[END]]**                                                     :ref:`End block`
 **| SCRIPT |** file name | type, arg name, output file           :ref:`Script file`
-**| ARGS |** file name | namespace                               :ref:`Args file`
 =============================================================== ============================
-
 
 =========================== ====================================================
        Script type                            Description 
 =========================== ====================================================
-   PYTHON                       run Python code   
-   python                       Format Python code
-   text                         literal text
-   rst                          reStructuredText
-   html                         HTML markup
-   mermaid                      Mermaid diagram (requires mermaid installation)
-   latex                        LaTeX (requires LaTeX installation)
+   PYTHON                        evaluate Python code
+   LATEX                         evaluate LaTeX (requires LaTeX installation)
+   SPHINX                        insert Sphinx reStructuredText 
+   RST                           insert reStructuredText
+   HTML                          insert HTML markup 
+   text                          insert literal text
+   boldn                         insert bold text indented n
+   italicn                       insert italic text indented n
+   python                        insert formatted Python code
+   ruby                          insert formatted Ruby code
 =========================== ====================================================
 
 .. raw:: html
@@ -197,18 +194,16 @@ a **>** c  | decimal | text1,text2,align, num                            :ref:`C
 **B.2-5** rv.T()
 ------------------------------------------------ 
 
-The *Tasks API* runs operating system commands that run external programs
-and copies their results to rivt folders.
+The *Tasks API* runs operating system commands that execute external programs
+and copies results to rivt folders.
 
 =================================================================== =====================
   Tags - Commands                                                       Description
 =================================================================== =====================
 **_[[SHELL]]** process parameters                                    :ref:`Shell script`
 **_[[END]]**                                                         :ref:`End block`
-**| ABSTEXT |** file name | type                                     :ref:`Text file`
-**| ABSIMAGE |** file name | caption, scale, *num;non*, *time;not*   :ref:`Image file`
-**| COPY |** absolute path | folder                                  :ref:`Shell File`
 **| SHELL |** relative path | os, wait                               :ref:`Shell File`
+**| COPY |** absolute src path | rel dest path                       :ref:`Copy File`
 =================================================================== =====================
 
 

@@ -1,4 +1,4 @@
-**B.5 | Assignment Tags**
+**B.5 | Value Assignments**
 ===========================
 
 
@@ -12,25 +12,25 @@
     <hr>
 
 
-Assignments are tags that are evaluated in the *Values API*. They trigger
-evaluations of expressions and functions.
+Assignments evaluate *rivt values* in the *Value API*. rivt values have
+dual units, fixed decimals places and references.
 
-**Assign values to expressions**
+**Assign rivt values**
 
 ========== =============================================================== ========================
 API Scope           Command                                                        Description
 ========== =============================================================== ========================
-rv.V         a **==:** 1*IN  | unit1, unit2, decimal | label                 :ref:`Define value`
-rv.V         c **<=:** expression | unit1, unit2, decimal | label            :ref:`Assign value`
-rv.V         c **:=:** func(x,y) | unit1, unit2, decimal | label             :ref:`Assign function`
-rv.V         a **<=** c | unit, decimal, text1, text2 | label                :ref:`Compare value`
+rv.V         a **[IS]** 1*IN  | unit1, unit2, decimal | label               :ref:`Define value`
+rv.V         c **[CALC]** expression | unit1, unit2, decimal | label        :ref:`Assign value`
+rv.V         c **[EVAL]** func(x,y) | unit1, unit2, decimal | label         :ref:`Assign function`
+rv.V         a **[<]** c | unit, decimal, text1, text2 | label              :ref:`Compare value`
 ========== =============================================================== ========================
 
-To omit evaluation of a second unit insert a dash (-) in its place.
+To omit evaluation of a second unit use a double dash (--).
 
 .. _Define value:
 
-**B.5-2** Define Values | **==:**
+**B.5-2** Define Values | **[IS]**
 -------------------------------------------
 
 Defines a value and writes it to the file *vdocnum-s.csv* where *num* is the 
@@ -57,7 +57,7 @@ Doc Types     text, PDF, HTML
 
 .. _Assign value:
 
-**B.5-3** Expression Values | **<=:**
+**B.5-3** Expression Values | **[CALC]**
 -------------------------------------------
 
 Assigns a value to an equation and writes the values to a file *vdocnum-s.csv*
@@ -87,7 +87,7 @@ Doc Types     text, PDF, HTML
 
 .. _Assign function:
 
-**B.5-4** Function Values | **:=:**
+**B.5-4** Function Values | **[EVAL]**
 -------------------------------------------------------------------------------- 
 
 .. raw:: html
@@ -122,7 +122,7 @@ Doc Types     text, PDF, HTML
 
 .. _Compare value:
 
-**B.5-5** Compare Values | **<=**
+**B.5-5** Compare Values | **[<]**
 -------------------------------------------------------------------------------- 
 
 .. raw:: html

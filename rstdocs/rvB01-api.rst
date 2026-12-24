@@ -78,12 +78,12 @@ argument.
 ================= =============== ========================================
 API Function         Name             Purpose
 ================= =============== ========================================
-**rv.R** (rS)        Run           Run Python scripts
+**rv.R** (rS)        Run           Run Python and text scripts
 **rv.I** (rS)        Insert        Insert static sources 
-**rv.V** (rS)        Values        Calculate values
-**rv.T** (rS)        Tasks         Execute shell scripts and programs
+**rv.V** (rS)        Values        Calculate rivt values
+**rv.T** (rS)        Tasks         Run external programs
 **rv.D** (rS)        Doc           Publish docs 
-**rv.S; X** (rS)     Skip; Exit    Editing - Skip section or exit program 
+**rv.S; X** (rS)     Skip; Exit    Debug - Skip section or exit program 
 ================= =============== ========================================
 
 The API provides scope for :ref:`rivt markup <rivt-markup>` An API method

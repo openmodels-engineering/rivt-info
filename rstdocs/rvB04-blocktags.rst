@@ -15,8 +15,7 @@
 ========== =============================================== ===============================
 API Scope         Block Tag                                   Description 
 ========== =============================================== ===============================
-rv.R        **_[[SCRIPT]]** type, arg name, output file     :ref:`Script block`
-rv.R        **_[[WRITE]]** var name                         :ref:`Write block`
+rv.R        **_[[SCRIPT]]** type                            :ref:`Script block`
 rv.I,V      **_[[TABLE]]** label                            :ref:`Table block`
 rv.I,V      **_[[ENDNOTES]]**                               :ref:`Endnotes block`
 rv.T        **_[[SHELL]]** os, *wait;nowait*                :ref:`Shell script`
@@ -48,19 +47,16 @@ arguments to the script.  It may be "-".
 
 Language types include:
 
-    #. **PYTHON** - Python script
-    #. **RUBY** - Ruby script
-    #. **MERMAID** - Mermaid diagram (requires mermaid installation)
-    #. **LATEX** - LaTeX (requires LaTeX installation)
-    #. **SPHINX** - Sphinx reStructuredText 
-    #. **RST** - reStructuredText
-    #. **HTML** - HTML markup 
-    #. **TEXT** - literal text
-    #. **BOLD** - bold text
-    #. **ITALIC** - italic text
-    #. **INDENT4** - indent text by 4 spaces
-    #. **python** - format Python code
-    #. **ruby** - format Ruby code
+    #. **PYTHON** - evaluate Python
+    #. **LATEX** - evaluate LaTeX (requires LaTeX installation)
+    #. **SPHINX** - insert Sphinx reStructuredText 
+    #. **RST** - insert reStructuredText
+    #. **HTML** - insert HTML markup 
+    #. **text** - insert literal text
+    #. **boldn** - insert bold text indented n
+    #. **italicn** - insert italic text indented n
+    #. **python** - insert formatted Python code
+    #. **ruby** - insert formatted Ruby code
 
 .. topic:: _[[SCRIPT]]
 
@@ -87,7 +83,7 @@ Doc Types     text, PDF, HTML
 
 .. _Table block:
 
-**B.4-4** Table Block
+**B.4-3** Table Block
 -------------------------------------------------------------------------------- 
 
 .. raw:: html
@@ -123,46 +119,9 @@ Doc Types     text, PDF, HTML
 =========== ==========================
 
 
-.. _Write block:
-
-**B.4-5** Write 
--------------------------------------------------------------------------------- 
-
-.. raw:: html
-
-    <hr>
-
-.. raw:: html
-
-    <hr>
-
-.. topic:: _[[WRITE]] rel file path
-
-    Updates variables in templates and writes file to report folder. 
-
-    .. code-block:: text
-
-            Syntax:    
-                _[[WRITE]] relative file path
-                text or script
-                ...
-                _[[END]]
-
-            Example:    
-                _[[WRITE]] rvsrc/script.py
-                for i in range(2):
-                    print(f"{vars}",i) 
-                _[[END]]
-
-=========== ==========================
-API Scope     Run
-Doc Types     text, PDF, HTML
-=========== ==========================
-
-
 .. _Shell script:
 
-**B.4-6** Shell script
+**B.4-4** Shell script
 -------------------------------------------------------------------------------- 
 
 .. raw:: html
@@ -202,7 +161,7 @@ Doc Types     text, PDF, HTML
 .. _Endnotes block:
 
 
-**B.4-7** Endnotes Block
+**B.4-5** Endnotes Block
 -------------------------------------------------------------------------------- 
 
 .. raw:: html
@@ -245,7 +204,7 @@ Doc Types     text, PDF, HTML
 
 .. _Meta block:
 
-**B.4-8** Metadata
+**B.4-6** Metadata
 -------------------------------------------------------------------------------- 
 
 .. raw:: html
@@ -351,7 +310,7 @@ Doc Types     text, PDF, HTML
 
 .. _End block:
 
-**B.4-9** End block
+**B.4-7** End block
 -------------------------------------------------------------------------------- 
 
 .. raw:: html
