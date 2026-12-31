@@ -67,14 +67,15 @@ The :ref:`tutorial <rivt-tutor>` provides an example :ref:`rivt file
     <hr>
 
 Most engineering calculation documents are not fundamentally unique. The basic
-equations and methods are shared across many projects, differing only in the
-parameters and organization.  Up to this point, freely sharing and resuing
-engineering documents has been a challenge because they are complex, and
-commercial software does not support document modification without buying the
-original or latest program. 
+equations and methods are similar across many projects.  When documents are
+shared it reduces repetitive writing and checking and allows for new ideas to
+proliferate.
 
-The commercial market has developed a number of capable programs but they come
-with barriers to sharing and reuse that include:
+Freely sharing and resuing engineering documents has been a challenge because
+they are complex, and because commercial software does not support document
+modification without buying the original or latest program. The commercial
+market has developed a number of capable programs but they come with barriers to
+sharing and reuse that include:
 
 - incompatible documents between different programs
 - costly software updates and forward incompatiblity 
@@ -83,8 +84,8 @@ with barriers to sharing and reuse that include:
 - limited or no report generation
 - limited or no collaboration
 
-The table below summarizes and compares limitations of common programs that
-*rivt* is designed to complement or replace.
+The table below summarizes and compares established programs that *rivt* is
+designed to complement or replace.
 
 .. rst-class:: center
 

@@ -415,85 +415,79 @@ which is the last API. It stops file processing and triggers a doc output with
 the <strong>| PUBLISH |</strong> command.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">[ 1 ] Start with import statement and optional settings</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<span class="sd-summary-text">[ 1 ] Start with the import statement and optional settings</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">Following the import statement, comment settings may be added if defaults
 need to be changed. In addition, triple quoted comments can be added
 between API methods. They are not indented and are not part of the doc.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">""" This is a rivt doc example.  It is used in the tutorial at</span>
-<span class="sd">https://www.rivt.info. .</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="ch">#! python3</span>
+<span class="sd">"""This example illustrates a report with a single rivt file. See the tutorial</span>
+<span class="sd">at https://www.rivt.info for additional information.  Examples that illustrate</span>
+<span class="sd">additional features and tools may be downloaded at http://openModels.engineering:</span>
 
-<span class="sd">This example illustrates:</span>
+<span class="sd">1. rivt-example-01 (this file) illustrates:</span>
+<span class="sd">    - Run API - executes scripts</span>
+<span class="sd">    - Insert API - inserts static text and images</span>
+<span class="sd">    - Values API - evalates rivt variables, equations and functions</span>
+<span class="sd">    - Doc API - formats and publishes the rivt doc</span>
+<span class="sd">    - rivt commands and tags</span>
+<span class="sd">    - Images and tables</span>
+<span class="sd">    - Url links and footnotes</span>
+<span class="sd">    - Metadata and layout settings</span>
+<span class="sd">    - Publishing</span>
+<span class="sd">    - rivt Help - with cursor in rivt markup press alt-p</span>
+<span class="sd">    - Navigation - section folding and runtime cells (ctrl-alt-c)</span>
+<span class="sd">    - Non-printing comments</span>
 
-<span class="sd">    rivtlib markup</span>
-<span class="sd">    - Multiple API sections</span>
-<span class="sd">    - Footnotes</span>
-<span class="sd">    - Inline comments</span>
-<span class="sd">    - Url links</span>
-<span class="sd">    - Variable definitions</span>
-<span class="sd">    - Table blocks and commands</span>
-<span class="sd">    - Value table command</span>
-<span class="sd">    - Metadata and layout block</span>
-<span class="sd">    - Python function command</span>
-<span class="sd">    - Image command</span>
-<span class="sd">    - Publish command</span>
+<span class="sd">2. rivt-example-02 includes reports from multiple docs and rv.T() tasks</span>
 
-<span class="sd">    VSCode / Python features</span>
-<span class="sd">    - cell labels</span>
-<span class="sd">    - docstrings</span>
-<span class="sd">    - extensions</span>
+<span class="sd">3. rivt-example-03 includes the use of rivt handbooks</span>
+
+<span class="sd">4. rivt-example-04 includes the use of rivt tools</span>
+
+<span class="sd">Use ctrl+leftclick to navigate url links.  Use alt+p followed by enter to open</span>
+<span class="sd">the filename under the cursor. Alternatively right click on file name and select</span>
+<span class="sd">Open File Under Cursor and then enter to select file in command pallete.</span>
 
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">rivtlib.rvapi</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rv</span>
 
-<span class="c1"># cooment settings are only needed if defaults are changed.</span>
+<span class="c1"># A rivt file is a .py file beginning with the rivtlib import statement.</span>
+<span class="c1"># It is followed by comment settings where they differ from (defaults).</span>
+
 <span class="c1"># rv set_width = 80  ; character width of text output (80)</span>
-<span class="c1"># rv no_tag = true ; if false, the API type is added to section number (true)</span>
-<span class="c1"># rv private = true ; if false, default section heading changed to public (private)</span>
+<span class="c1"># rv no_tag = true ; if false, the API type is added to the section number (true)</span>
+
+<span class="c1"># rivt API methods follow in any order or frequency with a single rv.D() method</span>
+<span class="c1"># at the end that generates a publication.</span>
 </pre></div>
 </div>
 </div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">[ 2 ] Add Insert method - rv.I</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<p class="sd-card-text">See <a class="reference internal" href="rvB01-api.html#rivt-api"><span class="std std-ref">API methods</span></a> and header and content
-<a class="reference internal" href="rvB01-api.html#rivt-header"><span class="std std-ref">substrings</span></a> for rivt string details. This section also
-includes footnote [#]  and a URL link [U] <a class="reference internal" href="rvB03-linetags.html#line-summary"><span class="std std-ref">tags</span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># %% rv.I("""Summary and Loads</span>
-<span class="n">rv</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="s2">"""Summary and Loads</span>
+<span class="sd-summary-text">[ 2 ] - Add an API method - rv.I() Insert</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">See <a class="reference internal" href="rvB01-api.html#rivt-api"><span class="std std-ref">API methods</span></a> for an overview of  rivt strings including
+headers and content.  This section includes line <a class="reference internal" href="rvB03-tags.html#line-summary"><span class="std std-ref">tags</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rv</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="s2">"""Overview</span>
 
-<span class="s2">    This rivt file example calculates the maximum stress and deflection in a</span>
-<span class="s2">    simply supported, uniformly loaded beam using E-B theory _[#]. It also</span>
-<span class="s2">    serves as an annotated example of a single rivt doc with multiple sections</span>
-<span class="s2">    that is not part of a report.</span>
+<span class="s2">    The rv.I() API inserts static resources including text, equations and</span>
+<span class="s2">    images.</span>
 
-<span class="s2">    The example illustrates the use of some of the most common API methods,</span>
-<span class="s2">    commands and tags. Further details are provided in the</span>
-<span class="s2">    _[U] rivt user manual, https://www.rivt.info |.</span>
+<span class="s2">    This example calculates the maximum stress and deflection in a simply</span>
+<span class="s2">    supported, uniformly loaded beam _[N] .  It is organized in sections with</span>
+<span class="s2">    the section title provided in the API header.</span>
 
-<span class="s2">    The file may be formatted as a text, PDF or HTML doc by changing the type</span>
-<span class="s2">    parameter in the PUBLISH command at the end of each rivt file (Doc-API</span>
-<span class="s2">    *rv.D*). Published files are found in the _published folder.</span>
+<span class="s2">    When cell labels are inserted with ctrl+alt+C (cursor in the section title),</span>
+<span class="s2">    the navigation panel to the left is populated and can be used to navigate</span>
+<span class="s2">    and incrementally run sections of the file during development. Sections can</span>
+<span class="s2">    be folded using buttons on the action bar at the bottom of the screen.</span>
 
-<span class="s2">    """</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
-<summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">[ 3 ] Add Insert method- rv.I</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<p class="sd-card-text">This section includes inline comments ( ## ) and
-<a class="reference internal" href="rvB04-blocktags.html#block-summary"><span class="std std-ref">[[TABLE]] blocks</span></a>. The <strong># %%</strong> marks provide
-interactive execution and file navigation in a side pane of VSCode and
-may be auto inserted with keystrokes when the <em>rivt profile</em> is used.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># %% rv.I("""Load Combinations</span>
-<span class="n">rv</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="s2">"""Load Combinations</span>
+<span class="s2">    The file may be published as a text, PDF or HTML doc by changing the doc</span>
+<span class="s2">    type in the Doc API - rv.D() located at the end of the file.</span>
 
-<span class="s2">    ## Comments with double hashes will not appear in the doc</span>
+<span class="s2">    Load factors from ASCE 7-05 are used in the calculation _[N] .</span>
 
-<span class="s2">    Dead and live loads effects are taken from ASCE 7-05 _[#]</span>
-
-<span class="s2">    _[[TABLE]]  Load Effects</span>
+<span class="s2">    Load Effects _[T]</span>
 <span class="s2">    ============= ================================================</span>
 <span class="s2">    Equation No.    Load Combination</span>
 <span class="s2">    ============= ================================================</span>
@@ -501,52 +495,61 @@ may be auto inserted with keystrokes when the <em>rivt profile</em> is used.</p>
 <span class="s2">    16-2           1.2(D+F+T) + 1.6(L+H) + 0.5(Lr or S or R)</span>
 <span class="s2">    16-3           1.2(D+F+T) + 1.6(Lr or S or R) + (f1L or 0.8W)</span>
 <span class="s2">    ============= ================================================</span>
-<span class="s2">    _[[END]]</span>
 
-<span class="s2">    """</span><span class="p">)</span>
+<span class="s2">    ## rivt provides interactive help. With the cursor on a rivt markup word</span>
+<span class="s2">    ## pressing alt-P or right click and "Open file under cursor" provides a</span>
+<span class="s2">    ## Command Pallet option to open the specific rivt help file. Any</span>
+<span class="s2">    ## file name in a command or a reference - ref - can be opened this</span>
+<span class="s2">    ## way. Comment lines with double hashes do not appear in the doc.</span>
+
+<span class="s2">"""</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">[ 4 ]  Add Values method - rv.V</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<p class="sd-card-text">This Value section includes the | VALTABLE | and | IMAGE |
-<a class="reference internal" href="rvB06-commands.html#command-summary"><span class="std std-ref">commands</span></a>, the _[C] and _[T] <a class="reference internal" href="rvB03-linetags.html#line-summary"><span class="std std-ref">tags</span></a>,
-and the <a class="reference internal" href="rvB05-assign.html#assign-summary"><span class="std std-ref">assignment operators</span></a> <strong>==:</strong> and <strong>&lt;=:</strong> .</p>
+<span class="sd-summary-text">[ 3 ]  Add another API method - rv.V() rVals</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">This section includes rval assignments and file commands. See
+<a class="reference internal" href="rvB04-commands.html#command-summary"><span class="std std-ref">commands</span></a> and
+:ref: <cite>assignments &lt;assignment-summary&gt;`</cite> for summaries.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># %% rv.V("""Loads and Geometry</span>
 <span class="n">rv</span><span class="o">.</span><span class="n">V</span><span class="p">(</span><span class="s2">"""Loads and Geometry</span>
 
-<span class="s2">    Value definitions are formatted as a table. Variable values are</span>
-<span class="s2">    defined with the define operator. The line tag [T] labels and</span>
-<span class="s2">    numbers the table. Units are listed here. New units may be defined</span>
-<span class="s2">    in the add-units.py file in the rvsrc folder.</span>
+<span class="s2">    The rv.V() API evaluates rivt values, equations and functions.</span>
+
+<span class="s2">    The IS assignment defines variable values with units and formatting.</span>
+<span class="s2">    Variable naming conventions use an underscore_number (subscript) to</span>
+<span class="s2">    maintain unique variables. Units with underscore signify denominators. For</span>
+<span class="s2">    built-ins click on - units -.</span>
+
+<span class="s2">    When variable definitions are grouped they are formatted into a doc table.</span>
 
 <span class="s2">    Define Unit Loads _[T]</span>
-<span class="s2">    D_1 ==: 3.8 * p_sf | p_sf, kPA, 2 | joists DL</span>
-<span class="s2">    D_2 ==: 2.1 * p_sf | p_sf, kPA, 2 | plywood DL</span>
-<span class="s2">    D_3 ==: 10.0 * p_sf | p_sf, kPA, 2 | partitions DL</span>
-<span class="s2">    D_4 ==: 2 * 1.5 * k_ft | k_ft, kN_m, 2 | fixed machinery DL</span>
-<span class="s2">    L_1 ==: 40 * p_sf | p_sf, kPA, 2 | ASCE7-O5 LL</span>
-<span class="s2">    b_1 ==: 10 * inch | inch, mm, 2 | beam width</span>
-<span class="s2">    h_1 ==: 18 * inch | inch, mm, 2 | beam depth</span>
-<span class="s2">    E_1 ==: 29000 * k_si | k_si, MPA, 2 | modulus of elasticity</span>
-<span class="s2">    Fb_1 ==: 20000 * p_si | p_si, MPA, 2 | allowable stress</span>
+<span class="s2">    D_1 [IS] 3.8 * lbf_ft2 | lbf_ft2, kPA, 2 | joists DL</span>
+<span class="s2">    D_2 [IS] 2.1 * lbf_ft2 | lbf_ft2, kPA, 2 | plywood DL</span>
+<span class="s2">    D_3 [IS] 10.0 * lbf_ft2 | lbf_ft2, kPA, 2 | partitions DL</span>
+<span class="s2">    D_4 [IS] 2 * 1.5 * kip_ft | kip_ft, kN_m, 2 | fixed machinery DL</span>
+<span class="s2">    L_1 [IS] 40 * lbf_ft2 | lbf_ft2, kPA, 2 | ASCE7-O5 LL</span>
+<span class="s2">    b_1 [IS] 10 * inch | inch, mm, 2 | beam width</span>
+<span class="s2">    h_1 [IS] 18 * inch | inch, mm, 2 | beam depth</span>
+<span class="s2">    E_1 [IS] 29000 * kip_in2 | kip_in2, MPA, 2 | modulus of elasticity</span>
+<span class="s2">    Fb_1 [IS] 20000 * lbf_in2 | lbf_in2, MPA, 2 | allowable stress</span>
 
-<span class="s2">    The VALTABLE command reads variable values from a file in the rvsrc</span>
-<span class="s2">    folder. The description is the table title, followed by the max</span>
-<span class="s2">    column width.</span>
+<span class="s2">    This command reads definitions from a file.</span>
+<span class="s2">    | VALTABLE | data/beam1.csv | Beam Geometry, all, num</span>
 
-<span class="s2">    | VALTABLE | rvsrc/beam1.csv | Beam Geometry, 40</span>
+<span class="s2">    This command reads and inserts an image.</span>
+<span class="s2">    | IMAGE | image/beam1.png | Beam Diagram, 60, num, --</span>
 
-<span class="s2">    ## The IMAGE command inserts an image file with caption, </span><span class="si">% s</span><span class="s2">cale, num;non option</span>
-<span class="s2">    | IMAGE | rvsrc/img/beam1.png | Beam Diagram, 60, num, not</span>
+<span class="s2">    The CALC assignment evaluates equations with variables. Formatting</span>
+<span class="s2">    parameters are similar to definitions.</span>
 
 <span class="s2">    Uniform Distributed Loads _[C]</span>
-<span class="s2">    dl_1 &lt;=: 1.2 * (spc_1 * (D_1 + D_2 + D_3) + D_4) | k_ft, kN_m, 2 | Dead load [ASCE7-05 2.3.2]</span>
+<span class="s2">    dl_1 [CALC] 1.2 * (spc_1 * (D_1 + D_2 + D_3) + D_4) | kip_ft, kN_m, 2 | Dead load [ASCE7-05 2.3.2]</span>
 
-<span class="s2">    ll_1 &lt;=: 1.6 * spc_1 * L_1 | k_ft, kN_m, 2 | Live load [ASCE7-05 2.3.2]</span>
+<span class="s2">    ll_1 [CALC] 1.6 * spc_1 * L_1 | kip_ft, kN_m, 2 | Live load [ASCE7-05 2.3.2]</span>
 
-<span class="s2">    omega_1 &lt;=: dl_1 + ll_1 | k_ft, kN_m, 2 | Total load [ASCE7-05 2.3.2]</span>
+<span class="s2">    omega_1 [CALC] dl_1 + ll_1 | kip_ft, kN_m, 2 | Total load [ASCE7-05 2.3.2]</span>
 
 <span class="s2">    """</span><span class="p">)</span>
 </pre></div>
@@ -554,48 +557,50 @@ and the <a class="reference internal" href="rvB05-assign.html#assign-summary"><s
 </div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">[ 5 ] Add Values method - rv.V</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<p class="sd-card-text">This Value section includes the | PYTHON |  and | IMAGE2 |
-<a class="reference internal" href="rvB06-commands.html#command-summary"><span class="std std-ref">commands</span></a>, the _[B] and _[M] <a class="reference internal" href="rvB03-linetags.html#line-summary"><span class="std std-ref">tags</span></a>,
-and the <a class="reference internal" href="rvB05-assign.html#assign-summary"><span class="std std-ref">assignment operators</span></a> <strong>:=:</strong> and <strong>&lt;=:</strong> .</p>
-<p class="sd-card-text">It is the last API for the Doc method so it also includes the endnotes block
-tag and entries.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># %% rv.V("""Beam Stress</span>
+<span class="sd-summary-text">[ 4 ] Add another API method - rv.V() rVals</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">This section includes the | FUNCTION |  command that imports rval functions
+from a Python file for use with EVAL assignments.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># %% rv.V("""Beam Response</span>
 <span class="n">rv</span><span class="o">.</span><span class="n">V</span><span class="p">(</span><span class="s2">"""Beam Response</span>
 
-<span class="s2">    The following lines import the beam geometry from an external file,</span>
-<span class="s2">    calculate section properties from imported functions and calculate</span>
-<span class="s2">    the maximum moment, bending stress and mid-span deflection.</span>
+<span class="s2">    The FUNCTION command imports functions from a Python file and generates a</span>
+<span class="s2">    summary table.  Once imported they may be invoked in EVAL assignments using</span>
+<span class="s2">    previously defined values as arguments. In this exammple the functions</span>
+<span class="s2">    calculate section properties, moments and deflections. The function file,</span>
+<span class="s2">    (or any file), can be opened with alt+p when the cursor is in the file name.</span>
 
-<span class="s2">    | PYTHON | rvsrc/scripts/sectprop.py | Beam functions</span>
+<span class="s2">    | FUNCTION | sectprop.py | Beam functions</span>
 
-<span class="s2">    section_1 :=: rectsect(b_1, h_1) | in3, cm3, 2 | rectangle - S (sectprop.py)</span>
+<span class="s2">    The EVAL assignment evaluates a function using previously defined variables.</span>
+<span class="s2">    Formatting parameters are similar to definitions.</span>
 
-<span class="s2">    inertia_1 :=: rectinertia(b_1, h_1) | in4, cm4, 1 | rectangle - I (sectprop.py)</span>
+<span class="s2">    modulus_1 [EVAL] rectmod(b_1, h_1) | in3, cm3, 2 | rectangle - S (sectprop.py)</span>
 
-<span class="s2">    | IMAGE2 | rvsrc/img/ss-beam2.png, rvsrc/img/ss-beam1.png | Moment diagram, Deflection diagram,46,54,num,num</span>
+<span class="s2">    inertia_1 [EVAL] rectinertia(b_1, h_1) | in4, cm4, 1 | rectangle - I (sectprop.py)</span>
 
-<span class="s2">    Maximum bending stress formula _[B]</span>
+<span class="s2">    | IMAGE2 | image/ss-beam2.png, image/ss-beam1.png | Moment diagram, Deflection diagram, 46, 54, num, num</span>
 
-<span class="s2">    ##  The line tag [M] formats the equation using utf-8 text.</span>
 <span class="s2">    σ1 = M1 / S1 _[M]</span>
 
-<span class="s2">    m_1 &lt;=: omega_1 * spn_1**2 / 8 | ftkips, mkN, 2 | Mid-span UDL moment</span>
+<span class="s2">    The following equations calculate, evaluate and compare values.</span>
 
-<span class="s2">    fb_1 &lt;=: m_1 / section_1 | p_si, MPA, 1 | Bending stress</span>
+<span class="s2">    Maximum bending _[B]</span>
+<span class="s2">    m_1 [CALC] omega_1 * spn_1**2 / 8 | ftkips, mkN, 2 | Mid-span UDL moment</span>
+<span class="s2">    fb_1 [CALC] m_1 / modulus_1 | lbf_in2, MPA, 1 | Bending stress</span>
 
-<span class="s2">    fb_1 &lt; Fb_1 | k_si, 2, OK, &gt;&gt;&gt; NOT OK | Stress ratio</span>
+<span class="s2">    Comparison assignments evaluate to true or false and provide corresponding</span>
+<span class="s2">    output text. For the comparison operator help file open [ compare ].</span>
 
-<span class="s2">    delta_1 :=: midspan_delta(spn_1, omega_1, E_1, inertia_1) | inch, mm, 2 | mid-span deflection (sectprop.py)</span>
+<span class="s2">    Check stress ratio _[B]</span>
+<span class="s2">    fb_1 &lt; Fb_1 | kip_in2, 2, OK, &gt;&gt;&gt; NOT OK | Stress ratio</span>
 
-<span class="s2">    _[[ENDNOTES]]</span>
-<span class="s2">    "Euler–Bernoulli beam theory", Wikipedia, Wikimedia Foundation. [Online].</span>
-<span class="s2">    https://en.wikipedia.org/wiki/Euler_Bernoulli_beam_theory.</span>
-<span class="s2">    [Accessed: Jun. 15, 2026].</span>
+<span class="s2">    Maximum deflection _[B]</span>
+<span class="s2">    delta_1 [EVAL] midspan_delta(spn_1, omega_1, E_1, inertia_1) | inch, mm, 2 | mid-span deflection (sectprop.py)</span>
 
-<span class="s2">    ASCE/SEI 7-05, Minimum Design Loads for Buildings and Other Structures,</span>
-<span class="s2">    American Society of Civil Engineers, 2005.</span>
-<span class="s2">    _[[END]]]</span>
+<span class="s2">    The following rv.R() API is merged. It runs a script from the rvsrc/script</span>
+<span class="s2">    folder and dynamically generates a plot that is inserted in a merged rv.I()</span>
+<span class="s2">    IMAGE command. The processing details of rv.R() are determined by the script</span>
+<span class="s2">    type. The namespace is specified in the comment headers.</span>
 
 <span class="s2">    """</span><span class="p">)</span>
 </pre></div>
@@ -603,70 +608,71 @@ tag and entries.</p>
 </div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">[ 6 ] Add Doc method - rv.D</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<p class="sd-card-text">The Doc API publishes formatted <em>docs</em> and then exits the rivt file. The
-primary command is the <strong>| PUBLISH |</strong> command which specifies the doc title
-and type. The primary tag is the <strong>_[[METADATA]]</strong> block which includes the
-<em>doc</em> [metadata] and [layout] settings. The <strong>| PDFATTACH |</strong> command may
-be used to attach a PDF file to the doc. See <a class="reference internal" href="rvB02-markup.html#markup-d"><span class="std std-ref">rv.D Markup</span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># %% rv.D("""Publish Doc</span>
-<span class="n">rv</span><span class="o">.</span><span class="n">D</span><span class="p">(</span><span class="s2">"""Publish Doc</span>
+<span class="sd-summary-text">[ 5 ] Add anothere API method - rv.R() Run</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">This API executes scripts of various types including Python and markdown
+scripts. This API does not generate doc content. The tutorial shows how to
+run a Python script with variables in the rivt file, functions in the script
+and alias file paths.  It is merged with the previous section using header
+settings</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rv</span><span class="o">.</span><span class="n">R</span><span class="p">(</span><span class="s2">"""Beam Deflections vs Span | secmerge | python</span>
 
-<span class="s2">    A rivt file may be published as a text, PDF or HTML doc by specifying</span>
-<span class="s2">    the PUBLISH type parameter as txt, pdf or html.</span>
+<span class="s2"># A script that writes a png plot file of Deflection vs. Span</span>
+<span class="s2"># namespace newspc</span>
+<span class="s2"># mergefile mid-deflect.py</span>
+<span class="s2">#</span>
+<span class="s2">spans_ft = list(range(10, 25))  # spans, ft</span>
+<span class="s2">w_klf = 1.0  # uniform load, kip/ft</span>
+<span class="s2">e_ksi = 29000.0  # modulus of elasticity, ksi (steel)</span>
+<span class="s2">i_in4 = 301.0  # moment of inertia, in^4</span>
+<span class="s2">png_file = r"*_img*</span><span class="se">\\</span><span class="s2">bm_deflect.png"</span>
+<span class="s2">deflection() # write plot</span>
+</pre></div>
+</div>
+<p class="sd-card-text">“””)</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">[ 6 ] Add anothere API method - rv.I() Insert</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Insert image generated by previous script.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rv</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="s2">"""Deflection plot | secmerge</span>
 
-<span class="s2">    When writing and debugging a rivt file this API is typically set to</span>
-<span class="s2">    rv.S (skip). When getting ready to publish the starting with the</span>
-<span class="s2">    txt type is preferred because it executes the fastest.</span>
+<span class="s2">    | IMAGE | img/bm_deflect.png | Deflection vs. Span, 65, num, --</span>
 
-<span class="s2">    Published files are found in sub-folders of the _published folder. A</span>
-<span class="s2">    text version of the doc or report is is always written to</span>
-<span class="s2">    STDOUT (terminal) and the rivt and _rivt-public folders as a</span>
-<span class="s2">    README.txt file. READMEs are formatted and displayed on the first</span>
-<span class="s2">    page of a GitHub repo.</span>
+<span class="s2">    """</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">[ 7 ] Finally add the Doc API method - rv.D()</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The Doc API publishes formatted <em>docs</em> and exits rivtlib. The
+primary command is the PUBLISH  command which specifies the doc title
+and type. It imports a setting file stored in rvsrc/scripts. The  ENDNOTES
+command is also demonstrated. The API includes the PDFATTACH command.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># %% rv.D("""End Notes</span>
+<span class="n">rv</span><span class="o">.</span><span class="n">D</span><span class="p">(</span><span class="s2">"""End Notes</span>
 
+<span class="s2">    The rv.D() Doc API is included at the end of a rivt file. Thie text in this</span>
+<span class="s2">    API does not add content to the rivt doc, but the API can be copied to the</span>
+<span class="s2">    public file using standard heading parameters.</span>
 
-<span class="s2">    | PUBLISH | Example 1 - rivt doc | txt</span>
+<span class="s2">    The ENDNOTES command assigns a section number and writes the endnotes at the</span>
+<span class="s2">    end of rivt doc, with the option of putting them on a new page. The file is</span>
+<span class="s2">    stored in the data folder.</span>
 
-<span class="s2">    _[[METADATA]]</span>
-<span class="s2">    [doc]</span>
-<span class="s2">    ;-----------------------------------------</span>
-<span class="s2">    authors = R Holland</span>
-<span class="s2">    version = 1.0.0a17</span>
-<span class="s2">    repo = https://github.com/rivt-info/rivt-example-01</span>
-<span class="s2">    license = https://opensource.org/license/mit/</span>
-<span class="s2">    copyright = --</span>
-<span class="s2">    fork1_authors = --</span>
-<span class="s2">    fork1_version = --</span>
-<span class="s2">    fork1_repo = --</span>
-<span class="s2">    fork1_license = https://opensource.org/license/mit/</span>
-<span class="s2">    [layout]</span>
-<span class="s2">    ;----------------------- cover page and runner settings</span>
-<span class="s2">    ;--- add logo files to rvsrc/img folder, size is % page width</span>
-<span class="s2">    subtitle =  UDL Beam</span>
-<span class="s2">    copyright = --</span>
-<span class="s2">    client = user example</span>
-<span class="s2">    coverpage = true</span>
-<span class="s2">    coverlogo_size = 30</span>
-<span class="s2">    coverlogo = logo1.png</span>
-<span class="s2">    runninglogo = logo2.png</span>
-<span class="s2">    runninglabel = rivt</span>
-<span class="s2">    project_ref = proj. 0001</span>
-<span class="s2">    ;------------------------ PDF settings</span>
-<span class="s2">    ;--- colors: red, blue, green, black, gray, brown, maroon, gray, olive, cyan</span>
-<span class="s2">    pdf_link_color = brown</span>
-<span class="s2">    pdf_link_underline = false</span>
-<span class="s2">    pdf_pagesize = letter ; letter, legal, A4</span>
-<span class="s2">    pdf_margins = 1in, 1in, 1in, 1in ; top, right, bottom, left</span>
-<span class="s2">    pdf_page = false ; if true, start sections on new page</span>
-<span class="s2">    ;----------------------- TOC levels</span>
-<span class="s2">    ;--- 1: include subdivisions   2: include subdivisions and sections</span>
-<span class="s2">    toc_level = 2</span>
-<span class="s2">    [process]</span>
-<span class="s2">    ;-----------------------------------------</span>
-<span class="s2">    doc_verbose = true; if false minmize output during doc processing</span>
-<span class="s2">    auto_cfg = true ; if false, config files are not updated from rivt file</span>
-<span class="s2">    _[[END]]</span>
+<span class="s2">    | ENDNOTES | endnotes1.txt | --</span>
+
+<span class="s2">    The PUBLISH command has three parameters. The first specifies the doc title,</span>
+<span class="s2">    the second the publication settings file and the third the publication type</span>
+<span class="s2">    as either txt, pdf or html. Publication settings are stored in a .ini folder</span>
+<span class="s2">    in rvsrc/script. Published files are written to sub-folders of the</span>
+<span class="s2">    _published folder.</span>
+
+<span class="s2">    | PUBLISH | Example 1 - Typical rivt doc | docsettings.ini | pdf</span>
+
+<span class="s2">    A README.md version of the doc or report is always written to the</span>
+<span class="s2">    rivt-project and _rvpublic folders. The README is automatically displayed</span>
+<span class="s2">    and searchable across Github.</span>
 
 <span class="s2">    """</span><span class="p">)</span>
 </pre></div>

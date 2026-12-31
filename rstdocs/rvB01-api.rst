@@ -153,26 +153,22 @@ See :ref:`rivt markup <rivt-markup>` for further details.
 Each *API method* defines a doc section and takes a raw, triple quoted
 :term:`rivt string` argument. The rivt string is composed of a 
 :term:`header substring` on the first line, followed by a multi-line 
-:term:`content substring`. The *header line* defines section 
-processing parameters. The *content substring* includes 
-:term:`rivt markup` and is indented four spaces for improved readability and 
-navigation (e.g. section folding). *rivt markup* commands and tags will 
-vary depending on the API method.
+:term:`content substring`. The *header line* defines the section title and 
+processing parameters. The *content substring* includes :term:`rivt markup` and 
+is indented four spaces for improved readability and navigation 
+(e.g. section folding). *rivt markup* commands and tags have a scope and 
+will vary depending on the API method.
 
 The :term:`header substring` starts with a *section label*, also used as the
 section title, followed by *section parameters* that override default behavior.
-All parameters are optional and may be omitted if defaults are acceptable. If any
-parameters are specified the vertical bars bracketing the file name are required.  
-
-The *header substring* specifies the section title and other processing
-parameters. The first set of parameters modify section processing. The
-second parameter provides the option for a template file or script that
-is processed in addition to the *content substring* if provided. 
+All parameters are optional and may be omitted if defaults are acceptable. If
+parameters are specified the vertical bars are required.  
 
 The *API method header* has two general forms: *Default* and *Modified*. The
 default form is used when the *header substring* accepts default parameters. It
 only requires a section label. The modified form is used when default parameters
-need to be overriden. *The rv.D API* header does not have modification settings.
+need to be overriden. Snippets are avaialble for both forms. *The rv.D API* 
+header does not have modification settings.
 
 **Section Headers**
 
@@ -180,51 +176,38 @@ need to be overriden. *The rv.D API* header does not have modification settings.
 
     rv._("""Section Label 
 
-        Default header.
-        Content text and rivt markup, indented four spaces.
+        Default header follwed by content text and rivt markup, 
+        indented four spaces.
         
         """)
 
-    rv._("""Section Label | shmpn 
+    rv._("""Section Label | mkpublic, merge, pdfpage | API specific parameters
 
-        Header with modifications for Insert and Values sections.
-        Content text and rivt markup, indented four spaces.
+        Header settings that modify section behavior.
         
         """)
 
 
-The first parameter list in the *header substring* specifies handling of the
-*content substring*. Section parameters may be specified in any order or
-ommitted if defaults are acceptable.
-
-**Parameters**
-
-Section parameters may be specified in any order or ommitted if defaults are
-acceptable. 
+Parameters following the section label in the *header substring* change the
+section behavior. 
 
 .. code-block:: text
 
-    h | hide - processes the section but suppresses the *doc* output.
-    m | merge - merges the section with the previous section.
-    n | new page - starts a new pdf page.
-    p | public - toggles the default public/private status of the section 
-
+    mkpublic  | write section to the public report
+    pdfpage   | start new page
+    secmerge  | merge section with previous section
+    
     The defaults when no parameters are specified are:
 
-    section content is published
-    section not merged
     section is private
-    pages are continuous 
+    new section is started 
+    new section continuous on same page
 
-Note that the default publication status for a *doc* is private. The default
-setting can be switched to public using a 
-:ref:`comment setting <rivt-settings>`. The *p* parameter toggles the 
-setting from whichever default is currently in effect.
+Note: that new page section breaks can be specified at the *doc* level in the 
+docsettings.ini file. 
 
-
-
-Note: that section breaks at the *doc* level are specified in the 
-:ref:`METADATA block <publish-settings>`. 
+The API specific parameters depend on the API method. See documention for each
+API.
 
 .. raw:: html
 
@@ -241,9 +224,8 @@ Note: that section breaks at the *doc* level are specified in the
     <hr>
 
 The :term:`content substring` is indented four spaces for legibility and 
-code folding. It includes :ref:`line tags <line summary>`, 
-:doc:`block tags<rvB04-blocktags>` and  :ref:`commands <command-summary>` 
-along with  text.
+code folding. It includes :ref:`line tags <line summary>`
+and  :ref:`commands <command-summary>` along with  text.
 
 .. code-block:: python
 
@@ -270,10 +252,9 @@ processing HTML, LaTeX and reStructuredText scripts.
     :hidden:
 
     rvB02-markup.rst
-    rvB03-linetags.rst
-    rvB04-blocktags.rst
-    rvB05-assign.rst    
-    rvB06-commands.rst    
+    rvB03-tags.rst
+    rvB04-commands.rst
+    rvB05-assign.rst      
 
 
 

@@ -61,7 +61,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="E.1 | Quick Ref" href="rvE01-quickref.html" />
-    <link rel="prev" title="D.3 | AI Workflow" href="rvD03-rivtai.html" />
+    <link rel="prev" title="D.3 | Dependencies" href="rvD03-depend.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -335,8 +335,8 @@
 <nav class="bd-docs-nav bd-links" aria-label="Docs">
     <p class="bd-links__title" role="heading" aria-level="1">Docs</p>
     <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="rvD02-extensions.html"><strong>D.2 | rivtRemote</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rvD03-rivtai.html"><strong>D.3 | AI Workflow</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="rvD02-extensions.html"><strong>D.2 | Extensions</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="rvD03-depend.html"><strong>D.3 | Dependencies</strong></a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#"><strong>D.4 | Collaboration</strong></a></li>
 </ul>
 </div>
@@ -402,9 +402,10 @@
 <h1><strong>D.4 | Collaboration</strong><a class="headerlink" href="#d-4-collaboration" title="Link to this heading">#</a></h1>
 <hr><section id="d-4-1-general-considerations">
 <h2><strong>D.4-1</strong> General Considerations<a class="headerlink" href="#d-4-1-general-considerations" title="Link to this heading">#</a></h2>
-<hr><p>A typical <em>rvreport</em> folder is about 50 to 100 MB in size, depending on the
-formats used and resources stored. Folders can be stored locally or in the
-cloud. The preferred storage location depends on the purpose. The simplest
+<hr><p>rivt files and reports can be written in collaboration with other engineers or
+AI models. A typical <em>rvreport</em> folder is about 50 to 100 MB in size, depending
+on the formats used and resources stored. Folders can be stored locally or in
+the cloud. The preferred storage location depends on the purpose. The simplest
 location is local storage. It does not require and internet connection.Other
 options include remote repositories and file based cloud storage.</p>
 <hr></section>
@@ -554,6 +555,789 @@ document.addEventListener("keydown", function(e) {if ((e.keyCode == 10 || e.keyC
 
 <b>Organization(s) Search Terms</b><br>
 <button class="button" id="searchBtn" onclick="searchOrg()">S</button> <button class="button" id="clearBtn" onclick="clearRivt()">C</button><input type="text" id="terms" name="terms" size=60 style="height:40px;font-size:14pt; font-weight: normal"></section>
+<section id="d-3-1-rivt-and-ai">
+<h2><strong>D.3-1</strong> <em>rivt</em> and AI<a class="headerlink" href="#d-3-1-rivt-and-ai" title="Link to this heading">#</a></h2>
+<hr><p><em>AI</em> can be used to generate <em>rivt</em> content including scripts and tables and
+assist in converting PDFs into text and ASCII math used by <em>rivt files</em>.
+Since <em>rivtlib</em> is built on Python and rivt files are Python files, many
+existing <em>AI</em> tools are availale for interacting with and extending <em>rivt</em>.
+<em>AI</em> outputs are based on a few large foundational models which provide in turn
+provide input to agents, tools and UI’s. This agent layer is then used to
+generate relevant responses to user queries and prompts.</p>
+<p>Agents that generate complete <em>rivt files</em> for specific project requirements
+baed on scripts is currently being explored. If successful, <em>rivt</em> AI agents
+will be offered as a software service in the latter part of 2026.  Services for</p>
+<hr></section>
+<section id="d-3-2-ai-use-cases">
+<h2><strong>D.3-2</strong>  AI Use Cases<a class="headerlink" href="#d-3-2-ai-use-cases" title="Link to this heading">#</a></h2>
+<hr><p>The <em>VSCode IDE</em> has been used to develop <em>rivt</em> and <em>VSCode</em> is integrated
+with <em>Microsoft Copilot</em>, an AI coding assistant powered by <em>OpenAI</em> foundation
+models. <em>Copilot</em> recognizes <em>rivt markdown</em> and is able to make editing and
+content suggestions.</p>
+<p><em>Claude</em> is effective in converting existing documents from PDF format into
+ASCII text formats compatible with <em>rivt</em>. <em>AI</em> can also be used to generate
+tables, equations and models that can be incorporated into <em>rivt</em> documents.</p>
+<p>A conversion example is here.</p>
+<p>A function and data example is here.</p>
+<p>A model example is here.</p>
+<hr></section>
+<section id="d-3-3-example-data-table">
+<h2><strong>D.3-3</strong> Example - Data Table<a class="headerlink" href="#d-3-3-example-data-table" title="Link to this heading">#</a></h2>
+<hr><aside class="topic">
+<p class="topic-title">Prompt -  “Generate a CSV table of lumber weight values per unit
+                  length of Douglas Fir 2x joists”</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>csv formatted as a restructurd text file
+
+=========  ================  ================  ========== ==================
+Nominal    ActualWidth_in    ActualDepth_in    Area_in2    Weight_lb_per_ft
+=========  ================  ================  ========== ==================
+2x2        1.5               1.5               2.25             0.53125
+2x4        1.5               3.5               5.25             1.23958
+2x6        1.5               5.5               8.25             1.94875
+2x8        1.5               7.25              10.875           2.56771
+2x10       1.5               9.25              13.875           3.275
+2x12       1.5               11.25             16.875           3.98438
+4x4        3.5               3.5               12.25            2.89236
+=========  ================  ================  ========== ==================
+</pre></div>
+</div>
+</aside>
+<hr></section>
+<section id="d-3-4-example-sap2000-model">
+<h2><strong>D.3-4</strong> Example - SAP2000 Model<a class="headerlink" href="#d-3-4-example-sap2000-model" title="Link to this heading">#</a></h2>
+<hr><aside class="topic">
+<p class="topic-title">Copilot Prompt -  “write a Python SAP2000 version 14 script for
+        a SDOF mass-spring system as an s2k file that opens and
+        imports the model via COM.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Create and open a SDOF SAP2000 v14 model via the SAP2000 COM API.</span>
+
+<span class="sd">This script generates an SDOF `.s2k` text file and uses COM automation to open it in</span>
+<span class="sd">SAP2000 v14. The model is a single lumped mass attached to a fixed ground via a</span>
+<span class="sd">linear spring link.</span>
+
+<span class="sd">Requirements:</span>
+<span class="sd">- SAP2000 v14 installed on Windows</span>
+<span class="sd">- comtypes installed in Python</span>
+
+<span class="sd">Usage:</span>
+<span class="sd">   python sap_models/generate_sdof_sap2000_com.py --out sap_models/sdof_model_v14.s2k</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="k">try</span><span class="p">:</span>
+   <span class="kn">from</span><span class="w"> </span><span class="nn">comtypes.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">CreateObject</span><span class="p">,</span> <span class="n">GetActiveObject</span>
+<span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+   <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span>
+      <span class="s1">'Missing dependency: install comtypes with `pip install comtypes`'</span>
+   <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+
+<span class="n">S2K_TEMPLATE</span> <span class="o">=</span> <span class="s1">'''! SAP2000 database text file - simple SDOF model</span>
+<span class="s1">! Target: SAP2000 v14</span>
+<span class="s1">UNITS N M KG C</span>
+
+<span class="s1">! Joint coordinates: Joint: 1 = mass node, Joint: 2 = ground</span>
+<span class="s1">JOINT COORDINATES 2</span>
+<span class="s1">1 0.0 0.0 0.0</span>
+<span class="s1">2 0.0 0.0 -1.0</span>
+<span class="s1">END</span>
+
+<span class="s1">! Joint restraints - ground (joint 2) fully fixed, joint 1 free</span>
+<span class="s1">JOINT RESTRAINTS 1</span>
+<span class="s1">2 1 1 1 1 1 1</span>
+<span class="s1">END</span>
+
+<span class="s1">! Joint mass (applied at joint 1) - mass in global Z translation</span>
+<span class="s1">JOINT MASS 1</span>
+<span class="s1">1 0.0 0.0 </span><span class="si">{mass}</span>
+<span class="s1">END</span>
+
+<span class="s1">! Link property: linear spring in translation along global Z (k in N/m)</span>
+<span class="s1">LINK PROPERTIES 1</span>
+<span class="s1">1 "SDOF_SPRING" 0 0 0 0 0 0 0 1 0 </span><span class="si">{k}</span>
+<span class="s1">END</span>
+
+<span class="s1">! Link objects: connect joint 1 to joint 2 using link property 1</span>
+<span class="s1">LINK OBJECTS 1</span>
+<span class="s1">1 1 2 1 0</span>
+<span class="s1">END</span>
+
+<span class="s1">! Define a static load case (dead) with no loads - useful placeholder</span>
+<span class="s1">LOAD CASES 1</span>
+<span class="s1">"DEAD" 0 0 0 0 0 0 0</span>
+<span class="s1">END</span>
+
+<span class="s1">! Save file</span>
+<span class="s1">'''</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">write_s2k</span><span class="p">(</span><span class="n">outpath</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">mass</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">stiffness</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+   <span class="n">content</span> <span class="o">=</span> <span class="n">S2K_TEMPLATE</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">mass</span><span class="o">=</span><span class="n">mass</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">stiffness</span><span class="p">)</span>
+   <span class="n">outpath</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_sap2000_helper</span><span class="p">():</span>
+   <span class="k">try</span><span class="p">:</span>
+      <span class="n">helper</span> <span class="o">=</span> <span class="n">GetActiveObject</span><span class="p">(</span><span class="s1">'SAP2000v1.Helper'</span><span class="p">)</span>
+   <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+      <span class="n">helper</span> <span class="o">=</span> <span class="n">CreateObject</span><span class="p">(</span><span class="s1">'SAP2000v1.Helper'</span><span class="p">)</span>
+   <span class="k">if</span> <span class="n">helper</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+      <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'Could not obtain SAP2000 helper object.'</span><span class="p">)</span>
+   <span class="k">return</span> <span class="n">helper</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_sap_object</span><span class="p">(</span><span class="n">helper</span><span class="p">):</span>
+   <span class="k">for</span> <span class="n">progid</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'SAP2000v1.SapObject'</span><span class="p">,</span> <span class="s1">'CSI.SAP2000.API.SapObject'</span><span class="p">):</span>
+      <span class="k">try</span><span class="p">:</span>
+            <span class="n">sap_obj</span> <span class="o">=</span> <span class="n">helper</span><span class="o">.</span><span class="n">CreateObject</span><span class="p">(</span><span class="n">progid</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">sap_obj</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+               <span class="k">return</span> <span class="n">sap_obj</span>
+      <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">continue</span>
+   <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'Could not create SAP2000 COM SapObject. Check SAP2000 v14 installation.'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">open_model_in_sap2000</span><span class="p">(</span><span class="n">outpath</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">show_window</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+   <span class="n">helper</span> <span class="o">=</span> <span class="n">get_sap2000_helper</span><span class="p">()</span>
+   <span class="n">sap_object</span> <span class="o">=</span> <span class="n">create_sap_object</span><span class="p">(</span><span class="n">helper</span><span class="p">)</span>
+
+   <span class="c1"># Start SAP2000 application if required.</span>
+   <span class="k">try</span><span class="p">:</span>
+      <span class="n">sap_object</span><span class="o">.</span><span class="n">ApplicationStart</span><span class="p">()</span>
+   <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+      <span class="k">pass</span>
+
+   <span class="n">sap_model</span> <span class="o">=</span> <span class="n">sap_object</span><span class="o">.</span><span class="n">SapModel</span>
+   <span class="k">if</span> <span class="n">show_window</span><span class="p">:</span>
+      <span class="n">sap_object</span><span class="o">.</span><span class="n">ApplicationStart</span><span class="p">()</span>  <span class="c1"># ensure GUI opens</span>
+
+   <span class="k">if</span> <span class="ow">not</span> <span class="n">outpath</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+      <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Could not find model file: </span><span class="si">{</span><span class="n">outpath</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Opening SAP2000 model: </span><span class="si">{</span><span class="n">outpath</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+   <span class="n">sap_model</span><span class="o">.</span><span class="n">File</span><span class="o">.</span><span class="n">OpenFile</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">outpath</span><span class="p">))</span>
+   <span class="nb">print</span><span class="p">(</span><span class="s1">'Model opened successfully.'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+   <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s1">'Create and open a SAP2000 v14 SDOF model via COM API.'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--mass'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">1000.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Lumped mass in kg'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--stiffness'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">1e6</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Spring stiffness in N/m'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--out'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s1">'sap_models/sdof_model_v14.s2k'</span><span class="p">),</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Output .s2k filename'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--no-gui'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'store_true'</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Do not open SAP2000 GUI after creating the file'</span><span class="p">)</span>
+   <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+
+   <span class="n">outpath</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">out</span>
+   <span class="n">outpath</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+   <span class="n">write_s2k</span><span class="p">(</span><span class="n">outpath</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">mass</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">stiffness</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Wrote model file: </span><span class="si">{</span><span class="n">outpath</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+   <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">no_gui</span><span class="p">:</span>
+      <span class="n">open_model_in_sap2000</span><span class="p">(</span><span class="n">outpath</span><span class="p">,</span> <span class="n">show_window</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+   <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</aside>
+<hr></section>
+<section id="d-3-5-example-opensees-model">
+<h2><strong>D.3-5</strong> Example - OpenSees Model<a class="headerlink" href="#d-3-5-example-opensees-model" title="Link to this heading">#</a></h2>
+<hr><aside class="topic">
+<p class="topic-title">Copilot Prompt -  “write an opensees Python model to analyze a SDOF
+        mass nonlinear-spring model with time series input and output
+        helpers”</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""One-degree-of-freedom OpenSeesPy model with a nonlinear spring and time series input.</span>
+
+<span class="sd">This script builds a SDOF model with:</span>
+<span class="sd">- a lumped mass at the moving node,</span>
+<span class="sd">- a zero-length nonlinear spring element between the mass node and a fixed ground node,</span>
+<span class="sd">- input as a time series acceleration record applied as ground motion,</span>
+<span class="sd">- transient analysis with Newmark integration.</span>
+
+<span class="sd">Usage examples:</span>
+<span class="sd">   python opensees_models/sdof_nonlinear_spring.py --duration 5.0 --dt 0.01</span>
+<span class="sd">   python opensees_models/sdof_nonlinear_spring.py --input-file accel.txt --dt 0.01</span>
+
+<span class="sd">Requirements:</span>
+<span class="sd">   pip install openseespy numpy</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">try</span><span class="p">:</span>
+   <span class="kn">import</span><span class="w"> </span><span class="nn">openseespy.opensees</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ops</span>
+<span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+   <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span>
+      <span class="s1">'OpenSeesPy is required. Install with `pip install openseespy`.'</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">try_import_matplotlib</span><span class="p">():</span>
+   <span class="k">try</span><span class="p">:</span>
+      <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+   <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+      <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span>
+            <span class="s1">'Matplotlib is required for plotting. Install with `pip install matplotlib`.'</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+   <span class="k">return</span> <span class="n">plt</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_sdof_model</span><span class="p">(</span><span class="n">mass</span><span class="o">=</span><span class="mf">1000.0</span><span class="p">,</span> <span class="n">stiffness</span><span class="o">=</span><span class="mf">1.0e6</span><span class="p">,</span> <span class="n">fy</span><span class="o">=</span><span class="mf">1000.0</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">damping_ratio</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+<span class="w">   </span><span class="sd">"""Build the SDOF model in OpenSeesPy."""</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">wipe</span><span class="p">()</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">model</span><span class="p">(</span><span class="s1">'basic'</span><span class="p">,</span> <span class="s1">'-ndm'</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'-ndf'</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+   <span class="c1"># Node 1 is fixed ground. Node 2 is the mass node.</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">node</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">node</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">fix</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">mass</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+   <span class="c1"># Nonlinear spring material: bilinear Steel01.</span>
+   <span class="n">E</span> <span class="o">=</span> <span class="n">stiffness</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">uniaxialMaterial</span><span class="p">(</span><span class="s1">'Steel01'</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fy</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+
+   <span class="c1"># Zero-length spring between ground and mass in DOF 1 (horizontal direction).</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">element</span><span class="p">(</span><span class="s1">'zeroLength'</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'-mat'</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'-dir'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+   <span class="c1"># Optional damping via Rayleigh damping if a nonzero damping ratio is provided.</span>
+   <span class="k">if</span> <span class="n">damping_ratio</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+      <span class="n">omega</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">stiffness</span> <span class="o">/</span> <span class="n">mass</span><span class="p">)</span>
+      <span class="n">alpha</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">damping_ratio</span> <span class="o">*</span> <span class="n">omega</span>
+      <span class="n">ops</span><span class="o">.</span><span class="n">rayleigh</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_ground_motion_time_series</span><span class="p">(</span><span class="n">accel</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">ts_tag</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">   </span><span class="sd">"""Create a Path time series for ground acceleration input."""</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">timeSeries</span><span class="p">(</span><span class="s1">'Path'</span><span class="p">,</span> <span class="n">ts_tag</span><span class="p">,</span> <span class="s1">'-dt'</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="s1">'-values'</span><span class="p">,</span> <span class="o">*</span><span class="n">accel</span><span class="p">)</span>
+   <span class="k">return</span> <span class="n">ts_tag</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_uniform_excitation</span><span class="p">(</span><span class="n">ts_tag</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">   </span><span class="sd">"""Apply the time series as uniform excitation in the specified DOF."""</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">pattern</span><span class="p">(</span><span class="s1">'UniformExcitation'</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="s1">'-accel'</span><span class="p">,</span> <span class="n">ts_tag</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">configure_analysis</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">constraints</span><span class="p">(</span><span class="s1">'Plain'</span><span class="p">)</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">numberer</span><span class="p">(</span><span class="s1">'RCM'</span><span class="p">)</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s1">'BandGeneral'</span><span class="p">)</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="s1">'NormDispIncr'</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">)</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">algorithm</span><span class="p">(</span><span class="s1">'Newton'</span><span class="p">)</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">integrator</span><span class="p">(</span><span class="s1">'Newmark'</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">)</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">analysis</span><span class="p">(</span><span class="s1">'Transient'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_analysis</span><span class="p">(</span><span class="n">n_steps</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+   <span class="k">if</span> <span class="n">ops</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">n_steps</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+      <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'OpenSees transient analysis failed.'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">write_recorders</span><span class="p">(</span><span class="n">output_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
+   <span class="n">output_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+   <span class="n">disp_file</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="s1">'displacement.txt'</span>
+   <span class="n">accel_file</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="s1">'acceleration.txt'</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">recorder</span><span class="p">(</span><span class="s1">'Node'</span><span class="p">,</span> <span class="s1">'-file'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">disp_file</span><span class="p">),</span>
+               <span class="s1">'-time'</span><span class="p">,</span> <span class="s1">'-node'</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'-dof'</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'disp'</span><span class="p">)</span>
+   <span class="n">ops</span><span class="o">.</span><span class="n">recorder</span><span class="p">(</span><span class="s1">'Node'</span><span class="p">,</span> <span class="s1">'-file'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">accel_file</span><span class="p">),</span>
+               <span class="s1">'-time'</span><span class="p">,</span> <span class="s1">'-node'</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'-dof'</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'accel'</span><span class="p">)</span>
+   <span class="k">return</span> <span class="n">disp_file</span><span class="p">,</span> <span class="n">accel_file</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_acceleration_series</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
+   <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+   <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+      <span class="n">values</span> <span class="o">=</span> <span class="n">values</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+   <span class="k">return</span> <span class="n">values</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_response_history</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
+   <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+   <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+      <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">data</span>
+   <span class="k">return</span> <span class="n">data</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">data</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_response_history</span><span class="p">(</span><span class="n">disp_file</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">accel_file</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+   <span class="n">plt</span> <span class="o">=</span> <span class="n">try_import_matplotlib</span><span class="p">()</span>
+   <span class="n">time_d</span><span class="p">,</span> <span class="n">disp</span> <span class="o">=</span> <span class="n">load_response_history</span><span class="p">(</span><span class="n">disp_file</span><span class="p">)</span>
+   <span class="n">time_a</span><span class="p">,</span> <span class="n">accel</span> <span class="o">=</span> <span class="n">load_response_history</span><span class="p">(</span><span class="n">accel_file</span><span class="p">)</span>
+
+   <span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+   <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">time_d</span><span class="p">,</span> <span class="n">disp</span><span class="p">,</span> <span class="s1">'b-'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Displacement'</span><span class="p">)</span>
+   <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Displacement'</span><span class="p">)</span>
+   <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+   <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+   <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">time_a</span><span class="p">,</span> <span class="n">accel</span><span class="p">,</span> <span class="s1">'r-'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Acceleration'</span><span class="p">)</span>
+   <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Acceleration'</span><span class="p">)</span>
+   <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Time [s]'</span><span class="p">)</span>
+   <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+   <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+   <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s1">'SDOF Response Histories'</span><span class="p">)</span>
+   <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="n">rect</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">])</span>
+
+   <span class="k">if</span> <span class="n">save</span><span class="p">:</span>
+      <span class="n">image_path</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="s1">'response_history.png'</span>
+      <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">image_path</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+      <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Saved plot: </span><span class="si">{</span><span class="n">image_path</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+   <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+      <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+   <span class="k">else</span><span class="p">:</span>
+      <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sample_sine_acceleration</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+   <span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">duration</span> <span class="o">+</span> <span class="n">dt</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>
+   <span class="k">return</span> <span class="n">amplitude</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">frequency</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+   <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+      <span class="n">description</span><span class="o">=</span><span class="s1">'Run a nonlinear OpenSeesPy SDOF model with time series input.'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--mass'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+                        <span class="n">default</span><span class="o">=</span><span class="mf">1000.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Lumped mass (kg)'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--stiffness'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+                        <span class="n">default</span><span class="o">=</span><span class="mf">1.0e6</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Initial spring stiffness (N/m)'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--yield-force'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+                        <span class="n">default</span><span class="o">=</span><span class="mf">1000.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Spring yield force (N)'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--post-yield-ratio'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+                        <span class="n">default</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Post-yield stiffness ratio'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--damping-ratio'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+                        <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Rayleigh damping ratio'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--dt'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s1">'Time step for analysis (s)'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--duration'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s1">'Analysis duration when using synthetic input (s)'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--input-file'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s1">'Optional acceleration time history file (one column)'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--output-dir'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span>
+      <span class="s1">'opensees_models/results'</span><span class="p">),</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Directory for output recorders'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--acc-amplitude'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s1">'Synthetic acceleration amplitude (units of g)'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--acc-frequency'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s1">'Synthetic acceleration frequency (Hz)'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--plot'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'store_true'</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s1">'Show response plots after analysis'</span><span class="p">)</span>
+   <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--save-plot'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'store_true'</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s1">'Save response plot to the output directory'</span><span class="p">)</span>
+   <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+
+   <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">input_file</span><span class="p">:</span>
+      <span class="n">accel</span> <span class="o">=</span> <span class="n">load_acceleration_series</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input_file</span><span class="p">)</span>
+      <span class="n">dt</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">dt</span>
+   <span class="k">else</span><span class="p">:</span>
+      <span class="n">accel</span> <span class="o">=</span> <span class="n">sample_sine_acceleration</span><span class="p">(</span>
+            <span class="n">args</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">acc_amplitude</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">acc_frequency</span><span class="p">)</span>
+      <span class="n">dt</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">dt</span>
+
+   <span class="n">build_sdof_model</span><span class="p">(</span>
+      <span class="n">mass</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">mass</span><span class="p">,</span>
+      <span class="n">stiffness</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">stiffness</span><span class="p">,</span>
+      <span class="n">fy</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">yield_force</span><span class="p">,</span>
+      <span class="n">b</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">post_yield_ratio</span><span class="p">,</span>
+      <span class="n">damping_ratio</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">damping_ratio</span><span class="p">,</span>
+   <span class="p">)</span>
+
+   <span class="n">create_ground_motion_time_series</span><span class="p">(</span><span class="n">accel</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>
+   <span class="n">apply_uniform_excitation</span><span class="p">(</span><span class="n">ts_tag</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+   <span class="n">configure_analysis</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>
+   <span class="n">disp_file</span><span class="p">,</span> <span class="n">accel_file</span> <span class="o">=</span> <span class="n">write_recorders</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">output_dir</span><span class="p">)</span>
+
+   <span class="n">n_steps</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">accel</span><span class="p">)</span>
+   <span class="n">run_analysis</span><span class="p">(</span><span class="n">n_steps</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>
+
+   <span class="nb">print</span><span class="p">(</span><span class="s1">'Analysis complete.'</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Displacement output: </span><span class="si">{</span><span class="n">disp_file</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Acceleration output: </span><span class="si">{</span><span class="n">accel_file</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+   <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">plot</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">save_plot</span><span class="p">:</span>
+      <span class="n">plot_response_history</span><span class="p">(</span><span class="n">disp_file</span><span class="p">,</span> <span class="n">accel_file</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">output_dir</span><span class="p">,</span>
+                              <span class="n">show</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">plot</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">save_plot</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+   <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</aside>
+<hr></section>
+<section id="d-3-6-example-python-function">
+<h2><strong>D.3-6</strong> Example - Python Function<a class="headerlink" href="#d-3-6-example-python-function" title="Link to this heading">#</a></h2>
+<hr><aside class="topic">
+<p class="topic-title">Copilot Prompt -  “write a Python function that checks a
+        wood column using the NDS”</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>======================================================================
+NDS Wood Column Design Results
+======================================================================
+
+Example: 4x4 DF-L Grade #1, pinned-pinned, 6 ft span
+----------------------------------------------------------------------
+Applied axial stress: 244.9 psi
+Adjusted compression strength: 493.7 psi
+Applied bending stress (y): 906.8 psi
+DC ratio: 0.310
+Governing axis: x
+Design: ✓ PASS
+
+Intermediate values:
+Load duration factor (CD): 1.00
+Moisture factor (CM): 1.00
+Size factor (CF): 1.10
+Stability factor (Cp): 0.3325
+Slenderness ratio (critical): 71.3
+Critical slenderness Cc: 117.9
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""</span>
+<span class="sd">NDS Wood Column Design Checker</span>
+
+<span class="sd">Implements National Design Specification (NDS) for Wood Construction</span>
+<span class="sd">column checking. Handles solid sawn lumber and engineered lumber columns</span>
+<span class="sd">with various loading conditions.</span>
+
+<span class="sd">Reference: NDS 2024 Edition</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">List</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span><span class="p">,</span> <span class="n">pi</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LoadDuration</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">   </span><span class="sd">"""Load duration categories per NDS."""</span>
+   <span class="n">PERMANENT</span> <span class="o">=</span> <span class="mf">0.9</span>
+   <span class="n">TEN_YEAR</span> <span class="o">=</span> <span class="mf">1.0</span>
+   <span class="n">TWO_MONTH</span> <span class="o">=</span> <span class="mf">1.15</span>
+   <span class="n">SEVEN_DAY</span> <span class="o">=</span> <span class="mf">1.25</span>
+   <span class="n">IMPACT</span> <span class="o">=</span> <span class="mf">1.6</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Moisture</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">   </span><span class="sd">"""Moisture service conditions."""</span>
+   <span class="n">DRY</span> <span class="o">=</span> <span class="mf">1.0</span>           <span class="c1"># &lt;12% EMC (interior)</span>
+   <span class="n">WET</span> <span class="o">=</span> <span class="mf">0.8</span>           <span class="c1"># ≥12% EMC (exterior/wet)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LumberGrade</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">   </span><span class="sd">"""Common lumber grades and their properties (reference values for 2x4</span>
+<span class="sd">   Douglas Fir-Larch)."""</span>
+   <span class="n">GRADE_1</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Fc_prime"</span><span class="p">:</span> <span class="mi">1350</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">1900000</span><span class="p">,</span> <span class="s2">"CD_factor"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+   <span class="n">GRADE_2</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Fc_prime"</span><span class="p">:</span> <span class="mi">1100</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">1700000</span><span class="p">,</span> <span class="s2">"CD_factor"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+   <span class="n">GRADE_3</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Fc_prime"</span><span class="p">:</span> <span class="mi">600</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">1500000</span><span class="p">,</span> <span class="s2">"CD_factor"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+   <span class="n">SEL_STRUCT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Fc_prime"</span><span class="p">:</span> <span class="mi">1500</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">2000000</span><span class="p">,</span> <span class="s2">"CD_factor"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LumberSection</span><span class="p">:</span>
+<span class="w">   </span><span class="sd">"""Properties of a wood column section."""</span>
+   <span class="n">b</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># Width (inches or mm)</span>
+   <span class="n">d</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># Depth (inches or mm)</span>
+   <span class="n">Fc_prime</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># Reference compression parallel to grain (psi or MPa)</span>
+   <span class="n">E</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># Modulus of elasticity (psi or MPa)</span>
+
+   <span class="nd">@property</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""Cross-sectional area."""</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span>
+
+   <span class="nd">@property</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">Ix</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""Second moment of inertia about x-axis (strong axis)."""</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="o">**</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">12</span>
+
+   <span class="nd">@property</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">Iy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""Second moment of inertia about y-axis (weak axis)."""</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="o">**</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">12</span>
+
+   <span class="nd">@property</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">rx</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""Radius of gyration about x-axis."""</span>
+      <span class="k">return</span> <span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Ix</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span><span class="p">)</span>
+
+   <span class="nd">@property</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">ry</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""Radius of gyration about y-axis."""</span>
+      <span class="k">return</span> <span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Iy</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">area</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">WoodColumnChecker</span><span class="p">:</span>
+<span class="w">   </span><span class="sd">"""</span>
+<span class="sd">   NDS-based column checker for solid sawn lumber.</span>
+<span class="sd">   """</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">section</span><span class="p">:</span> <span class="n">LumberSection</span><span class="p">):</span>
+<span class="w">      </span><span class="sd">"""</span>
+<span class="sd">      Initialize column checker.</span>
+
+<span class="sd">      Args:</span>
+<span class="sd">            section: LumberSection object with geometric and material properties</span>
+<span class="sd">      """</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">section</span> <span class="o">=</span> <span class="n">section</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">check_column</span><span class="p">(</span>
+      <span class="bp">self</span><span class="p">,</span>
+      <span class="n">length</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+      <span class="n">axial_load</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+      <span class="n">load_duration</span><span class="p">:</span> <span class="n">LoadDuration</span> <span class="o">=</span> <span class="n">LoadDuration</span><span class="o">.</span><span class="n">TEN_YEAR</span><span class="p">,</span>
+      <span class="n">moisture</span><span class="p">:</span> <span class="n">Moisture</span> <span class="o">=</span> <span class="n">Moisture</span><span class="o">.</span><span class="n">DRY</span><span class="p">,</span>
+      <span class="n">Ke_x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+      <span class="n">Ke_y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+      <span class="n">lateral_load_x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+      <span class="n">lateral_load_y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+   <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""</span>
+<span class="sd">      Check NDS column adequacy.</span>
+
+<span class="sd">      Args:</span>
+<span class="sd">            length: Column length (same units as section dimensions)</span>
+<span class="sd">            axial_load: Axial compression force (lbs or N)</span>
+<span class="sd">            load_duration: Load duration factor</span>
+<span class="sd">            moisture: Moisture service condition</span>
+<span class="sd">            Ke_x: Effective length factor about x-axis (default 1.0)</span>
+<span class="sd">            Ke_y: Effective length factor about y-axis (default 1.0)</span>
+<span class="sd">            lateral_load_x: Lateral load perpendicular to x-axis (optional)</span>
+<span class="sd">            lateral_load_y: Lateral load perpendicular to y-axis (optional)</span>
+
+<span class="sd">      Returns:</span>
+<span class="sd">            Dictionary with:</span>
+<span class="sd">               - stress: Applied compression stress</span>
+<span class="sd">               - Fc_star: Adjusted compression strength</span>
+<span class="sd">               - utilization: Stress ratio</span>
+<span class="sd">               - governing_axis: 'x' or 'y' (which controls)</span>
+<span class="sd">               - details: Dictionary with all intermediate calculations</span>
+<span class="sd">               - passes: Boolean, True if design is adequate</span>
+<span class="sd">      """</span>
+
+      <span class="c1"># Calculate adjustment factors</span>
+      <span class="n">CD</span> <span class="o">=</span> <span class="n">load_duration</span><span class="o">.</span><span class="n">value</span>  <span class="c1"># Load duration factor</span>
+      <span class="n">CM</span> <span class="o">=</span> <span class="n">moisture</span><span class="o">.</span><span class="n">value</span>       <span class="c1"># Moisture factor</span>
+
+      <span class="c1"># Size adjustment factors (approximate for 2" nominal)</span>
+      <span class="n">CF</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size_adjustment_factor</span><span class="p">()</span>
+
+      <span class="c1"># Lateral stability (compression perpendicular to grain)</span>
+      <span class="n">Cc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute_critical_slenderness_ratio</span><span class="p">()</span>
+
+      <span class="c1"># Calculate slenderness ratios</span>
+      <span class="n">Le_x</span> <span class="o">=</span> <span class="n">Ke_x</span> <span class="o">*</span> <span class="n">length</span>
+      <span class="n">Le_y</span> <span class="o">=</span> <span class="n">Ke_y</span> <span class="o">*</span> <span class="n">length</span>
+
+      <span class="n">lambda_x</span> <span class="o">=</span> <span class="n">Le_x</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">rx</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">rx</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span>
+      <span class="n">lambda_y</span> <span class="o">=</span> <span class="n">Le_y</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">ry</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">ry</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span>
+
+      <span class="c1"># Determine governing slenderness ratio</span>
+      <span class="n">lambda_crit</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">lambda_x</span><span class="p">,</span> <span class="n">lambda_y</span><span class="p">)</span>
+      <span class="n">governing_axis</span> <span class="o">=</span> <span class="s1">'x'</span> <span class="k">if</span> <span class="n">lambda_x</span> <span class="o">&gt;=</span> <span class="n">lambda_y</span> <span class="k">else</span> <span class="s1">'y'</span>
+
+      <span class="c1"># Stability factor (Cp) - accounts for column buckling</span>
+      <span class="n">Cp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stability_factor</span><span class="p">(</span><span class="n">lambda_crit</span><span class="p">,</span> <span class="n">Cc</span><span class="p">)</span>
+
+      <span class="c1"># Adjusted compression strength parallel to grain</span>
+      <span class="n">Fc_star</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">Fc_prime</span> <span class="o">*</span> <span class="n">CD</span> <span class="o">*</span> <span class="n">CM</span> <span class="o">*</span> <span class="n">CF</span> <span class="o">*</span> <span class="n">Cp</span>
+
+      <span class="c1"># Applied stress</span>
+      <span class="n">fc</span> <span class="o">=</span> <span class="n">axial_load</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">area</span>
+
+      <span class="c1"># Primary bending moment stresses (if lateral loads present)</span>
+      <span class="n">fb_x</span> <span class="o">=</span> <span class="mi">0</span>
+      <span class="n">fb_y</span> <span class="o">=</span> <span class="mi">0</span>
+
+      <span class="k">if</span> <span class="n">lateral_load_x</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">M_x</span> <span class="o">=</span> <span class="n">lateral_load_x</span> <span class="o">*</span> <span class="n">length</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">8</span>
+            <span class="n">fb_x</span> <span class="o">=</span> <span class="n">M_x</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">Ix</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">d</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
+
+      <span class="k">if</span> <span class="n">lateral_load_y</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">M_y</span> <span class="o">=</span> <span class="n">lateral_load_y</span> <span class="o">*</span> <span class="n">length</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">8</span>
+            <span class="n">fb_y</span> <span class="o">=</span> <span class="n">M_y</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">Iy</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">b</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
+
+      <span class="c1"># Bending strength adjustment</span>
+      <span class="n">Fb_star_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bending_strength</span><span class="p">(</span><span class="n">lateral_load_x</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="n">CD</span> <span class="o">*</span> <span class="n">CM</span>
+      <span class="n">Fb_star_y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bending_strength</span><span class="p">(</span><span class="n">lateral_load_y</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="n">CD</span> <span class="o">*</span> <span class="n">CM</span>
+
+      <span class="c1"># Interaction formula (NDS Section 3.9)</span>
+      <span class="c1"># For combined bending and axial stress</span>
+      <span class="k">if</span> <span class="n">fb_x</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">fb_y</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># Euler buckling stress</span>
+            <span class="n">Fe</span> <span class="o">=</span> <span class="n">pi</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">E</span> <span class="o">*</span> <span class="n">CM</span> <span class="o">/</span> <span class="p">(</span><span class="n">lambda_crit</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+            <span class="c1"># Interaction check</span>
+            <span class="n">utilization</span> <span class="o">=</span> <span class="p">(</span><span class="n">fc</span> <span class="o">/</span> <span class="n">Fc_star</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+            <span class="k">if</span> <span class="n">Fb_star_x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+               <span class="n">utilization</span> <span class="o">+=</span> <span class="p">(</span><span class="n">fb_x</span> <span class="o">/</span> <span class="n">Fb_star_x</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">fc</span> <span class="o">/</span> <span class="p">(</span><span class="n">Fe</span> <span class="o">-</span> <span class="n">fc</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">Fb_star_y</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+               <span class="n">utilization</span> <span class="o">+=</span> <span class="p">(</span><span class="n">fb_y</span> <span class="o">/</span> <span class="n">Fb_star_y</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">fc</span> <span class="o">/</span> <span class="p">(</span><span class="n">Fe</span> <span class="o">-</span> <span class="n">fc</span><span class="p">))</span>
+      <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Pure compression</span>
+            <span class="n">utilization</span> <span class="o">=</span> <span class="n">fc</span> <span class="o">/</span> <span class="n">Fc_star</span> <span class="k">if</span> <span class="n">Fc_star</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">)</span>
+
+      <span class="n">passes</span> <span class="o">=</span> <span class="n">utilization</span> <span class="o">&lt;=</span> <span class="mf">1.0</span>
+
+      <span class="n">details</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">'CD'</span><span class="p">:</span> <span class="n">CD</span><span class="p">,</span>
+            <span class="s1">'CM'</span><span class="p">:</span> <span class="n">CM</span><span class="p">,</span>
+            <span class="s1">'CF'</span><span class="p">:</span> <span class="n">CF</span><span class="p">,</span>
+            <span class="s1">'Cp'</span><span class="p">:</span> <span class="n">Cp</span><span class="p">,</span>
+            <span class="s1">'lambda_x'</span><span class="p">:</span> <span class="n">lambda_x</span><span class="p">,</span>
+            <span class="s1">'lambda_y'</span><span class="p">:</span> <span class="n">lambda_y</span><span class="p">,</span>
+            <span class="s1">'lambda_crit'</span><span class="p">:</span> <span class="n">lambda_crit</span><span class="p">,</span>
+            <span class="s1">'Cc'</span><span class="p">:</span> <span class="n">Cc</span><span class="p">,</span>
+            <span class="s1">'fc'</span><span class="p">:</span> <span class="n">fc</span><span class="p">,</span>
+            <span class="s1">'Fc_star'</span><span class="p">:</span> <span class="n">Fc_star</span><span class="p">,</span>
+            <span class="s1">'fb_x'</span><span class="p">:</span> <span class="n">fb_x</span><span class="p">,</span>
+            <span class="s1">'fb_y'</span><span class="p">:</span> <span class="n">fb_y</span><span class="p">,</span>
+            <span class="s1">'Fb_star_x'</span><span class="p">:</span> <span class="n">Fb_star_x</span><span class="p">,</span>
+            <span class="s1">'Fb_star_y'</span><span class="p">:</span> <span class="n">Fb_star_y</span><span class="p">,</span>
+            <span class="s1">'Fe'</span><span class="p">:</span> <span class="n">Fe</span> <span class="k">if</span> <span class="n">lateral_load_x</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">lateral_load_y</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+      <span class="p">}</span>
+
+      <span class="k">return</span> <span class="p">{</span>
+            <span class="s1">'stress'</span><span class="p">:</span> <span class="n">fc</span><span class="p">,</span>
+            <span class="s1">'Fc_star'</span><span class="p">:</span> <span class="n">Fc_star</span><span class="p">,</span>
+            <span class="s1">'utilization'</span><span class="p">:</span> <span class="n">utilization</span><span class="p">,</span>
+            <span class="s1">'governing_axis'</span><span class="p">:</span> <span class="n">governing_axis</span><span class="p">,</span>
+            <span class="s1">'details'</span><span class="p">:</span> <span class="n">details</span><span class="p">,</span>
+            <span class="s1">'passes'</span><span class="p">:</span> <span class="n">passes</span>
+      <span class="p">}</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_stability_factor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lambda_crit</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">Cc</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""</span>
+<span class="sd">      Calculate stability factor (Cp) per NDS Section 3.7.1.</span>
+
+<span class="sd">      Cp = (1 + (lambda/Cc)²) / (2c) - sqrt(((1 + (lambda/Cc)²) / (2c))² -</span>
+<span class="sd">      (lambda/Cc)² / c) where c = 0.8 for sawn lumber</span>
+<span class="sd">      """</span>
+      <span class="k">if</span> <span class="n">lambda_crit</span> <span class="o">&lt;=</span> <span class="n">Cc</span><span class="p">:</span>
+            <span class="c1"># Short column range</span>
+            <span class="n">c</span> <span class="o">=</span> <span class="mf">0.8</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">lambda_crit</span> <span class="o">/</span> <span class="n">Cc</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+            <span class="n">Cp</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="n">sqrt</span><span class="p">(((</span><span class="mi">1</span> <span class="o">+</span> <span class="n">x</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">c</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">x</span><span class="o">/</span><span class="n">c</span><span class="p">)</span>
+      <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Long column range (Johnson formula)</span>
+            <span class="n">Cp</span> <span class="o">=</span> <span class="mf">0.877</span> <span class="o">/</span> <span class="p">(</span><span class="n">lambda_crit</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+
+      <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">Cp</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_compute_critical_slenderness_ratio</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""</span>
+<span class="sd">      Calculate critical slenderness ratio per NDS.</span>
+<span class="sd">      Cc = π * sqrt(E / Fc_prime)</span>
+<span class="sd">      """</span>
+      <span class="k">return</span> <span class="n">pi</span> <span class="o">*</span> <span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">E</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">Fc_prime</span><span class="p">)</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_size_adjustment_factor</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""</span>
+<span class="sd">      Size adjustment factor CF per NDS.</span>
+<span class="sd">      Approximate: CF = 1.0 for typical 2" nominal lumber.</span>
+<span class="sd">      More precise values require reference to specific grade/size.</span>
+<span class="sd">      """</span>
+      <span class="c1"># Simplified: typical sizes</span>
+      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">b</span> <span class="o">&lt;=</span> <span class="mf">3.5</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">1.1</span>
+      <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">b</span> <span class="o">&lt;=</span> <span class="mf">5.5</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">1.05</span>
+      <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">1.0</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_bending_strength</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">with_load</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""Reference bending strength (approximate)."""</span>
+      <span class="k">if</span> <span class="ow">not</span> <span class="n">with_load</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+      <span class="c1"># Typical reference strength ~1000 psi for sawn lumber</span>
+      <span class="k">return</span> <span class="mi">1000</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">EngineerWoodColumn</span><span class="p">:</span>
+<span class="w">   </span><span class="sd">"""</span>
+<span class="sd">   Engineered wood products column checker (simplified).</span>
+<span class="sd">   Handles LVL, glulam, etc.</span>
+<span class="sd">   """</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">section</span><span class="p">:</span> <span class="n">LumberSection</span><span class="p">):</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">section</span> <span class="o">=</span> <span class="n">section</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">checker</span> <span class="o">=</span> <span class="n">WoodColumnChecker</span><span class="p">(</span><span class="n">section</span><span class="p">)</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">check_glulam_column</span><span class="p">(</span>
+      <span class="bp">self</span><span class="p">,</span>
+      <span class="n">length</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+      <span class="n">axial_load</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+      <span class="n">load_duration</span><span class="p">:</span> <span class="n">LoadDuration</span> <span class="o">=</span> <span class="n">LoadDuration</span><span class="o">.</span><span class="n">TEN_YEAR</span><span class="p">,</span>
+      <span class="n">moisture</span><span class="p">:</span> <span class="n">Moisture</span> <span class="o">=</span> <span class="n">Moisture</span><span class="o">.</span><span class="n">DRY</span><span class="p">,</span>
+      <span class="n">Ke</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+   <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""</span>
+<span class="sd">      Check glulam beam column per NDS (simplified).</span>
+<span class="sd">      Glulam has additional factors for temperature, load sharing, etc.</span>
+<span class="sd">      """</span>
+      <span class="n">results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">checker</span><span class="o">.</span><span class="n">check_column</span><span class="p">(</span>
+            <span class="n">length</span><span class="p">,</span> <span class="n">axial_load</span><span class="p">,</span> <span class="n">load_duration</span><span class="p">,</span> <span class="n">moisture</span><span class="p">,</span>
+            <span class="n">Ke_x</span><span class="o">=</span><span class="n">Ke</span><span class="p">,</span> <span class="n">Ke_y</span><span class="o">=</span><span class="n">Ke</span>
+      <span class="p">)</span>
+
+      <span class="c1"># Additional glulam factors (simplified)</span>
+      <span class="c1"># CT = 1.0 for normal temperature</span>
+      <span class="c1"># Cv = load sharing factor (typically 1.15 for multi-member)</span>
+
+      <span class="k">return</span> <span class="n">results</span>
+
+
+<span class="c1"># Example usage and test cases</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+
+   <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="s2">"NDS Wood Column Design Checker"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Example 1: 4x4 DF-L Grade #1, pinned-pinned, 6 ft span"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+
+   <span class="n">section_1</span> <span class="o">=</span> <span class="n">LumberSection</span><span class="p">(</span>
+      <span class="n">b</span><span class="o">=</span><span class="mf">3.5</span><span class="p">,</span>      <span class="c1"># actual 4" nominal width</span>
+      <span class="n">d</span><span class="o">=</span><span class="mf">3.5</span><span class="p">,</span>      <span class="c1"># actual 4" nominal depth</span>
+      <span class="n">Fc_prime</span><span class="o">=</span><span class="mi">1350</span><span class="p">,</span>  <span class="c1"># Grade #1 DF-L compression strength</span>
+      <span class="n">E</span><span class="o">=</span><span class="mi">1900000</span>   <span class="c1"># Modulus of elasticity</span>
+   <span class="p">)</span>
+
+   <span class="n">checker_1</span> <span class="o">=</span> <span class="n">WoodColumnChecker</span><span class="p">(</span><span class="n">section_1</span><span class="p">)</span>
+   <span class="n">results_1</span> <span class="o">=</span> <span class="n">checker_1</span><span class="o">.</span><span class="n">check_column</span><span class="p">(</span>
+      <span class="n">length</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span>  <span class="c1"># 6 feet = 72 inches</span>
+      <span class="n">axial_load</span><span class="o">=</span><span class="mi">3000</span><span class="p">,</span>  <span class="c1"># 3 kips</span>
+      <span class="n">load_duration</span><span class="o">=</span><span class="n">LoadDuration</span><span class="o">.</span><span class="n">TEN_YEAR</span><span class="p">,</span>
+      <span class="n">moisture</span><span class="o">=</span><span class="n">Moisture</span><span class="o">.</span><span class="n">DRY</span><span class="p">,</span>
+      <span class="n">Ke_x</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+      <span class="n">Ke_y</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+      <span class="n">lateral_load_y</span><span class="o">=</span><span class="mi">10</span>  <span class="c1"># 10 lbs/in lateral load</span>
+   <span class="p">)</span>
+
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Applied axial stress: </span><span class="si">{</span><span class="n">results_1</span><span class="p">[</span><span class="s1">'stress'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> psi"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Adjusted compression strength: </span><span class="si">{</span><span class="n">results_1</span><span class="p">[</span><span class="s1">'Fc_star'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> psi"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span>
+      <span class="sa">f</span><span class="s2">"Applied bending stress (y): </span><span class="si">{</span><span class="n">results_1</span><span class="p">[</span><span class="s1">'details'</span><span class="p">][</span><span class="s1">'fb_y'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> psi"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Utilization ratio: </span><span class="si">{</span><span class="n">results_1</span><span class="p">[</span><span class="s1">'utilization'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Governing axis: </span><span class="si">{</span><span class="n">results_1</span><span class="p">[</span><span class="s1">'governing_axis'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Design: </span><span class="si">{</span><span class="s1">'✓ PASS'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">results_1</span><span class="p">[</span><span class="s1">'passes'</span><span class="p">]</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'✗ FAIL'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+   <span class="n">details</span> <span class="o">=</span> <span class="n">results_1</span><span class="p">[</span><span class="s1">'details'</span><span class="p">]</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Intermediate values:"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Load duration factor (CD): </span><span class="si">{</span><span class="n">details</span><span class="p">[</span><span class="s1">'CD'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Moisture factor (CM): </span><span class="si">{</span><span class="n">details</span><span class="p">[</span><span class="s1">'CM'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Size factor (CF): </span><span class="si">{</span><span class="n">details</span><span class="p">[</span><span class="s1">'CF'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Stability factor (Cp): </span><span class="si">{</span><span class="n">details</span><span class="p">[</span><span class="s1">'Cp'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Slenderness ratio (critical): </span><span class="si">{</span><span class="n">details</span><span class="p">[</span><span class="s1">'lambda_crit'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Critical slenderness Cc: </span><span class="si">{</span><span class="n">details</span><span class="p">[</span><span class="s1">'Cc'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</aside>
+</section>
 </section>
 
 
@@ -567,12 +1351,12 @@ document.addEventListener("keydown", function(e) {if ((e.keyCode == 10 || e.keyC
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="rvD03-rivtai.html"
+       href="rvD03-depend.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><strong>D.3 | AI Workflow</strong></p>
+        <p class="prev-next-title"><strong>D.3 | Dependencies</strong></p>
       </div>
     </a>
     <a class="right-next"
@@ -609,6 +1393,12 @@ document.addEventListener("keydown", function(e) {if ((e.keyCode == 10 || e.keyC
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-4-4-public-github-files"><strong>D.4-4</strong> Public GitHub files</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-4-5-github-search"><strong>D.4-5</strong> GitHub Search</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-4-6-organization-search"><strong>D.4-6</strong> Organization Search</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-3-1-rivt-and-ai"><strong>D.3-1</strong> <em>rivt</em> and AI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-3-2-ai-use-cases"><strong>D.3-2</strong>  AI Use Cases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-3-3-example-data-table"><strong>D.3-3</strong> Example - Data Table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-3-4-example-sap2000-model"><strong>D.3-4</strong> Example - SAP2000 Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-3-5-example-opensees-model"><strong>D.3-5</strong> Example - OpenSees Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-3-6-example-python-function"><strong>D.3-6</strong> Example - Python Function</a></li>
 </ul>
   </nav></div>
 

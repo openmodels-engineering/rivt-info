@@ -26,21 +26,6 @@ scoped to the API methods. They are summarized in the following sections.
     
         _[LETTER]
     
-    
-:ref:`Block Tags <block summary>`
-
-A :term:`block tag` formats a block of text that begins with
-the tag name and terminates with an end tag.
-
-.. code-block:: text  
-
-    _[[TAGNAME]] parameters
-    
-    block text
-    
-    _[[END]]
-
-:ref:`Assignment Tags <assign-summary>`
 
 Assignments are limited to the **Values API** and include: 
 
@@ -81,27 +66,13 @@ folder. The *rivt report* folder structure is described :ref:`here <rivt-folders
 
 The *Run API* processes text and scripts. 
 
-=============================================================== ============================
-      Tags - Commands                                               Description 
-=============================================================== ============================
-**_[[SCRIPT]]** type                                             :ref:`Script block`
-**_[[END]]**                                                     :ref:`End block`
-**| SCRIPT |** file name | type, arg name, output file           :ref:`Script file`
-=============================================================== ============================
-
 =========================== ====================================================
        Script type                            Description 
 =========================== ====================================================
-   PYTHON                        evaluate Python code
-   LATEX                         evaluate LaTeX (requires LaTeX installation)
-   SPHINX                        insert Sphinx reStructuredText 
-   RST                           insert reStructuredText
-   HTML                          insert HTML markup 
-   text                          insert literal text
-   boldn                         insert bold text indented n
-   italicn                       insert italic text indented n
-   python                        insert formatted Python code
-   ruby                          insert formatted Ruby code
+   python                        evaluate Python code
+   latex                         evaluate LaTeX (requires LaTeX installation)
+   mermaid                       evaluate mermaid script
+   dot                           evaluate dot script
 =========================== ====================================================
 
 .. raw:: html
@@ -138,9 +109,6 @@ text **_[V] var_name |** text                                           :ref:`Su
 **title _[T]**                                                          :ref:`Number table`
 **ASCII math _[M]** description                                         :ref:`ASCII math` 
 **LaTeX math _[L]** description                                         :ref:`LaTeX math` 
-**_[[TABLE]]** label                                                    :ref:`Table block`
-**_[[ENDNOTES]]**                                                       :ref:`Endnotes block`
-**_[[END]]**                                                            :ref:`End Block`
 | **TABLE** | file | title,width,rows,align,head,                       :ref:`Table file`     
 | **IMAGE** | file |  scale, caption, figure                            :ref:`Image file`
 | **IMAGE2** | file1, file2 | c1, c2, s1, s2, f1, f2                    :ref:`Adjacent images`
@@ -170,16 +138,16 @@ text **_[V] var_name |** text                                            :ref:`S
 **ASCII math _[M]** description                                          :ref:`ASCII math` 
 **LaTeX math _[L]** description                                          :ref:`LaTeX math` 
 Title **_[T]**                                                           :ref:`Number table`
-**_[[ENDNOTES]]**                                                        :ref:`Endnotes block`
-**_[[END]]**                                                             :ref:`End Block`
 | **TABLE** | file | title,width,rows,align,head, *num;non*              :ref:`Table file`     
 | **IMAGE** | file |  scale, caption, *num;non*                          :ref:`Image file`
 | **IMAGE2** | file1, file2 | c1, c2, s1, s2, *num;non*, *num;non*       :ref:`Adjacent images`
 | **VALTABLE** | file | title, width, rows, *num;non*                    :ref:`Valtable file`   
-a **==:** 1*IN  | unit1, unit2, decimal| label, *num;non*                :ref:`Define value`
-c **<=:** expression | unit1, unit2, decimal, num | label, *num;non*     :ref:`Assign value`
-c **:=:** function | unit1, unit2, decimal | label; *docstr*, *num;non*  :ref:`Function value`
-a **>** c  | decimal | text1,text2,align, num                            :ref:`Compare value`
+ a **[=]** 10 * 12.2                                                     :ref:`Define value`
+ a **[IS]** 1*IN  | unit1, unit2, decimal | label                        :ref:`Define rval`
+ c **[CALC]** expression | unit1, unit2, decimal | label                 :ref:`Calc rval`
+ c **[EVAL]** func(x,y) | unit1, unit2, decimal | label                  :ref:`Evaluate rval`
+ a **[<]** c | unit, decimal, text1, text2 | label                       :ref:`Compare rval`
+ a **[rv2v]** b                                                          :ref:`Convert rval`
 ======================================================================= ===========================
 
 
@@ -199,8 +167,6 @@ and copies results to rivt folders.
 =================================================================== =====================
   Tags - Commands                                                       Description
 =================================================================== =====================
-**_[[SHELL]]** process parameters                                    :ref:`Shell script`
-**_[[END]]**                                                         :ref:`End block`
 **| SHELL |** relative path | os, wait                               :ref:`Shell File`
 **| COPY |** absolute src path | rel dest path                       :ref:`Copy File`
 =================================================================== =====================
@@ -225,8 +191,6 @@ are assembled from docs using the **reportscript.py** file.
 ========================================================= ==================== 
    Tags - Commands                                            Description
 ========================================================= ==================== 
- **_[[METADATA]]** label                                    :ref:`Meta block` 
- **_[[END]]**                                               :ref:`End block`
 **| PDFATTACH |** relative path | *front;back*, cover       :ref:`Attach PDF`   
 **| PUBLISH |** doc title | type                            :ref:`Publish Doc`
 ========================================================= ==================== 

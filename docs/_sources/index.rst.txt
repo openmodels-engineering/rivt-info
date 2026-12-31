@@ -74,11 +74,12 @@ Home
 ---------------------------------
 
 
-**rivt** is a portable, standalone desktop distribution for writing and
+**rivt** is a portable desktop distribution for writing and
 sharing engineering documents and their sources. It processes text, images,
 tables, equations, functions, scripts and forms into formatted documents,
 similar to `Matlab`_ , `MathCad`_ and `Enercalc`_. It is distributed as an open
-source, cross-platform, portable and self-extractiing zip file. 
+source, cross-platfor, self-extractiing zip file as part of the 
+`<openModels.engineering>`_ project.
 
 **rivt** processes Python **rivt files** (.py) and outputs text, PDF or HTML
 documents (**docs**) organized into a **rivt report**.  The user manual you are
@@ -114,28 +115,27 @@ distribution.
 
 ------------------------------------
 
-**rivt** integrates three open source components - **rivtlib, Python** and
-**VSCodium** - into a capable runtime and flexible interface. Key libraries and
-extensions used in the distribution include Numpy, Matplotlib, Ipython,
-tabulate, docutils, rst2pdf, Sphinx-PyData, ToDo-Highlight and Open-file.  A
-complete list of libraries and extensions is here.
+**rivt** integrates three components - **rivtlib, Python** and **VSCodium** -
+into an open and extensible engineering document stack. Examples of key Python
+rivt libraries include Numpy, Matplotlib, Ipython, tabulate, docutils, rst2pdf
+and Sphinx-PyData. Examples of important VSCodium extensions include
+ToDo-Highlight, Open-file, Code-Spell-Check and Rewrap-Revived. A complete
+list of libraries and extensions is here.
 
 .. table:: 
    :class: v-align-middle
 
-   +----------------------------------------+---------------------------------------------------------+
-   |    distribution                        |               description                               |
-   +----------------------------------------+---------------------------------------------------------+
-   | |rivtdev_logo| |spaces| `rivtlib`_     |    rivtlib PyPi package, similar to `Matlab runtime`_   |
-   +----------------------------------------+---------------------------------------------------------+
-   | |rivtdev_logo| |spaces| `rivtlibsrc`_  |    rivtlib source code                                  |
-   +----------------------------------------+---------------------------------------------------------+
-   | |rivttool_logo| |spaces| `rivttools`_  |    rivt tools                                           |
-   +----------------------------------------+---------------------------------------------------------+
-   | |conda_logo| |spaces| `Miniconda`_     |    Python distribution with engineering libraries       |
-   +----------------------------------------+---------------------------------------------------------+
-   | |codium_logo| |spaces| `VSCodium`_     |    IDE with rivt profile and extensions                 |
-   +----------------------------------------+---------------------------------------------------------+
+   +----------------------------------------+-------------------------------------------------------------+
+   |    distribution                        |               description                                   |
+   +----------------------------------------+-------------------------------------------------------------+
+   | |rivtdev_logo| |spaces| `rivtlib`_     |    PyPi package and  `source code <rivtlibsrc>`_            |
+   +----------------------------------------+-------------------------------------------------------------+
+   | |rivttool_logo| |spaces| `rivttools`_  |    rivt tools - standalone GUI tools that work with rivt    |
+   +----------------------------------------+-------------------------------------------------------------+
+   | |conda_logo| |spaces| `Miniconda`_     |    Python distribution and engineering libraries            |
+   +----------------------------------------+-------------------------------------------------------------+
+   | |codium_logo| |spaces| `VSCodium`_     |    VSCode based IDE with rivt profile and extensions        |
+   +----------------------------------------+-------------------------------------------------------------+
 
 See the :ref:`FAQ <Licenses>` for details on open source licenses.
 

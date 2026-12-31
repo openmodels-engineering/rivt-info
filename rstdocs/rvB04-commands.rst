@@ -20,15 +20,16 @@
 ========== =============================================================== =========================
 API Scope           Command                                                        Description
 ========== =============================================================== =========================
-rv.R        **| SCRIPT |** rel file path | type, arg name, output file       :ref:`Script file`
+rv.R        **| TEXT |** rel file path | type, arg name, output file         :ref:`Text file`
 rv.I, V     **| IMAGE |** file name | caption, scale, *num*, date            :ref:`Image file`
 rv.I, V     **| IMAGE2 |** file1, file2 | c1,c2,s1,s2, *num*, date           :ref:`Adjacent images`
 rv.I, V     **| TABLE |** file name | title,width, header, *num*             :ref:`Table file`    
 rv.V        **| VALTABLE |** file name | title, width, *num*                 :ref:`Valtable file`
 rv.V        **| FUNCTION |** function name | args, var, type, label          :ref:`Function value`  
-rv.T        **| COPY |** abs src path | rel dest path | file pattern         :ref:`Copy file`
 rv.T        **| SHELL |** rel file path | os, *wait*                         :ref:`Shell file`
-rv.D        **| PUBLISH |** doc title | *txt;pdf;html*                       :ref:`Publish doc` 
+rv.T        **| COPY |** abs src path | rel dest path | file pattern         :ref:`Copy file`
+rv.D        **| PUBLISH |** doc title | *txt;pdf;html*                       :ref:`Publish doc`
+rv.D        **| ENDNOTES |** file name | *pdfpage*                           :ref:`End notes`
 rv.D        **| ATTACHPDF |** file name | *front;back* , title               :ref:`Attach PDF`   
 ========== =============================================================== =========================
 
@@ -59,39 +60,40 @@ See :ref:`here <report-folders>` for the folder layout.
 
     <hr>
 
-.. _Script file:
+.. _Text file:
 
-**B.6-2** Script
+**B.6-2** TEXT
 -------------------------------------------------------------------------------- 
 
-.. raw:: html
 
-    <hr>
-
-
-The SCRIPT block executes code and returns a file object (text, list, image
-etc.) that is written to *rvreport-.../scripts*. The language parameter specifies
-the processing and requires a compatible compiler installation.
-
+The TEXT command executes markdown or inserts code text .
 Language types include:
 
-    #. **python**
-    #. **ruby**
-    #. **latex** 
+    #. **SPHINX** - evaluate Sphinx reStructuredText 
+    #. **RST** - evaluate reStructuredText
+    #. **HTML** - evaluate HTML markup 
+    #. **latex** - insert formattedLaTeX
+    #. **sphinx** - insert Sphinx reStructuredText 
+    #. **rst** - insert reStructuredText
+    #. **html** - insert HTML markup 
+    #. **text** - insert literal text
+    #. **boldn** - insert bold text indented n
+    #. **italicn** - insert italic text indented n
+    #. **python** - insert formatted Python code
+    #. **ruby** - insert formatted Ruby code
 
 
 
-.. topic:: | SCRIPT |
-
-    .. code-block:: text
+.. code-block:: text
 
         Syntax:
-            | TEXT | relative path | type
+
+    
         Example:
-            | TEXT | rvsrc/quote.txt | literal
+
 
 =========== =====================================
-API Scope     rv.R
+API Scope     rv.I
 File Types    see above 
 Doc Types     text, PDF, HTML
 =========== =====================================
@@ -302,6 +304,44 @@ Doc Types     text, PDF, HTML
 **B.6-9** Shell file
 -------------------------------------------
 
+**B.4-4** Shell script
+-------------------------------------------------------------------------------- 
+
+.. raw:: html
+
+    <hr>
+    
+Runs shell scripts that run external programs. The shell parameters include
+specifying the operating system, process control and terminal window control.
+The os parameter specifies the terminal type. The wait parameter specifies
+whether rivt file processing waits for the script to complete before
+continuing. The open parameter specifies whether to keep the shell window open
+after execution.
+
+.. topic:: _[[SHELL]] 
+
+    .. code-block:: text
+        
+        Syntax:
+            _[[SHELL]] win;mac;linux,wait; nowait,open; close
+            shell command
+            ...
+            _[[END]]
+    
+        
+        Example:
+            _[[SHELL]] win,nowait,open
+            dir
+            path
+            _[[END]]
+
+=========== ==========================
+API Scope     Run
+Doc Types     text, PDF, HTML
+=========== ==========================
+
+
+
 The SHELL command runs shell scripts including .cmd, .bat and .sh files. The
 *os* parameter specifies the operating system: *win*, *mac* or *linux*. The
 *wait; nowait* specifies whether rivt file processing waits for the script to
@@ -375,6 +415,32 @@ HTML *docs* the file is inserted as a donwload link.
         Example:
             | ATTACHPDF | relative path | front;back, title
 
+
+=========== ==========================
+API Scope     rv.D
+File Types    tex, html, text, pdf
+Doc Types     text, PDF, HTML
+=========== ==========================
+
+.. raw:: html
+
+    <hr>
+
+.. _End notes:
+
+
+**B.6-12** End Notes
+-------------------------------------------
+
+.. topic:: | ENDNOTES |
+
+    .. code-block:: text
+
+        Syntax:``
+            | ENDNOTES | relative path | pdfpage
+  
+        Example:
+            | ENDNOTES | relative path | pdfpage
 
 =========== ==========================
 API Scope     rv.D

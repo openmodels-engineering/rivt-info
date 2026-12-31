@@ -19,12 +19,12 @@
 ================= =============== =============================
 API Function         Name             Purpose
 ================= =============== =============================
-**rv.R** (rS)         Run          Run scripts and markup
-**rv.I** (rS)         Insert       Insert static sources 
-**rv.V** (rS)         Values       Calculate values
-**rv.T** (rS)         Tools        Shell scripts and programs
-**rv.D** (rS)         Doc          Publish docs 
-**rv.S; X** (rS)     Skip; Exit    Skip section or exit 
+**rv.R** (rvS)         Run          Run scripts and markup
+**rv.I** (rvS)         Insert       Insert static sources 
+**rv.V** (rvS)         Values       Calculate vals and values
+**rv.T** (rvS)         Tasks        Shell commands and files
+**rv.D** (rvS)         Doc          Publish docs 
+**rv.S; X** (rvS)    Skip; Exit     Skip section or exit 
 ================= =============== =============================
 
 where **rS** is a *rivt string*. The first line of a *rivt string* (rS)
@@ -36,45 +36,43 @@ is the :term:`header substring`.
 
     rv._("""Section Label 
 
-        Default header.
-        Content text and rivt markup, indented four spaces.
+        Default header follwed by content text and rivt markup, 
+        indented four spaces.
         
         """)
 
-    rv._("""Section Label | hmpn 
+    rv._("""Section Label | mkpub,mkcon,mkpage | optional parameters
 
-        Header with modifications for Insert and Values sections.
-        Content text and rivt markup, indented four spaces. 
+        Header settings that modify section behavior.
         
         """)
 
 
-The first parameter list in the *header substring* specifies handling of the
-*content substring*. Section parameters may be specified in any order or
-ommitted if defaults are acceptable.
+The parameters following the section label in the *header substring* change the
+section behavior. 
 
 .. code-block:: text
 
-    h | hide - processes the section but suppresses the *doc* output.
-    m | merge - merges the section with the previous section.
-    p | public - toggles the default public/private status of the section 
-    n | new page - starts a new pdf page
-
+    mkpublic  | write section to the public report
+    pdfpage   | start new page
+    secmerge  | merge section with previous section
+    
     The defaults when no parameters are specified are:
 
-    section content is published
-    section not merged
     section is private
-    pages are continuous 
+    new section is started 
+    new section continuous on same page
+
+Note: that new page section breaks can be specified for the entire *doc* in the 
+docsettings.ini file. 
 
 
 .. raw:: html
 
     <hr>
 
-.. _Line-Tags:
 
-**E.1-2** Line Tags
+**E.1-2** Tags
 --------------------------------------------------------------------------------
 
  
@@ -87,74 +85,23 @@ ommitted if defaults are acceptable.
 ========== ==================================================== =============================
 API Scope             Line Tag                                      Description 
 ========== ==================================================== =============================
-rv.I                   text \*word word\* text                      italicize words  
-rv.I                   text \*\*word word\*\* text                  bold words   
-rv.I                   text **_[D] label, filename |** text       :ref:`Download link`
-rv.I                   text **_[G] glossary term |** text         :ref:`Term link`
-rv.I                   text **_[S] label, section |** text        :ref:`Section link`
-rv.I                   text **_[U] label, url |** text            :ref:`URL link`
-rv.I,V                 text **_[#]** text                         :ref:`Endnote number`    
-rv.I,V                 text **_[R]**                              :ref:`Right justify` 
-rv.I,V                 text **_[B]**                              :ref:`Bold text` 
-rv.I,V                 text **_[C]**                              :ref:`Bold center text` 
+rv.I,T                 text \*word word\* text                      italicize words  
+rv.I,T                 text \*\*word word\*\* text                  bold words   
+rv.I,T                 text **_[D] label, filename |** text       :ref:`Download link`
+rv.I,T                 text **_[G] glossary term |** text         :ref:`Term link`
+rv.I,T                 text **_[S] label, section |** text        :ref:`Section link`
+rv.I,T                 text **_[U] label, url |** text            :ref:`URL link`
+rv.I,T                 text **_[R]**                              :ref:`Right justify` 
+rv.I,T                 text **_[B]**                              :ref:`Bold text` 
+rv.I,T                 text **_[C]**                              :ref:`Bold center text` 
 rv.I,V                **title _[T]**                              :ref:`Number table`
-rv.I,V      **ASCII ASCII math _[M]** description                 :ref:`ASCII math` 
+rv.I,V                 text **_[N]** text                         :ref:`Endnote number`    
+rv.I,V     **ASCII ASCII math _[M]** description                  :ref:`ASCII math` 
 rv.I,V           **LaTeX math _[L]** description                  :ref:`LaTeX math` 
 rv.I,V                 text **_[V] var_name |** text              :ref:`Substitute value`
 all                     **##** text                               nonprinting comment
 ========== ==================================================== =============================
 
-.. raw:: html
-
-    <hr>
-
-.. _Block Tags Summary:
-
-**E.1-3** Block Tags
---------------------------------------------------------------------------------
-
-.. raw:: html
-
-    <hr>
-
-**Format or run blocks of text or scripts**
-
-
-========== ========================================= ===============================
-API Scope         Block Tag                                Description 
-========== ========================================= ===============================
-rv.R        **_[[SHELL]]** os, *wait;nowait*          :ref:`Shell script`
-rv.I,V      **_[[TABLE]]** label                      :ref:`Table block`
-rv.D        **_[[METADATA]]** label                   :ref:`Meta block` 
-all         **_[[END]]**                              :ref:`End block`
-========== ========================================= ===============================
-
-
-
-.. raw:: html
-
-    <hr>
-
-.. _Assignment Summary:
-
-**E.1-4** Assignments
----------------------------------------------------------------------------
-
-.. raw:: html
-
-    <hr>
-
-
-**Assign values to expressions**
-
-========== =============================================================== ========================
-API Scope           Command                                                        Description
-========== =============================================================== ========================
-rv.V         a **==:** 1*IN  | unit1, unit2, decimal | label                 :ref:`Define value`
-rv.V         c **<=:** expression | unit1, unit2, decimal | label            :ref:`Assign value`
-rv.V         c **:=:** func(x,y) | unit1, unit2, decimal | label             :ref:`Assign function`
-rv.V         a **>** c | unit, decimal, text1, text2 | label                :ref:`Compare value`
-========== =============================================================== ========================
 
 .. raw:: html
 
@@ -162,7 +109,7 @@ rv.V         a **>** c | unit, decimal, text1, text2 | label                :ref
 
 .. _Commands-list:
 
-**E.1-5** Commands
+**E.1-2** Commands
 --------------------------------------------------------------------------------
 
 .. raw:: html
@@ -174,15 +121,16 @@ rv.V         a **>** c | unit, decimal, text1, text2 | label                :ref
 ========== =============================================================== ========================
 API Scope           Command                                                        Description
 ========== =============================================================== ========================
-rv.R        **| SCRIPT |** file name | args, output file                     :ref:`Script file`
-rv.I, V     **| IMAGE |** file name | caption, scale, num;non, time;not      :ref:`Image file`
+rv.I        **| TEXT |** file name | type                                    :ref:`Text file`
+rv.I, V     **| IMAGE |** file name | caption, scale, num;--, time;--        :ref:`Image file`
 rv.I, V     **| IMAGE2 |** file1, file2 | c1,c2,s1,s2,n1,n2                  :ref:`Adjacent images`
-rv.I, V     **| TABLE |** file name | title,width,head;nohead,num;non        :ref:`Table file`    
-rv.V        **| VALTABLE |** file name | title, width, num;non               :ref:`Valtable file`
+rv.I, V     **| TABLE |** file name | title, width, head;--, num;--          :ref:`Table file`    
+rv.V        **| VALTABLE |** file name | title, width, num;--                :ref:`Valtable file`
 rv.V        **| FUNCTION |** function name | args, var, type, label          :ref:`Function value`  
 rv.T        **| COPY |** abs src path | abs dest path | file pattern         :ref:`Copy file`
-rv.T        **| SHELL |** abs file path | os, wait                           :ref:`Shell file`
+rv.T        **| SHELL |** abs file path | mac;win;linux, wait;--             :ref:`Shell file`
 rv.D        **| PUBLISH |** doc title | type                                 :ref:`Publish doc` 
+rv.D        **| ENDNOTES |** doc title | type                                :ref:`End notes` 
 rv.D        **| ATTACHPDF |** file name | front;back, title                  :ref:`Attach PDF`   
 ========== =============================================================== ========================
 
@@ -191,24 +139,50 @@ rv.D        **| ATTACHPDF |** file name | front;back, title                  :re
 ================ ===================================== ======
    Command           Default Path [1]                   R/W
 ================ ===================================== ======
-\| SCRIPT |         **rvreport-.../scripts** [2]        R/W
-\| ARGS |           **rvreport-.../data**                R
-\| TEXT |           **rvreport-.../data**                R 
-\| IMAGE |          **rvreport-.../image**               R
-\| IMAGE2 |         **rvreport-.../image**               R
-\| TABLE |          **rvreport-.../data**                R
-\| VALTABLE |       **rvreport-.../data**                R
-\| VALSTOR |        **rv_stor/vals**                     R
-\| ATTACHPDF |      **rvreport-.../data**                R
-\| PUBLISH |        **rvreport-.../_published/** [3]     W
+\| TEXT |           **/rvsrc/ or /_rvstor/**  [2]        R 
+\| IMAGE |          **/rvsrc/ or /_rvstor/**             R
+\| IMAGE2 |         **/rvsrc/ or /_rvstor/**             R
+\| TABLE |          **/rvsrc/ or /_rvstor/**             R
+\| VALTABLE |       **/rvsrc/ or /_rvstor/**             R
+\| ATTACHPDF |      **/rvrsrc/attach/**                  R
 \| COPY |               os root                          R
 \| SHELL |              os root                          R
+\| PUBLISH |        **/_published/**          [3]        W
 ================ ===================================== ======
 
-[1] Path overrides are relative to the **rvreport-...** folder and include an initial /
-[2] Output is written to **rvreport-.../data**   
-[3] *docs* are written to subdirectories of **rvreport-../_published** for each type
+[1] Paths may be extended from defaults
+[2] Path is inferred from the leading folder e.g. data/filename or dat/filename
+[3] *docs* are written to type subdirectory of **_published**
 
+
+.. raw:: html
+
+    <hr>
+
+.. _Line-Tags:
+
+
+.. _assignment-summary:
+
+**E.1-4** Assignments
+---------------------------------------------------------------------------
+
+.. raw:: html
+
+    <hr>
+
+**Assign rval and vals**
+
+========== =============================================================== ==============================
+API Scope           Command                                                        Description
+========== =============================================================== ==============================
+rv.V         a **[=]** 10 * 12.2                                            :ref:`Define value`
+rv.V         a **[IS]** 1*IN  | unit1, unit2, decimal | label               :ref:`Define rval`
+rv.V         c **[CALC]** expression | unit1, unit2, decimal | label        :ref:`Calc rval`
+rv.V         c **[EVAL]** func(x,y) | unit1, unit2, decimal | label         :ref:`Evaluate rval`
+rv.V         a **[<]** c | unit, decimal, text1, text2 | label              :ref:`Compare rval`
+rv.R         a **[rv2v]** b                                                 :ref:`Convert rval`
+========== =============================================================== ==============================
 
 .. raw:: html
 
@@ -216,7 +190,7 @@ rv.D        **| ATTACHPDF |** file name | front;back, title                  :re
 
 .. _project-folders-summary:
 
-**E.1-6** Project Folders
+**E.1-5** Project Folder
 --------------------------------------------------------------------------------
 
 .. raw:: html
@@ -237,7 +211,8 @@ rv.D        **| ATTACHPDF |** file name | front;back, title                  :re
             ├── rv-102-filename2.py           public rivt file       
             ├── rv-201-filename3.py           public rivt file          
              ...
-        ├── [rvreport-reptname]/          report folder               
+        ├── [rvreport-reptname]/          report folder
+            ├── docsettings.ini               doc settings
             ├── [rivt-report]-1.py            report generating script
             ├── [rv101-]filename1.py          rivt file
             ├── [rv102-]filename2.py          rivt file       
@@ -365,7 +340,7 @@ rv.D        **| ATTACHPDF |** file name | front;back, title                  :re
 
 .. _unit-definitions:
 
-**E.1-7** Unit Definitions
+**E.1-6** Unit Definitions
 --------------------------------------------------------------------------------
 
 .. raw:: html

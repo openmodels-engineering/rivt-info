@@ -104,6 +104,18 @@
                 "useVsCodeApi": true,
                 "command": "vscode-infra.webviewImageViewer"
             },
+            {
+                "name": "ClearTerm",
+                "color": "yellow",
+                "useVsCodeApi": true,
+                "command": "workbench.action.terminal.clear"
+            },
+            {
+                "name": "KillTerm",
+                "color": "yellow",
+                "useVsCodeApi": true,
+                "command": "workbench.action.terminal.kill"
+            },
         ],
     },
     "cSpell.words": [

@@ -336,10 +336,9 @@
     <p class="bd-links__title" role="heading" aria-level="1">Docs</p>
     <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="rvB02-markup.html"><strong>B.2 | Markup</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rvB03-linetags.html"><strong>B.3 | Line Tags</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rvB04-blocktags.html"><strong>B.4 | Block Tags</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="rvB03-tags.html"><strong>B.3 | Line Tags</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="rvB04-commands.html"><strong>B.6 | Command Tags</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="rvB05-assign.html"><strong>B.5 | Value Assignments</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="rvB06-commands.html"><strong>B.6 | Command Tags</strong></a></li>
 </ul>
 </div>
 </nav></div>
@@ -527,71 +526,58 @@ See <a class="reference internal" href="rvB02-markup.html#rivt-markup"><span cla
 <hr><p>Each <em>API method</em> defines a doc section and takes a raw, triple quoted
 <a class="reference internal" href="rvE02-terms.html#term-rivt-string"><span class="xref std std-term">rivt string</span></a> argument. The rivt string is composed of a
 <a class="reference internal" href="rvE02-terms.html#term-header-substring"><span class="xref std std-term">header substring</span></a> on the first line, followed by a multi-line
-<a class="reference internal" href="rvE02-terms.html#term-content-substring"><span class="xref std std-term">content substring</span></a>. The <em>header line</em> defines section
-processing parameters. The <em>content substring</em> includes
-<a class="reference internal" href="rvE02-terms.html#term-rivt-markup"><span class="xref std std-term">rivt markup</span></a> and is indented four spaces for improved readability and
-navigation (e.g. section folding). <em>rivt markup</em> commands and tags will
-vary depending on the API method.</p>
+<a class="reference internal" href="rvE02-terms.html#term-content-substring"><span class="xref std std-term">content substring</span></a>. The <em>header line</em> defines the section title and
+processing parameters. The <em>content substring</em> includes <a class="reference internal" href="rvE02-terms.html#term-rivt-markup"><span class="xref std std-term">rivt markup</span></a> and
+is indented four spaces for improved readability and navigation
+(e.g. section folding). <em>rivt markup</em> commands and tags have a scope and
+will vary depending on the API method.</p>
 <p>The <a class="reference internal" href="rvE02-terms.html#term-header-substring"><span class="xref std std-term">header substring</span></a> starts with a <em>section label</em>, also used as the
 section title, followed by <em>section parameters</em> that override default behavior.
-All parameters are optional and may be omitted if defaults are acceptable. If any
-parameters are specified the vertical bars bracketing the file name are required.</p>
-<p>The <em>header substring</em> specifies the section title and other processing
-parameters. The first set of parameters modify section processing. The
-second parameter provides the option for a template file or script that
-is processed in addition to the <em>content substring</em> if provided.</p>
+All parameters are optional and may be omitted if defaults are acceptable. If
+parameters are specified the vertical bars are required.</p>
 <p>The <em>API method header</em> has two general forms: <em>Default</em> and <em>Modified</em>. The
 default form is used when the <em>header substring</em> accepts default parameters. It
 only requires a section label. The modified form is used when default parameters
-need to be overriden. <em>The rv.D API</em> header does not have modification settings.</p>
+need to be overriden. Snippets are avaialble for both forms. <em>The rv.D API</em>
+header does not have modification settings.</p>
 <p><strong>Section Headers</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rv</span><span class="o">.</span><span class="n">_</span><span class="p">(</span><span class="s2">"""Section Label</span>
 
-<span class="s2">    Default header.</span>
-<span class="s2">    Content text and rivt markup, indented four spaces.</span>
+<span class="s2">    Default header follwed by content text and rivt markup,</span>
+<span class="s2">    indented four spaces.</span>
 
 <span class="s2">    """</span><span class="p">)</span>
 
-<span class="n">rv</span><span class="o">.</span><span class="n">_</span><span class="p">(</span><span class="s2">"""Section Label | shmpn</span>
+<span class="n">rv</span><span class="o">.</span><span class="n">_</span><span class="p">(</span><span class="s2">"""Section Label | mkpublic, merge, pdfpage | API specific parameters</span>
 
-<span class="s2">    Header with modifications for Insert and Values sections.</span>
-<span class="s2">    Content text and rivt markup, indented four spaces.</span>
+<span class="s2">    Header settings that modify section behavior.</span>
 
 <span class="s2">    """</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The first parameter list in the <em>header substring</em> specifies handling of the
-<em>content substring</em>. Section parameters may be specified in any order or
-ommitted if defaults are acceptable.</p>
-<p><strong>Parameters</strong></p>
-<p>Section parameters may be specified in any order or ommitted if defaults are
-acceptable.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>h | hide - processes the section but suppresses the *doc* output.
-m | merge - merges the section with the previous section.
-n | new page - starts a new pdf page.
-p | public - toggles the default public/private status of the section
+<p>Parameters following the section label in the <em>header substring</em> change the
+section behavior.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mkpublic  | write section to the public report
+pdfpage   | start new page
+secmerge  | merge section with previous section
 
 The defaults when no parameters are specified are:
 
-section content is published
-section not merged
 section is private
-pages are continuous
+new section is started
+new section continuous on same page
 </pre></div>
 </div>
-<p>Note that the default publication status for a <em>doc</em> is private. The default
-setting can be switched to public using a
-<a class="reference internal" href="#rivt-settings"><span class="std std-ref">comment setting</span></a>. The <em>p</em> parameter toggles the
-setting from whichever default is currently in effect.</p>
-<p>Note: that section breaks at the <em>doc</em> level are specified in the
-<a class="reference internal" href="rvC01-publish.html#publish-settings"><span class="std std-ref">METADATA block</span></a>.</p>
+<p>Note: that new page section breaks can be specified at the <em>doc</em> level in the
+docsettings.ini file.</p>
+<p>The API specific parameters depend on the API method. See documention for each
+API.</p>
 <hr></section>
 <section id="b-1-5-content-string">
 <span id="rivt-content"></span><h2><strong>B.1-5</strong> Content String<a class="headerlink" href="#b-1-5-content-string" title="Link to this heading">#</a></h2>
 <hr><p>The <a class="reference internal" href="rvE02-terms.html#term-content-substring"><span class="xref std std-term">content substring</span></a> is indented four spaces for legibility and
-code folding. It includes <a class="reference internal" href="rvB03-linetags.html#line-summary"><span class="std std-ref">line tags</span></a>,
-<a class="reference internal" href="rvB04-blocktags.html"><span class="doc">block tags</span></a> and  <a class="reference internal" href="rvB06-commands.html#command-summary"><span class="std std-ref">commands</span></a>
-along with  text.</p>
+code folding. It includes <a class="reference internal" href="rvB03-tags.html#line-summary"><span class="std std-ref">line tags</span></a>
+and  <a class="reference internal" href="rvB04-commands.html#command-summary"><span class="std std-ref">commands</span></a> along with  text.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rv</span><span class="o">.</span><span class="n">_</span><span class="p">(</span><span class="s2">"""Section Label</span>
 
 <span class="s2">    Content text indented 4 spaces.</span>
